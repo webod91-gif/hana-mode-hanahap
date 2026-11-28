@@ -1,5 +1,7 @@
 # MODE × 하나합 프로젝트 정의서
 
+> 1차 스냅숏(2026-11-28 오전). 조원 논의(2차) 이후의 가설·지표·범위·화면은 README와 `docs/04e_consistency-check.md`가 기준이다.
+
 - 작성일: 2026-11-28 · 작성 위성만
 - 원본(편집 가능한 문서): https://claude.ai/artifact/QzmGoqdoNRV8FSsen6yjZv
 - 시안 캔버스: https://claude.ai/artifact/EaLmtHNpp7snfCxjHGfpzu
