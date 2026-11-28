@@ -1,0 +1,20 @@
+/* 하나원큐 디자인 토큰 — design/01_디자인규칙.md 부록 A에서 그대로 가져옴. 시안·발표자료 모두 이 값을 씁니다. */
+:root{
+  /* brand */
+  --hana-dark-green:#004E42; --hana-green:#009178; --hana-pale-green:#D7EDE6;
+  --hana-light-green:#A7D8B8; --hana-red:#DC231E; --hana-beige:#E4D2BC;
+  /* functional */
+  --green-text:#00775F; --green-icon:#007A64; --red-text:#B81D18;
+  --warn-bg:#FFF8EC; --warn-border:#F1D9AE; --warn-title:#6B4A12; --warn-body:#5A4A30; --warn-icon:#B4690E;
+  /* neutral (mobile) */
+  --text:#1A1A1A; --text-sub:#4A5551; --text-caption:#5F6B67;
+  --bg:#F3F6F5; --card:#FFFFFF; --tint:#F0F8F5; --line:#EEF2F0; --input-line:#D5DDDA;
+  /* neutral (slides) */
+  --s-text:#1B2421; --s-body:#3E4A46; --s-bg:#F6F8F7; --s-bg-alt:#E9F2EE; --s-card:#FDFEFD; --s-line:#DCE6E2;
+  /* on dark */
+  --on-dark:#F2F7F5; --on-dark-sub:#CFE6DD;
+  /* radius */
+  --r-card:20px; --r-button:14px; --r-input:12px; --r-pill:999px;
+  /* type */
+  --font:'Hana2', 'Apple SD Gothic Neo', sans-serif;
+}
