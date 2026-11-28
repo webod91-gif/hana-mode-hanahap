@@ -90,9 +90,6 @@
         <input id="gAmt" inputmode="numeric" placeholder="예: 70000">
         <label for="gSaved">지금까지 모은 금액 (만원, 없으면 비워 두세요)</label>
         <input id="gSaved" inputmode="numeric" placeholder="예: 21800">
-        <label for="gLoan">받을 대출 예정액 (만원, 선택)</label>
-        <input id="gLoan" inputmode="numeric" placeholder="예: 30000">
-        <div class="muted" style="font-size:12px;margin-top:4px">입력하면 "대출 포함 준비율"을 따로 보여 드려요. 모아둔 돈과 섞지 않아요.</div>
         <label for="gDate">목표 날짜</label>
         <input id="gDate" type="date">
         <div class="err" id="formErr"></div>
@@ -121,9 +118,8 @@
           <div class="slot-head"><span class="tag" id="modeKind"></span><span class="time" id="dday"></span></div>
           <h1 style="margin:10px 0 4px" id="modeName"></h1>
           <div class="muted" id="modeGoal"></div>
-          <div style="margin-top:14px" class="muted">자기 자금 준비율 <span class="est" title="계산 기준: 전체 금융자산 합산 ÷ 목표 금액">추정치</span></div>
+          <div style="margin-top:14px" class="muted">준비율 <span class="est" title="계산 기준: 반영 자산 합계 ÷ 목표 금액">추정치</span></div>
           <div class="big" id="pct"></div>
-          <div class="muted" id="pctLoan" style="display:none;margin-top:4px"></div>
           <div class="bar"><i id="barFill" style="width:0%"></i></div>
           <div class="row"><span>준비 금액</span><span id="saved"></span></div>
           <div class="row"><span>부족액</span><span id="gap"></span></div>
@@ -191,9 +187,9 @@
       <div class="muted" style="margin:-8px 0 12px">모드: <b id="resultMode"></b></div>
       <div class="card">
         <div class="before-after">
-          <div>연결 전 (자기 자금)<b id="bPct"></b><span class="muted">하나은행만</span></div>
+          <div>연결 전<b id="bPct"></b><span class="muted">하나은행만</span></div>
           <div class="arrow">→</div>
-          <div>연결 후 (자기 자금)<b id="aPct"></b><span class="muted">반영 후</span></div>
+          <div>연결 후<b id="aPct"></b><span class="muted">반영 후</span></div>
         </div>
         <div class="row" style="margin-top:12px"><span>준비 금액 (추정)</span><span id="resSaved"></span></div>
         <div class="row"><span>부족액 (추정)</span><span id="resGap"></span></div>
@@ -240,14 +236,10 @@
   // 준비 금액 = 하나은행 모은 금액 + 연결한 자산
   function calc(m){
     const total = m.saved + m.linkAmt;
-    const loan = m.loan || 0;
     return {
       total,
       pct: Math.min(100, Math.round(total / m.amt * 100)),
-      gap: Math.max(0, m.amt - total),
-      loan,
-      loanPct: Math.min(100, Math.round((total + loan) / m.amt * 100)),
-      loanGap: Math.max(0, m.amt - total - loan)
+      gap: Math.max(0, m.amt - total)
     };
   }
 
@@ -284,9 +276,6 @@
     document.getElementById('modeGoal').textContent = `목표 ${fmt(m.amt)} · 목표일 ${m.date}`;
     document.getElementById('pct').textContent = c.pct + '%';
     document.getElementById('barFill').style.width = c.pct + '%';
-    const pl = document.getElementById('pctLoan');
-    pl.style.display = c.loan > 0 ? 'block' : 'none';
-    pl.innerHTML = c.loan > 0 ? `대출 포함 준비율 <b>${c.loanPct}%</b> · 받을 대출 ${fmt(c.loan)} 포함 <span class="est" title="계산 기준: (전체 금융자산 합산 + 받을 대출 예정액) ÷ 목표 금액">추정</span>` : '';
     document.getElementById('saved').innerHTML = `${fmt(c.total)} <span class="est">추정</span>`;
     document.getElementById('gap').innerHTML = `${fmt(c.gap)} <span class="est">추정</span>`;
     document.getElementById('scopeNote').textContent = linked
@@ -325,7 +314,6 @@
       name: document.getElementById('gName').value.trim(),
       amt: Number(document.getElementById('gAmt').value) || 0,
       saved: Math.max(0, Number(document.getElementById('gSaved').value) || 0),
-      loan: Math.max(0, Number(document.getElementById('gLoan').value) || 0),
       date: document.getElementById('gDate').value
     };
   }
@@ -345,7 +333,7 @@
     }
     document.getElementById('startBtn').disabled = !(f.name && f.amt > 0 && f.date) || !!msg || !!dup;
   }
-  ['gName','gAmt','gSaved','gLoan','gDate'].forEach(id => document.getElementById(id).addEventListener('input', validate));
+  ['gName','gAmt','gSaved','gDate'].forEach(id => document.getElementById(id).addEventListener('input', validate));
 
   function startMode(){
     const f = readForm();
@@ -406,9 +394,8 @@
     document.getElementById('aPct').textContent = after.pct + '%';
     document.getElementById('resSaved').textContent = `${fmt(before.total)} → ${fmt(after.total)}`;
     document.getElementById('resGap').textContent = `${fmt(before.gap)} → ${fmt(after.gap)}`;
-    document.getElementById('resNote').textContent = (m.loan > 0
-      ? `대출 포함 준비율: ${Math.min(100, Math.round((before.total + m.loan) / m.amt * 100))}% → ${after.loanPct}% (받을 대출 ${fmt(m.loan)} 포함). `
-      : '') + `추정치예요. 자기 자금 준비율 = 전체 금융자산 합산 ÷ 목표 금액(${fmt(m.amt)})` + (m.loan > 0 ? ', 대출 포함 준비율 = (전체 금융자산 합산 + 받을 대출 예정액) ÷ 목표 금액' : '');
+    document.getElementById('resNote').textContent =
+      `추정치예요. 계산 기준: 반영된 자산 합계 ÷ 목표 금액(${fmt(m.amt)})`;
 
     const list = document.getElementById('resAdded');
     if (!linked) {
