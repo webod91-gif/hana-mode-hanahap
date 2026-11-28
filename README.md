@@ -26,6 +26,7 @@
 | 단계 | 수업에서 배운 개념 | 사용한 스킬·도구 | 산출물 (이 문서 위치) | 상태 |
 |---|---|---|---|---|
 | 주제 정하기 | 가설 기반 기획 | Claude (MODE 정의서 해석) | 0. 한눈에 보기 | 완료 |
+| 과제 정의 | 문서 체인, 규제 영향 1차 판단 | 하나 AI 서비스 키트 `/start-service` | `docs/00_과제정의서.md` | 완료 |
 | 데이터 해석 | 관찰과 해석 분리, 해석 갈래 | Claude, `pm-data-analytics:cohort-analysis` | 2. 데이터 해석 | 예정 |
 | 기존 서비스·차별점 | 경쟁 분석, 가치 제안 | `pm-market-research:competitor-analysis`, `pm-product-strategy:value-proposition` | 3. 차별점 | 예정 |
 | 가설 | 위험한 가정 찾기 | `pm-product-discovery:identify-assumptions-existing` → `prioritize-assumptions`, 조원 논의로 보완, 정합성 점검 | 4. 가설 · `docs/04a`, `04b`, `04d`, `04e` | 완료 |
@@ -218,7 +219,9 @@ AI 스킬로 가정 16개를 찾고(`docs/04a`), 영향도 × 위험도로 분�
 
 ## 8. 규제 점검표 (G1~G7)
 
-> 사용 도구: 하나 AI 서비스 키트 `/gate-check` · 관문 이름은 키트 양식대로 옮겨 적는다.
+> 사용 도구: 하나 AI 서비스 키트 `/gate-check`, `node scripts/check-gates.mjs` · 관문별 체크리스트: `gates/G1~G7` · 1차 판단: `docs/00_과제정의서.md` 5장
+>
+> 1차 판단(2026-11-28): G2·G3·G5·G6 해당, G1·G7 확인 필요, G4 해당 없음. 현재 7개 관문 모두 "미검토".
 
 | 관문 | 점검 내용 | 결과 | 조치 |
 |---|---|---|---|
@@ -270,25 +273,24 @@ AI 스킬로 가정 16개를 찾고(`docs/04a`), 영향도 × 위험도로 분�
 
 ## 저장소 구조 (하네스 엔지니어링)
 
-같은 방식으로 다음 프로젝트를 반복할 수 있도록 단계별 산출물과 프롬프트를 분리해 둔다.
+하나 AI 서비스 키트의 구조를 따른다. AI 작업 규칙(`AGENTS.md`), 문서 체인(`docs/00~11`), 검토 관문(`gates/`), 점검 프로그램(`scripts/`)을 함께 두어, 같은 방식으로 다음 프로젝트를 반복할 수 있게 한다.
 
 ```
 /
 ├── README.md              ← 이 문서 (결과지)
-├── CLAUDE.md              ← AI 작업 규칙: 디자인 규칙, 금액 표기, [확인 필요] 원칙
+├── AGENTS.md, CLAUDE.md   ← AI 작업 규칙 (키트)
+├── 용어_풀이.md
+├── .claude/               ← 자동 점검 장치(개인정보 형식 차단), /start-service, /gate-check
 ├── docs/
-│   ├── 01_topic-card.md
-│   ├── 02_data-memo.md
-│   ├── 03_competitor.md
-│   ├── 04_hypothesis-metrics.md
-│   ├── PRD.md
-│   ├── gate-check.md
-│   ├── red-team.md
-│   ├── flow.png
-│   └── screens/
+│   ├── 00_과제정의서.md ~ 11_As-built.md   ← 키트 문서 체인 (채우는 중)
+│   ├── 00_project-definition.md           ← MODE 정의서 1차 스냅숏
+│   ├── 04a~04e_*.md                       ← PM 스킬 산출물 (가정·우선순위·North Star·조원 논의·정합성 점검)
+│   ├── flow.png, screens/, mockup-src/    ← 흐름도, 시안 화면과 소스
+├── gates/                 ← 검토 관문 G1~G7
+├── scripts/               ← check-gates, check-traceability, check-pii
 ├── prompts/               ← 단계별로 실제 사용한 프롬프트 원문
 ├── data/                  ← 가상 데이터 (교육용)
 └── app/                   ← 배포한 모바일 웹 소스
 ```
 
-[확인 필요: 하나 AI 서비스 키트가 정한 폴더 구조가 있으면 그 구조를 따른다]
+점검 명령: `node scripts/check-gates.mjs`, `node scripts/check-traceability.mjs`
