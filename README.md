@@ -5,7 +5,7 @@
 
 | 항목 | 링크 |
 |---|---|
-| 배포 URL | [확인 필요: Vercel 배포 후 기입] |
+| 배포 URL | https://hana-mode-hanahap-68ze.vercel.app |
 | 시안 캔버스 | https://claude.ai/artifact/EaLmtHNpp7snfCxjHGfpzu |
 | 프로젝트 정의서 | https://claude.ai/artifact/QzmGoqdoNRV8FSsen6yjZv |
 | 발표자료 | [확인 필요: 완성 후 링크] · 제작 가이드 `presentation/README.md` |
@@ -44,7 +44,7 @@
 | 결정 기록 | 결정마다 예측·리뷰일 | 키트 `09_의사결정기록` | `docs/09_의사결정기록.md` (D-001~006) | 진행 |
 | 디자인 규칙 | 하나원큐 CI·디자인 규칙 재사용 (2조 3주차 과제에서 확정) | Claude (규칙 문서화, 시안에 적용) | `design/01~03`, `design/tokens.css` | 완료 |
 | 발표자료 | 8장 구성, 근거 파일 연결 | Claude (장 구성·프롬프트), 조원 제작 | `presentation/README.md`, `presentation/AI_프롬프트.md` | 진행 |
-| 만들기·배포 | 바이브 코딩 | Claude Code, GitHub, Vercel | 7. 배포 | 예정 |
+| 만들기·배포 | 바이브 코딩 | Claude, GitHub, Vercel (Root Directory: `vercel-site-시안`) | 7. 배포 · `vercel-site-시안/index.html` | 완료 (1차 시안 배포) |
 | 규제 점검 | 검토 관문 G1~G7 | 하나 AI 서비스 키트 `/gate-check` | 8. 규제 점검표 | 예정 |
 | 교차 검증 | 레드팀, 사전 부검 | `pm-execution:strategy-red-team`, `pre-mortem`, 다른 AI·새 대화창 | 10. 교차 검증 | 예정 |
 
@@ -214,14 +214,19 @@ AI 스킬로 가정 16개를 찾고(`docs/04a`), 영향도 × 위험도로 분�
 
 ## 7. 배포 URL과 화면
 
-- 배포 URL: [확인 필요]
-- 첫 배포: [확인 필요: 15:30 목표] · 최종 배포: [확인 필요]
+- 배포 URL: https://hana-mode-hanahap-68ze.vercel.app (Vercel, GitHub `main` 연동 — 커밋하면 자동 재배포)
+- 첫 배포: 2026-11-28 · 화면 5개 동작 확인 (아래 주소 뒤 `#/화면ID`로 바로 열림)
 
-| 화면 | 캡처 |
-|---|---|
-| MODE 홈 (연결 카드) | `docs/screens/02_ModeHome.png` |
-| 하나합 연결 | `docs/screens/03_LinkConsent.png` |
-| 재계산 결과 | `docs/screens/04_LinkResult.png` |
+| 화면 (05 화면 ID) | 바로가기 | 관련 기능 (04) |
+|---|---|---|
+| SCR-000 자산 탭 (모드 꺼짐) | `/#/off` | 기능 4 |
+| SCR-001 모드 선택·등록 | `/#/start` | 기능 1, 4 |
+| SCR-002 모드 홈 (모드 켜짐) | `/#/home` | 기능 2, 4 |
+| SCR-003 하나합 연결 | `/#/link` | 기능 3 |
+| SCR-004 재계산 결과 | `/#/result` | 기능 3 |
+
+- 아직 시안에 없는 것: 모드 등록의 "받을 대출 예정액" 입력칸(REQ-009), 연결 만료 안내(REQ-010)
+- 이전 캔버스 시안 캡처: `docs/screens/`
 
 > 화면의 금액·비율은 모두 교육용 예시값이다.
 
