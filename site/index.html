@@ -5,108 +5,137 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>하나원큐 MODE 시안 (예시 데이터)</title>
 <style>
-  /* 디자인 토큰: design/tokens.css (design/01_디자인규칙.md 부록 A) */
+  /* 디자인 토큰: design/04_하나원큐_실제앱_시각규칙.md (실제 앱 캡처 04~08 기준, D-009)
+     색 대비: 흰 글씨 버튼은 #008573(4.6:1), 연민트 위 글씨는 #007A68(4.7:1). #00A38E는 막대·큰 숫자·아이콘에만 */
   :root{
-    --hana-dark-green:#004E42; --hana-green:#009178; --hana-pale-green:#D7EDE6;
-    --green-text:#00775F; --green-icon:#007A64;
-    --warn-bg:#FFF8EC; --warn-border:#F1D9AE; --warn-title:#6B4A12; --warn-body:#5A4A30; --warn-icon:#B4690E;
-    --text:#1A1A1A; --text-sub:#4A5551; --text-caption:#5F6B67;
-    --bg:#F3F6F5; --card:#FFFFFF; --tint:#F0F8F5; --line:#EEF2F0; --input-line:#D5DDDA;
+    --teal:#00A38E; --teal-btn:#008573; --teal-text:#007A68; --mint:#E2F7F3; --mint-line:#C9EDE5;
+    --grad-a:#A9EDEE; --grad-b:#E2FCF3;
+    --warn-bg:#FFF8EC; --warn-border:#F1D9AE; --warn-title:#6B4A12; --warn-body:#5A4A30;
+    --text:#1A1A1A; --text-sub:#4A5551; --text-caption:#6B7076;
+    --bg:#F1F2F4; --card:#FFFFFF; --row:#F4F5F7; --pill:#E4E8EB; --line:#EEF0F2; --input-line:#D9DDE1;
     --r-card:20px; --r-button:14px; --r-input:12px; --r-pill:999px;
-    --font:'Hana2', 'Apple SD Gothic Neo', sans-serif;
+    --font:'Hana2', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
   }
   *{box-sizing:border-box}
-  body{margin:0;background:#E4EAE8;font-family:var(--font);color:var(--text);word-break:keep-all}
+  body{margin:0;background:#DADFE3;font-family:var(--font);color:var(--text);word-break:keep-all}
   .ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  /* 시안 이동 탭 (발표·검토용, 손님 화면 아님) */
   .devnav{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:12px 12px 0;max-width:390px;margin:0 auto}
   .devnav a{font-size:12px;color:var(--text-sub);text-decoration:none;padding:6px 10px;border-radius:var(--r-pill);border:1px solid var(--input-line);background:#fff}
-  .devnav a.on{background:var(--hana-dark-green);color:#fff;border-color:var(--hana-dark-green)}
-  .phone{width:390px;max-width:100%;min-height:844px;margin:12px auto 24px;background:var(--bg);position:relative;padding-bottom:24px;overflow:hidden}
-  /* 자산 탭 상단 */
-  .appbar{background:#fff;padding:16px 16px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-  .app-title{font-size:24px;font-weight:700;margin:0}
-  /* CMP-01 모드 스위치 */
-  .switch{height:44px;min-width:124px;border:0;border-radius:var(--r-pill);padding:0 8px 0 14px;display:flex;align-items:center;gap:8px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;background:#EEF1F0;color:var(--text-caption)}
-  .switch .pw{width:28px;height:28px;padding:4px;color:var(--text-caption)}
-  .switch.on{background:var(--hana-dark-green);color:#fff;padding:0 4px 0 16px}
-  .switch.on .pw{order:2;background:#fff;color:var(--hana-dark-green);border-radius:50%;width:34px;height:34px;padding:7px}
+  .devnav a.on{background:#3A4047;color:#fff;border-color:#3A4047}
+  /* 휴대폰 화면: 자산 탭 맨 위만 민트 그라데이션 (캡처 04) */
+  .phone{width:390px;max-width:100%;min-height:844px;margin:12px auto 24px;position:relative;
+    background:linear-gradient(180deg,rgba(241,242,244,0) 0,var(--bg) 300px),linear-gradient(115deg,var(--grad-a),var(--grad-b) 70%);background-color:var(--bg)}
+  /* 자산 탭 상단: 큰 제목 + 오른쪽 아이콘 */
+  .appbar{padding:18px 16px 10px;display:flex;align-items:center;gap:4px}
+  .app-title{font-size:24px;font-weight:700;margin:0;flex:1}
+  .iconbtn{width:40px;height:44px;border:0;background:none;color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+  /* CMP-01 모드 스위치: 하나카드 트래블로그 "여행 모드/여행 중" 토글과 같은 모양 (D-010)
+     꺼짐 = 연회청 알약 + 왼쪽 흰 원 안 회색 전원 아이콘 / 켜짐 = 녹색 그라데이션 알약(트래블로그 파랑을 하나원큐 녹색톤으로) + 오른쪽 흰 원 안 녹색 아이콘 */
+  .switch{height:40px;min-width:118px;justify-content:space-between;border:0;border-radius:var(--r-pill);padding:0 16px 0 5px;display:flex;align-items:center;gap:6px;font-family:inherit;font-size:15px;font-weight:500;letter-spacing:-.2px;cursor:pointer;background:#E8EFF2;color:#4B5557;transition:background .25s,color .25s;margin-right:2px;position:relative}
+  .switch::after{content:"";position:absolute;inset:-2px -2px;}  /* 터치 영역 44px 확보 */
+  .switch .pw{width:30px;height:30px;padding:6px;background:#fff;border-radius:50%;color:#65696C;stroke-width:2.2}
+  .switch span{flex:none}
+  .switch.on{background:linear-gradient(90deg,#006656 0%,#00A08A 100%);color:#fff;padding:0 5px 0 16px}
+  .switch.on .pw{order:2;color:#00806F}
   .switch.on span{order:1}
-  main{padding:16px}
+  main{padding:8px 16px 96px}
   .screen{display:none}.screen.on{display:block}
   h1.hero{font-size:22px;line-height:1.35;font-weight:700;margin:4px 0 8px}
-  h2{font-size:16px;font-weight:700;margin:0 0 10px;line-height:1.4}
-  .card{background:var(--card);border-radius:var(--r-card);padding:18px;margin-bottom:12px;border:1px solid var(--line)}
-  .card.tint{background:var(--tint);border-color:#CFE6DD}
-  .muted{color:var(--text-caption);font-size:12px;line-height:1.5}
-  .sub{color:var(--text-sub);font-size:14px;line-height:1.5}
+  h2{font-size:17px;font-weight:700;margin:0 0 12px;line-height:1.4}
+  /* 카드: 흰색, 테두리 없음 (캡처 05·06) */
+  .card{background:var(--card);border-radius:var(--r-card);padding:20px;margin-bottom:12px}
+  .card.tint{background:var(--card)}
+  .muted{color:var(--text-caption);font-size:13px;line-height:1.5}
+  .sub{color:var(--text-sub);font-size:15px;line-height:1.5}
   .fine{font-size:11px;color:var(--text-caption);line-height:1.6;margin-top:12px}
-  .tag{display:inline-block;font-size:12px;font-weight:700;color:var(--hana-dark-green);background:var(--hana-pale-green);border-radius:var(--r-pill);padding:4px 10px}
-  .est{display:inline-block;font-size:11px;color:var(--warn-title);border:1px solid var(--warn-border);background:var(--warn-bg);border-radius:6px;padding:1px 6px;margin-left:4px;font-weight:400}
-  .warnbox{background:var(--warn-bg);border:1px solid var(--warn-border);border-radius:var(--r-button);padding:12px 14px;font-size:12px;color:var(--warn-body);line-height:1.5;margin-top:10px}
+  .tag{display:inline-block;font-size:12px;font-weight:700;color:var(--teal-text);background:var(--mint);border-radius:var(--r-pill);padding:4px 10px}
+  .est{display:inline-block;font-size:11px;color:var(--warn-title);border:1px solid var(--warn-border);background:var(--warn-bg);border-radius:6px;padding:1px 6px;margin-left:4px;font-weight:400;vertical-align:middle}
+  .warnbox{background:var(--warn-bg);border:1px solid var(--warn-border);border-radius:var(--r-button);padding:12px 14px;font-size:12px;color:var(--warn-body);line-height:1.5;margin-top:12px}
   .warnbox b{display:block;color:var(--warn-title);font-size:13px;margin-bottom:4px}
-  .safe{display:flex;gap:8px;align-items:center;background:var(--tint);border:1px solid #CFE6DD;border-radius:var(--r-button);padding:10px 12px;color:var(--hana-dark-green);font-size:13px;line-height:1.5;margin-top:12px}
-  .safe .ic{color:var(--green-icon);width:20px;height:20px}
-  .big{font-size:32px;font-weight:700;color:var(--hana-dark-green);margin:4px 0 8px}
-  .bar{height:12px;background:var(--line);border-radius:var(--r-pill);overflow:hidden;margin:8px 0}
-  .bar i{display:block;height:100%;background:var(--hana-green);border-radius:var(--r-pill)}
-  .amt{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .safe{display:flex;gap:8px;align-items:center;background:var(--row);border-radius:var(--r-button);padding:12px 14px;color:var(--text-sub);font-size:13px;line-height:1.5;margin-top:14px}
+  .safe .ic{color:var(--teal);width:20px;height:20px}
+  .big{font-size:32px;font-weight:700;color:var(--text);margin:4px 0 8px}
+  .bar{height:10px;background:var(--line);border-radius:var(--r-pill);overflow:hidden;margin:8px 0}
+  .bar i{display:block;height:100%;background:var(--teal);border-radius:var(--r-pill)}
+  .amt{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px;padding:12px 0;border-bottom:1px solid var(--line)}
   .amt:last-child{border-bottom:0}
-  .amt b{font-size:15px;color:var(--text)}
-  .btn{display:block;width:100%;height:52px;border:0;border-radius:var(--r-button);font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;background:var(--hana-dark-green);color:#fff;margin-top:8px}
-  .btn:disabled{background:#D5DDDA;color:var(--text-caption);cursor:not-allowed}
-  .btn.sub{height:46px;background:#fff;color:var(--hana-dark-green);border:1px solid var(--input-line);font-size:15px;font-weight:500}
-  .btn.tint{height:46px;background:var(--tint);color:var(--hana-dark-green);font-size:15px;font-weight:700;border:0}
-  .btn.small{display:inline-block;width:auto;height:40px;padding:0 14px;font-size:14px;margin:0}
-  .link-btn{background:none;border:0;color:var(--green-text);font-family:inherit;font-size:13px;cursor:pointer;text-decoration:underline;padding:0 0 0 8px}
-  /* 목록 줄 */
-  .rowbtn{width:100%;background:#fff;border:0;display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 0;border-bottom:1px solid var(--line);font-family:inherit;font-size:15px;text-align:left;color:var(--text);cursor:pointer}
+  .amt b{font-size:16px;color:var(--text)}
+  /* 버튼: 주요 = 청록 / 보조 = 연민트 + 청록 글씨 (캡처 04 "예·아니요") */
+  .btn{display:block;width:100%;height:52px;border:0;border-radius:var(--r-button);font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;background:var(--teal-btn);color:#fff;margin-top:10px}
+  .btn:disabled{background:var(--pill);color:var(--text-caption);cursor:not-allowed}
+  .btn.sub{height:48px;background:var(--mint);color:var(--teal-text);border:0;font-size:15px;font-weight:700}
+  .btn.tint{height:48px;background:var(--mint);color:var(--teal-text);font-size:15px;font-weight:700;border:0}
+  .btn.small{display:inline-block;width:auto;height:44px;padding:0 14px;font-size:14px;margin:0}
+  .btn.ghost{background:#fff;color:var(--text-sub);font-weight:500}
+  .link-btn{background:none;border:0;color:var(--text-sub);font-family:inherit;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:0 0 0 8px;min-height:44px}
+  /* 회색 알약 버튼 "⊕ 자산연결" (캡처 08) */
+  .pillbtn{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 18px;border:0;border-radius:var(--r-pill);background:var(--pill);color:var(--text-sub);font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
+  .pillbtn .ic{width:20px;height:20px;color:var(--text-sub)}
+  .center{text-align:center}
+  /* 카드 안 회색 둥근 줄 + 오른쪽 › (캡처 06·07) */
+  .grayrow{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--row);border-radius:12px;padding:14px;font-size:14px;color:var(--text);margin-top:10px}
+  .grayrow .ic{width:18px;height:18px;color:var(--text-caption)}
+  /* 목록 줄 (모드 고르기) */
+  .rowbtn{width:100%;background:#fff;border:0;display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 0;border-bottom:1px solid var(--line);font-family:inherit;font-size:16px;text-align:left;color:var(--text);cursor:pointer}
   .rowbtn:last-child{border-bottom:0}
-  .rowbtn .ibox{width:44px;height:44px;border-radius:16px;background:#F0F4F3;display:flex;align-items:center;justify-content:center;color:var(--green-icon);flex:none}
-  .rowbtn small{display:block;color:var(--text-caption);font-size:12px;margin-top:2px}
+  .rowbtn .ibox{width:44px;height:44px;border-radius:14px;background:var(--row);display:flex;align-items:center;justify-content:center;flex:none}
+  .rowbtn small{display:block;color:var(--text-caption);font-size:13px;margin-top:2px}
   .rowbtn .chev{margin-left:auto;color:var(--text-caption);width:20px;height:20px}
   .rowbtn .txt{flex:1}
   /* 입력 */
-  label{display:block;font-size:13px;color:var(--text-sub);margin:12px 0 6px}
+  label{display:block;font-size:13px;color:var(--text-sub);margin:14px 0 6px}
   input,select{width:100%;padding:12px;border:1px solid var(--input-line);border-radius:var(--r-input);font-size:15px;background:#fff;font-family:inherit;color:var(--text)}
   .err{color:#B81D18;font-size:12px;margin-top:6px;min-height:16px;line-height:1.5}
-  .err .link-btn{color:var(--hana-dark-green)}
-  /* 선택 칩 (토글) */
-  .chipsel{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 14px;border:1px solid var(--input-line);border-radius:var(--r-button);margin-bottom:8px;background:#fff;font-size:15px;cursor:pointer}
-  .chipsel input{width:18px;height:18px;padding:0;margin:0;accent-color:var(--hana-dark-green)}
-  .chipsel:has(input:checked){border:1.5px solid var(--hana-dark-green);background:var(--tint);font-weight:700}
-  /* 바로가기 타일 */
+  .err .link-btn{color:var(--teal-text)}
+  /* 선택 칩 */
+  .chipsel{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;border:0;border-radius:12px;margin-bottom:8px;background:var(--row);font-size:15px;cursor:pointer}
+  .chipsel input{width:20px;height:20px;padding:0;margin:0;accent-color:var(--teal-btn)}
+  .chipsel:has(input:checked){background:var(--mint);color:var(--teal-text);font-weight:700}
+  /* 바로가기 타일: 색 있는 아이콘 (캡처 03·07) */
   .tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;text-align:center}
-  .tile{background:none;border:0;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;color:var(--text)}
-  .tile .box{width:52px;height:52px;border-radius:16px;background:#F0F4F3;display:flex;align-items:center;justify-content:center;color:var(--green-icon)}
+  .tile{background:none;border:0;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;color:var(--text);min-height:44px}
+  .tile .box{width:48px;height:48px;border-radius:16px;background:var(--row);display:flex;align-items:center;justify-content:center}
   .tile span{font-size:12px;line-height:1.3}
+  .c1{color:#00A38E}.c2{color:#E5487A}.c3{color:#7A68E8}.c4{color:#E9862B}.c5{color:#3C86E8}
   /* 모드 선택 행 */
   .modebar{display:flex;gap:8px;align-items:center;margin-bottom:12px}
-  .modebar select{flex:1;font-weight:700}
-  .modebar .btn.small{white-space:nowrap}
+  .modebar select{flex:1;font-weight:700;height:44px;border:0;background:#fff}
+  .modebar .btn.small{white-space:nowrap;background:#fff;color:var(--teal-text)}
   /* 재계산 */
   .ba{display:flex;gap:8px;align-items:stretch}
-  .ba div{flex:1;background:var(--tint);border-radius:16px;padding:12px;text-align:center;font-size:12px;color:var(--text-sub)}
-  .ba b{display:block;font-size:26px;color:var(--hana-dark-green);margin:4px 0}
-  .ba .arrow{align-self:center;color:var(--text-caption);flex:0 0 auto;padding:0 2px}
-  .time{font-size:11px;color:var(--text-caption)}
+  .ba div{flex:1;background:var(--row);border-radius:16px;padding:14px;text-align:center;font-size:13px;color:var(--text-sub)}
+  .ba div:last-child{background:var(--mint);color:var(--teal-text)}
+  .ba b{display:block;font-size:28px;color:var(--text);margin:4px 0}
+  .ba div:last-child b{color:var(--teal-text)}
+  .ba .arrow{align-self:center;color:var(--text-caption);flex:0 0 auto;padding:0 2px;background:none!important}
+  .time{font-size:12px;color:var(--text-caption)}
   /* 선택된 모드 줄 */
-  .rowbtn.sel{background:var(--tint);border-radius:14px;margin:0 -10px;padding-left:10px;padding-right:10px;width:calc(100% + 20px);font-weight:700}
+  .rowbtn.sel{background:var(--mint);border-radius:14px;margin:0 -10px;padding-left:10px;padding-right:10px;width:calc(100% + 20px);font-weight:700}
   .rowbtn.sel .ibox{background:#fff}
   .rowbtn.sel small{font-weight:400}
-  /* 닫기·다시 보기: 터치 영역 44px */
-  .link-btn{min-height:44px}
-  /* 시연용 표시 */
-  .demo-tag{display:inline-block;font-size:11px;font-weight:700;color:var(--text-caption);background:#EEF1F0;border-radius:var(--r-pill);padding:2px 8px;margin-left:6px;vertical-align:middle}
-  /* 모드 카드 (자산 탭, 스위치 꺼짐) */
+  .demo-tag{display:inline-block;font-size:11px;font-weight:700;color:var(--text-caption);background:var(--pill);border-radius:var(--r-pill);padding:2px 8px;margin-left:6px;vertical-align:middle}
   .modecard-top{display:flex;justify-content:space-between;align-items:center}
-  .modecard-pct{font-size:26px;font-weight:700;color:var(--hana-dark-green);margin:8px 0 4px}
-  /* 계산 기준 안내 */
+  .modecard-pct{font-size:26px;font-weight:700;color:var(--text);margin:8px 0 4px}
   .calcinfo{display:none;margin-top:12px}
   .calcinfo.on{display:block}
+  /* 자산 탭 맨 아래 (캡처 08) */
+  .assetfoot{text-align:center;padding:12px 0 4px}
+  .assetfoot .links{margin-top:6px}
+  .assetfoot .links span{color:var(--input-line)}
+  .assetfoot .slogan{font-size:13px;color:var(--text-caption);margin-top:16px}
+  .assetfoot .slogan b{color:var(--teal-text)}
+  /* 하단 탭 바 (캡처 04~08) */
+  .tabbar{position:sticky;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(5,1fr);height:76px;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -1px 2px rgba(0,0,0,.04);padding:10px 0 14px}
+  .tabbar button{background:none;border:0;font-family:inherit;font-size:11px;color:var(--text-caption);display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
+  .tabbar .ic{width:22px;height:22px}
+  .tabbar .on{color:var(--text);font-weight:700}
+  .tabbar .on .dot{width:22px;height:22px;border-radius:50%;background:#1A1A1A;color:#fff;display:flex;align-items:center;justify-content:center}
+  .tabbar .on .dot .ic{width:14px;height:14px;stroke-width:2.4}
   /* 안내 메시지 (토스트) */
-  .toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);max-width:340px;width:calc(100% - 48px);background:#1A1A1A;color:#fff;font-size:14px;line-height:1.5;text-align:center;padding:12px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:10}
+  .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);max-width:340px;width:calc(100% - 48px);background:#1A1A1A;color:#fff;font-size:14px;line-height:1.5;text-align:center;padding:12px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:10}
   .toast.on{opacity:1}
-  @media (prefers-reduced-motion: reduce){ .toast{transition:none} .switch{transition:none} }
+  @media (prefers-reduced-motion: reduce){ .toast,.switch{transition:none} }
 </style>
 </head>
 <body>
@@ -128,6 +157,14 @@
   <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/></symbol>
   <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
   <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-pluscircle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="3"/><path d="M6 9V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/><path d="M8 5V4M16 5V4"/></symbol>
+  <symbol id="i-tabhome" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M9 15h6"/></symbol>
+  <symbol id="i-won" viewBox="0 0 24 24"><path d="M6 8l2.5 8L12 9l3.5 7L18 8M5 12h14"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="13" rx="3"/><path d="M9 7a3 3 0 0 1 6 0"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 15l3-3 2 2 3-4"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></symbol>
   <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.5v.01"/></symbol>
 </svg>
 
@@ -147,6 +184,8 @@
       <svg class="ic pw" aria-hidden="true"><use href="#i-power"/></svg>
       <span id="swLabel">준비 모드</span>
     </button>
+    <button class="iconbtn" aria-label="자산 추가" onclick="go('link')"><svg class="ic"><use href="#i-plus"/></svg></button>
+    <button class="iconbtn" aria-label="원큐지갑" onclick="demoMove('원큐지갑')"><svg class="ic"><use href="#i-wallet"/></svg></button>
   </header>
 
   <main>
@@ -155,10 +194,10 @@
       <h1 class="hero">지금 준비하고 있는 일이 있나요?</h1>
       <p class="sub">목표를 정하면 자산 탭에서 필요한 것만 보여 드려요.</p>
       <div class="card" style="margin-top:12px;padding:6px 18px">
-        <button class="rowbtn" data-kind="내 집 마련" onclick="pick('내 집 마련')"><span class="ibox"><svg class="ic"><use href="#i-home"/></svg></span><span class="txt">내 집 마련<small>목표 금액과 날짜를 직접 정해요</small></span><svg class="ic chev"><use href="#i-chev"/></svg></button>
-        <button class="rowbtn" data-kind="이사" onclick="pick('이사')"><span class="ibox"><svg class="ic"><use href="#i-box"/></svg></span><span class="txt">이사<small>이사 자금을 함께 준비해요</small></span><svg class="ic chev"><use href="#i-chev"/></svg></button>
-        <button class="rowbtn" data-kind="결혼" onclick="pick('결혼')"><span class="ibox"><svg class="ic"><use href="#i-heart"/></svg></span><span class="txt">결혼<small>결혼 자금을 함께 준비해요</small></span><svg class="ic chev"><use href="#i-chev"/></svg></button>
-        <button class="rowbtn" data-kind="직접 만들기" onclick="pick('직접 만들기')"><span class="ibox"><svg class="ic"><use href="#i-pencil"/></svg></span><span class="txt">직접 만들기<small>목표 이름·금액·날짜를 직접 입력해요</small></span><svg class="ic chev"><use href="#i-chev"/></svg></button>
+        <button class="rowbtn" data-kind="내 집 마련" onclick="pick('내 집 마련')"><span class="ibox"><svg class="ic c1"><use href="#i-home"/></svg></span><span class="txt">내 집 마련<small>목표 금액과 날짜를 직접 정해요</small></span><svg class="ic chev"><use href="#i-chev"/></svg></button>
+        <button class="rowbtn" data-kind="이사" onclick="pick('이사')"><span class="ibox"><svg class="ic c4"><use href="#i-box"/></svg></span><span class="txt">이사<small>이사 자금을 함께 준비해요</small></span><svg class="ic chev"><use href="#i-chev"/></svg></button>
+        <button class="rowbtn" data-kind="결혼" onclick="pick('결혼')"><span class="ibox"><svg class="ic c2"><use href="#i-heart"/></svg></span><span class="txt">결혼<small>결혼 자금을 함께 준비해요</small></span><svg class="ic chev"><use href="#i-chev"/></svg></button>
+        <button class="rowbtn" data-kind="직접 만들기" onclick="pick('직접 만들기')"><span class="ibox"><svg class="ic c3"><use href="#i-pencil"/></svg></span><span class="txt">직접 만들기<small>목표 이름·금액·날짜를 직접 입력해요</small></span><svg class="ic chev"><use href="#i-chev"/></svg></button>
       </div>
 
       <div class="card" id="form" style="display:none">
@@ -176,7 +215,7 @@
         <button class="btn" id="startBtn" disabled onclick="startMode()">모드 시작</button>
       </div>
 
-      <button class="btn sub" onclick="go('off')">나중에 할게요</button>
+      <button class="btn ghost" onclick="go('off')">나중에 할게요</button>
       <p class="fine">"나중에 할게요"를 누르면 자산 탭 화면(모드 꺼짐)으로 돌아가요.</p>
     </section>
 
@@ -187,11 +226,11 @@
         <div class="card">
           <h2>자산 메뉴</h2>
           <div class="tiles">
-            <button class="tile" onclick="demoMove('계좌 조회')"><span class="box"><svg class="ic"><use href="#i-bank"/></svg></span><span>계좌 조회</span></button>
-            <button class="tile" onclick="go('link')"><span class="box"><svg class="ic"><use href="#i-link"/></svg></span><span>자산 연결</span></button>
-            <button class="tile" onclick="demoMove('소비 분석')"><span class="box"><svg class="ic"><use href="#i-pie"/></svg></span><span>소비 분석</span></button>
-            <button class="tile" onclick="demoMove('신용점수')"><span class="box"><svg class="ic"><use href="#i-gauge"/></svg></span><span>신용점수</span></button>
-            <button class="tile" onclick="demoMove('투자 현황')"><span class="box"><svg class="ic"><use href="#i-trend"/></svg></span><span>투자 현황</span></button>
+            <button class="tile" onclick="demoMove('총자산')"><span class="box"><svg class="ic c1"><use href="#i-pie"/></svg></span><span>총자산</span></button>
+            <button class="tile" onclick="demoMove('실물자산')"><span class="box"><svg class="ic c3"><use href="#i-home"/></svg></span><span>실물자산</span></button>
+            <button class="tile" onclick="demoMove('지출')"><span class="box"><svg class="ic c2"><use href="#i-receipt"/></svg></span><span>지출</span></button>
+            <button class="tile" onclick="demoMove('신용정보')"><span class="box"><svg class="ic c5"><use href="#i-gauge"/></svg></span><span>신용정보</span></button>
+            <button class="tile" onclick="go('link')"><span class="box"><svg class="ic c4"><use href="#i-link"/></svg></span><span>연결 관리</span></button>
           </div>
         </div>
         <!-- 모드 카드 (REQ-004): 모드가 있을 때 -->
@@ -209,6 +248,11 @@
           <h2>준비하는 일이 있나요?</h2>
           <div class="sub">오른쪽 위 [준비 모드]를 켜면 목표에 필요한 것만 모아 보여 드려요.</div>
           <button class="btn sub" onclick="toggleMode()">준비 모드 켜기</button>
+        </div>
+        <div class="assetfoot">
+          <button class="pillbtn" onclick="go('link')"><svg class="ic"><use href="#i-pluscircle"/></svg>자산연결</button>
+          <div class="links"><button class="link-btn" style="padding:0 8px" onclick="demoMove('서비스 전체')">서비스 전체</button><span>|</span><button class="link-btn" style="padding:0 8px" onclick="demoMove('연결 관리')">연결 관리</button></div>
+          <div class="slogan">내 모든 금융정보를 하나로. <b>하나합</b></div>
         </div>
       </div>
 
@@ -246,8 +290,8 @@
         <div class="card tint" id="linkSlot">
           <h2>다른 은행·증권사에 모아둔 돈도 넣어볼까요?</h2>
           <div class="sub">연결하지 않아도 모드를 쓸 수 있어요.</div>
-          <button class="btn sub" onclick="go('link')">하나합 연결하기</button>
-          <div style="text-align:right;margin-top:2px"><button class="link-btn" onclick="closeSlot()">닫기</button></div>
+          <div class="center" style="margin-top:14px"><button class="pillbtn" onclick="go('link')"><svg class="ic"><use href="#i-pluscircle"/></svg>하나합으로 자산연결</button></div>
+          <div style="text-align:right"><button class="link-btn" onclick="closeSlot()">닫기</button></div>
         </div>
         <div class="muted" id="reopen" style="display:none;margin-bottom:12px">
           <button class="link-btn" style="padding-left:0" onclick="openSlot()">하나합 연결 다시 보기</button>
@@ -283,7 +327,7 @@
         <div class="err" id="linkErr"></div>
       </div>
       <button class="btn" onclick="runLink()">인증하고 연결하기</button>
-      <button class="btn sub" onclick="cancelLink()">취소</button>
+      <button class="btn ghost" onclick="cancelLink()">취소</button>
       <p class="fine">취소하면 하나은행 자산 기준으로 계속 쓸 수 있어요.</p>
     </section>
 
@@ -315,6 +359,13 @@
 
     <p class="fine" style="text-align:center">예시 데이터예요. 실제 금액과 문구는 준법 검토 후 확정해요.</p>
   </main>
+  <nav class="tabbar" aria-label="하단 탭">
+    <button onclick="demoMove('홈')"><svg class="ic"><use href="#i-tabhome"/></svg>홈</button>
+    <button class="on" aria-current="page"><span class="dot"><svg class="ic"><use href="#i-won"/></svg></span>자산</button>
+    <button onclick="demoMove('상품')"><svg class="ic"><use href="#i-bag"/></svg>상품</button>
+    <button onclick="demoMove('투자')"><svg class="ic"><use href="#i-chart"/></svg>투자</button>
+    <button onclick="demoMove('메뉴')"><svg class="ic"><use href="#i-menu"/></svg>메뉴</button>
+  </nav>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -439,8 +490,8 @@
     const c = calc(m);
     const linked = m.insts.length > 0;
     const isHome = m.kind === '내 집 마련';
-    document.getElementById('homeTiles').innerHTML = (isHome ? TILES.home : TILES.common).map(([ic, name]) =>
-      `<button class="tile" onclick="${tileAction(name)}"><span class="box"><svg class="ic"><use href="#${ic}"/></svg></span><span>${name}</span></button>`).join('');
+    document.getElementById('homeTiles').innerHTML = (isHome ? TILES.home : TILES.common).map(([ic, name], i) =>
+      `<button class="tile" onclick="${tileAction(name)}"><span class="box"><svg class="ic c${i+1}"><use href="#${ic}"/></svg></span><span>${name}</span></button>`).join('');
     document.getElementById('loanNote').style.display = isHome ? 'block' : 'none';
     document.getElementById('calcInfo').classList.remove('on');
     document.getElementById('modeKind').textContent = m.kind;
