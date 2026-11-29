@@ -182,7 +182,18 @@
   .devnav{gap:4px;padding:12px 8px 0}
   .devnav a{padding:6px 8px}
   h1.hero{word-break:keep-all}
-  .scopemore{color:var(--text-caption);font-size:12px}
+  /* 준비율 기준 안내 */
+  .scope{margin-top:16px;border-radius:14px;background:var(--row);overflow:hidden}
+  .scope .s1{display:flex;gap:10px;align-items:center;padding:12px 14px;font-size:13px;line-height:1.45;color:var(--text-sub)}
+  .scope .s1 .ic{width:20px;height:20px;color:var(--teal)}
+  .scope .s1 b{color:var(--text);font-weight:700}
+  .scope .s2{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;border:0;border-top:1px solid #E6E9EC;background:none;padding:10px 14px;font-family:inherit;font-size:12.5px;line-height:1.4;color:var(--text-caption);text-align:left}
+  button.s2{cursor:pointer}
+  .scope .s2 .ic{width:18px;height:18px;color:var(--text-caption)}
+  .scope .s2 .go{margin-left:auto;color:var(--teal-text);font-weight:700;white-space:nowrap;font-size:13px}
+  .scope .s2 .go.dim{color:var(--text-caption);font-weight:500;font-size:12px}
+  .scope .s1sub{font-size:12px;color:var(--text-caption)}
+  .scope span{word-break:keep-all}
   /* [검토 중] 그림 채우기 */
   .picinl{display:inline-block;width:52px;height:52px;vertical-align:-10px;margin-right:12px;background:var(--row);border-radius:16px;padding:6px}
   .picsvg{width:40px;height:40px}
@@ -343,7 +354,7 @@
           <div class="amt"><span id="savedLbl">준비 금액</span><span id="saved"></span></div>
           <div class="amt"><span id="gapLbl">부족액</span><span id="gap"></span></div>
           <div class="amt" id="extraRow" style="display:none"></div>
-          <div class="safe"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span id="scopeNote"></span></div>
+          <div class="scope" id="scopeBox"></div>
         </div>
 
         <div id="kindDetail"></div>
@@ -1017,11 +1028,15 @@
     const ex = document.getElementById('extraRow');
     ex.style.display = m.key === 'retire' ? 'flex' : 'none';
     if (m.key === 'retire') ex.innerHTML = `<span>매달 더 모을 돈</span><span><b>${fmt(s.r.save)}</b> <span class="est">추정</span></span>`;
-    // 하나합에 연결된 자산(하나은행 포함) 중 재원으로 고른 자산 기준. 더 연결하면 정확해진다는 안내를 함께 둠
-    let note = m.key === 'retire' ? '하나합에 연결된 연금 자산 중 재원으로 고른 자산을 반영한 준비율이에요.' : '하나합에 연결된 자산 중 재원으로 고른 자산을 반영한 준비율이에요.';
-    if (m.key === 'wed' && s.w.partner > 0) note += ' 결혼할 분 자산도 함께 봐요.';
-    const more = hasMy() ? '다른 금융사 자산을 더 연결하면 준비율이 더 정확해져요.' : '아직 하나은행 자산만 연결돼 있어요. 다른 금융사 자산을 연결하면 준비율이 더 정확해져요.';
-    document.getElementById('scopeNote').innerHTML = `${note}<br><span class="scopemore">${more}</span>`;
+    // 준비율 기준 안내 (하나합 연결 자산 중 재원) + 더 연결하면 정확해진다는 안내
+    const slotOn = !hasMy() && !m.slotClosed;
+    const base = `<b>하나합 연결 ${m.key === 'retire' ? '연금' : '자산'}</b> 중 재원 기준이에요${m.key === 'wed' && s.w.partner > 0 ? '<br><span class="s1sub">결혼할 분 자산도 포함했어요</span>' : ''}`;
+    const more = slotOn ? '다른 금융사도 연결하면 더 정확해져요' : '연결할수록 더 정확해져요';
+    const go = hasMy() ? '더 연결하기' : '다른 금융사 연결';
+    document.getElementById('scopeBox').innerHTML =
+      `<div class="s1"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>${base}</span></div>` +
+      (slotOn ? `<div class="s2"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg><span>${more}</span></div>`
+              : `<button type="button" class="s2" onclick="go('link')"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg><span>${more}</span><span class="go">${go} ›</span></button>`);
     document.getElementById('todo').textContent = todoOf(m, s);
     document.getElementById('kindDetail').innerHTML = detailHTML(m, s);
 
