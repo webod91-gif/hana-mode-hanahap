@@ -178,6 +178,19 @@
   .fundamt input{width:120px;flex:none;text-align:right;padding:10px 12px}
   .catnote{font-size:12px;line-height:1.5;color:var(--warn-body);background:var(--warn-bg);border-radius:10px;padding:8px 10px;margin:6px 0 2px 4px}
   .catnote.warn{color:#8A1F1A;background:#FDECEA}
+  /* devnav-fix: 시안 이동 탭 6개를 한 줄로 */
+  .devnav{gap:4px;padding:12px 8px 0}
+  .devnav a{padding:6px 8px}
+  h1.hero{word-break:keep-all}
+  .scopemore{color:var(--text-caption);font-size:12px}
+  /* [검토 중] 그림 채우기 */
+  .picinl{display:inline-block;width:52px;height:52px;vertical-align:-10px;margin-right:12px;background:var(--row);border-radius:16px;padding:6px}
+  .picsvg{width:40px;height:40px}
+  .picsvg path,.picsvg circle{stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+  .pic-base *{fill:#fff;stroke:#C9D0D4}
+  .pic-fill *{fill:#BFEDE3;stroke:var(--teal)}
+  .picsvg .cut{fill:none!important}
+  .picsvg .ring{fill:none!important;stroke-width:6}
   .chipsel input[type=radio]{width:20px;height:20px;padding:0;margin:0;accent-color:var(--teal-btn);flex:none}
   .chipsel:has(input:checked) .muted{color:var(--teal-text)}
   @media (prefers-reduced-motion: reduce){ .toast,.switch{transition:none} }
@@ -218,6 +231,7 @@
   <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></symbol>
   <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16V12l2-5h10l2 5v4"/><path d="M3 16h18v2H3zM5 12h14"/><circle cx="7.5" cy="16" r="1.5"/><circle cx="16.5" cy="16" r="1.5"/></symbol>
   <symbol id="i-building" viewBox="0 0 24 24"><path d="M5 21V5l7-2v18M12 8l7 2v11M3 21h18M8 8h1M8 12h1M8 16h1M15 13h1M15 17h1"/></symbol>
+  <symbol id="i-dice" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></symbol>
   <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.5v.01"/></symbol>
 </svg>
 
@@ -872,6 +886,36 @@
       ${cf.map(x => `<div class="warnbox"><b>자금 충돌: ${esc(x.a.name)}</b>${x.uses.map(u => `${esc(u[0].name)} ${fmt(u[1])}`).join(' + ')}, 합계 ${fmt(x.total)}. 쓸 수 있는 금액(${fmt(availOf(x.a))})보다 ${fmt(x.over)} 많아요. 재원 설정에서 나눠 주세요.</div>`).join('')}</div>`;
   }
 
+  /* ---------- 자동 이름 (D-013): 손님이 이름을 정하지 않으면 감성 이름을 붙여요 ---------- */
+  const NICK = {
+    home:   [['햇살 드는','창 넓은','볕 좋은','바람 잘 드는','포근한','골목 끝'], ['첫 거실','우리 현관','작은 서재','베란다 화분','나만의 부엌']],
+    move:   [['설레는','가벼운','새 동네의','두근대는','볕 바뀌는'], ['열쇠 꾸러미','이삿짐 상자','첫 산책','현관 매트']],
+    wed:    [['나란한','두 사람의','같은 박자의','오래 갈'], ['식탁','우산','칫솔','약속','산책길']],
+    retire: [['느긋한','두 번째','오후 세 시의','여유로운','천천히 걷는'], ['봄','일요일','낚싯대','정원','찻잔']],
+    biz:    [['불 켜진','첫 손님 기다리는','작지만 단단한','골목 끝','나만의'], ['간판','가게','작업실','문패']],
+    custom: [['반짝이는','차곡차곡','꾸준한','작은'], ['저금통','별자리','주머니','씨앗']]
+  };
+  function nickname(key, not){
+    const [a, n] = NICK[key] || NICK.custom;
+    for (let i = 0; i < 30; i++) { const x = a[Math.floor(Math.random() * a.length)] + ' ' + n[Math.floor(Math.random() * n.length)]; if (x !== not && !state.modes.some(m => m.name === x)) return x; }
+    return a[0] + ' ' + n[0];
+  }
+  function reNick(){ F.name = nickname(FK, F.name); track('nickname_reroll', {kind: FK}); renderForm(); }
+
+  // [검토 중 시안 · docs/drafts 7번] 준비율만큼 그림 채우기. 배포 화면에서는 꺼 둠 (window.PIC_PREVIEW)
+  const PIC = {
+    home:   '<path d="M10 34 L36 12 L62 34 V64 H10 Z"/><path d="M30 64 V46 H42 V64" class="cut"/>',
+    move:   '<path d="M12 26 L36 14 L60 26 V56 L36 68 L12 56 Z"/><path d="M12 26 L36 38 L60 26 M36 38 V68" class="cut"/>',
+    wed:    '<circle cx="28" cy="42" r="16" class="ring"/><circle cx="46" cy="42" r="16" class="ring"/><path d="M40 14 l6 6 l6 -6 l-6 -6z"/>',
+    retire: '<path d="M8 60 H64"/><path d="M14 60 A22 22 0 0 1 58 60 Z"/><path d="M36 16 V24 M16 28 l5 5 M56 28 l-5 5" class="cut"/>',
+    biz:    '<path d="M10 30 L16 14 H56 L62 30 Z"/><path d="M14 30 V64 H58 V30"/><path d="M30 64 V48 H42 V64" class="cut"/>',
+    custom: '<path d="M36 10 L44 28 L64 30 L49 43 L53 63 L36 53 L19 63 L23 43 L8 30 L28 28 Z"/>'
+  };
+  function picSVG(key, pct){
+    const shape = PIC[key] || PIC.custom, y = 72 - 72 * Math.min(100, pct) / 100, uid = 'cp' + Math.random().toString(36).slice(2, 7);
+    return `<svg viewBox="0 0 72 72" class="picsvg" role="img" aria-label="준비율 ${pct}%만큼 채워진 그림"><defs><clipPath id="${uid}"><rect x="0" y="${y}" width="72" height="72"/></clipPath></defs><g class="pic-base">${shape}</g><g class="pic-fill" clip-path="url(#${uid})">${shape}</g></svg>`;
+  }
+
   /* ---------- 자산 탭 스위치 (CMP-01, D-003, REQ-008) ---------- */
   function syncSwitch(){
     const btn = document.getElementById('modeSwitch');
@@ -950,7 +994,7 @@
     if (!m) return;
 
     document.getElementById('modeSel').innerHTML = state.modes.map(x =>
-      `<option value="${x.id}" ${x.id === m.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('');
+      `<option value="${x.id}" ${x.id === m.id ? 'selected' : ''}>${x.kind}${state.modes.filter(y => y.kind === x.kind).length > 1 ? ' · ' + esc(x.name) : ''}</option>`).join('');
     const s = summarize(m), linked = myUsed(m) > 0;
     document.getElementById('homeTiles').innerHTML = (TILES[m.key] || TILES.custom).map(([ic, name], i) =>
       `<button class="tile" onclick="${tileAction(name)}"><span class="box"><svg class="ic c${i+1}"><use href="#${ic}"/></svg></span><span>${name}</span></button>`).join('');
@@ -959,10 +1003,11 @@
     ci.innerHTML = '<b>이렇게 계산해요</b>' + calcText(m);
 
     document.getElementById('modeKind').textContent = m.kind;
+    document.getElementById('modeKind').style.display = 'none';   // 종류는 위 선택 상자에 있어 카드에서는 이름만 (D-013)
     document.getElementById('dday').textContent = dday(m.date);
     document.getElementById('modeName').textContent = m.name;
     document.getElementById('modeGoal').textContent = goalLine(m, s);
-    document.getElementById('pct').textContent = s.pct + '%';
+    document.getElementById('pct').innerHTML = (window.PIC_PREVIEW ? `<span class="picinl">${picSVG(m.key, s.pct)}</span>` : '') + s.pct + '%';
     document.getElementById('barFill').style.width = s.pct + '%';
     document.getElementById('savedLbl').textContent = s.labels[0];
     document.getElementById('gapLbl').textContent = s.labels[1];
@@ -971,9 +1016,11 @@
     const ex = document.getElementById('extraRow');
     ex.style.display = m.key === 'retire' ? 'flex' : 'none';
     if (m.key === 'retire') ex.innerHTML = `<span>매달 더 모을 돈</span><span><b>${fmt(s.r.save)}</b> <span class="est">추정</span></span>`;
-    let note = linked ? `하나합으로 연결한 자산 ${myUsed(m)}개를 재원으로 쓰고 있어요.` : (m.key === 'retire' ? '하나은행 연금 자산만 재원으로 반영됐어요.' : '하나은행 자산만 재원으로 반영된 준비율이에요.');
+    // 하나합에 연결된 자산(하나은행 포함) 중 재원으로 고른 자산 기준. 더 연결하면 정확해진다는 안내를 함께 둠
+    let note = m.key === 'retire' ? '하나합에 연결된 연금 자산 중 재원으로 고른 자산을 반영한 준비율이에요.' : '하나합에 연결된 자산 중 재원으로 고른 자산을 반영한 준비율이에요.';
     if (m.key === 'wed' && s.w.partner > 0) note += ' 결혼할 분 자산도 함께 봐요.';
-    document.getElementById('scopeNote').textContent = note;
+    const more = hasMy() ? '다른 금융사 자산을 더 연결하면 준비율이 더 정확해져요.' : '아직 하나은행 자산만 연결돼 있어요. 다른 금융사 자산을 연결하면 준비율이 더 정확해져요.';
+    document.getElementById('scopeNote').innerHTML = `${note}<br><span class="scopemore">${more}</span>`;
     document.getElementById('todo').textContent = todoOf(m, s);
     document.getElementById('kindDetail').innerHTML = detailHTML(m, s);
 
@@ -1089,7 +1136,7 @@
   /* ---------- ① 모드 선택·설정 (뎁스) ---------- */
   function pick(kind){
     FK = KEY_OF[kind] || 'custom';
-    F = { name: kind === '직접 만들기' ? '' : kind };
+    F = { name: nickname(KEY_OF[kind] || 'custom') };
     if (FK === 'home' || FK === 'move') F.commute = '45';
     if (FK === 'retire') { F.rate = 3; F.yrs = 20; }
     if (FK === 'biz') { F.months = 6; F.lmonths = 6; F.type = 'food'; F.staff = 'solo'; }
@@ -1163,7 +1210,7 @@
   function renderForm(){
     const k = FK;
     let h = `<button type="button" class="pillbtn small" style="margin-bottom:4px" onclick="fillDemo()"><svg class="ic"><use href="#i-pencil"/></svg>시연용 예시값 채우기</button>`;
-    h += fld('name', '목표 이름', { type: 'text', ph: k === 'custom' ? '예: 유학 준비' : '예: ' + KIND[k] });
+    h += fld('name', '목표 이름', { type: 'text', ph: '비워 두면 자동으로 지어 드려요', help: '정하지 않아도 이름을 자동으로 붙여요. 언제든 바꿀 수 있어요.' }) + `<button type="button" class="pillbtn small" style="margin-top:6px" onclick="reNick()"><svg class="ic"><use href="#i-dice"/></svg>다른 이름 추천</button>`;
     if (k === 'home') {
       h += homeBlock() + sh('목표 시기') + fld('date', '목표 날짜', { type: 'date' });
     } else if (k === 'move') {
@@ -1263,21 +1310,21 @@
     if (dup) err.innerHTML = '이미 진행 중인 모드예요. <button class="link-btn" onclick="switchMode(' + dup.id + ')">그 모드로 갈까요?</button>';
     else err.textContent = msg;
     const filled = FK === 'retire' ? (num(F.age) && num(F.rAge) && s.r.goal > 0) : (F.date && s.target > 0);
-    document.getElementById('startBtn').disabled = !(name && filled) || !!msg || !!dup;
+    document.getElementById('startBtn').disabled = !filled || !!msg || !!dup;
   }
 
   // 시연용 예시값 (교육용 가상값)
   function fillDemo(){
     const d = n => addMonths(n, '28');
     const ex = {
-      home: { name:'내 집 마련', how:'reco', inc:6000, inc2:3000, debt:600, workQ:'서울 중구 을지로', work:'도심', commute:'45', first:true, date:'2031-12-31', area: 5 },
-      move: { name:'이사', own:'rent', curDep:20000, newDep:35000, rentM:'', moveCost:250, extra:800, jl:'yes', jLoan:10000, addr:'[예시] 서울 마포구 ○○로 00, 101동 1001호', reg:true, date:d(6) },
-      wed: { name:'결혼', share:'together', pName:'이하나', pAmt:2000, c_hall:2000, m_hall:addMonths(9), c_sdm:400, m_sdm:addMonths(6), c_trip:800, m_trip:addMonths(9), c_gift:1000, m_gift:addMonths(7), c_nest:1500, m_nest:addMonths(8), c_etc:300, m_etc:addMonths(8), date:d(9) },
-      retire: { name:'은퇴', age:45, rAge:60, nps:98, npsPaid:4800, npsYears:18, sev:8000, goal:300, rate:3, yrs:25, biz:'yes' },
-      custom: { name:'유학 준비', amt:5000, date:d(18) }
+      home: { how:'reco', inc:6000, inc2:3000, debt:600, workQ:'서울 중구 을지로', work:'도심', commute:'45', first:true, date:'2031-12-31', area: 5 },
+      move: { own:'rent', curDep:20000, newDep:35000, rentM:'', moveCost:250, extra:800, jl:'yes', jLoan:10000, addr:'[예시] 서울 마포구 ○○로 00, 101동 1001호', reg:true, date:d(6) },
+      wed: { share:'together', pName:'이하나', pAmt:2000, c_hall:2000, m_hall:addMonths(9), c_sdm:400, m_sdm:addMonths(6), c_trip:800, m_trip:addMonths(9), c_gift:1000, m_gift:addMonths(7), c_nest:1500, m_nest:addMonths(8), c_etc:300, m_etc:addMonths(8), date:d(9) },
+      retire: { age:45, rAge:60, nps:98, npsPaid:4800, npsYears:18, sev:8000, goal:300, rate:3, yrs:25, biz:'yes' },
+      custom: { amt:5000, date:d(18) }
     };
     const bizEx = { food:{dep:3000,key:2000,inter:4000,stock:500,etc:500,fixed:500,life:300}, retail:{dep:3000,key:3000,inter:2500,stock:2000,etc:300,fixed:600,life:300}, online:{dep:0,key:0,inter:300,stock:1500,etc:800,fixed:150,life:300}, service:{dep:2000,key:500,inter:2500,stock:300,etc:500,fixed:400,life:300} };
-    if (FK === 'biz') Object.assign(F, bizEx[F.type || 'food'], { name: F.name || '창업', months:6, lmonths:6, region:'[예시] 서울 마포구', date:d(12), loanPlan:5000, sev: retireMode() ? 3000 : '' });
+    if (FK === 'biz') Object.assign(F, bizEx[F.type || 'food'], { months:6, lmonths:6, region:'[예시] 서울 마포구', date:d(12), loanPlan:5000, sev: retireMode() ? 3000 : '' });
     else Object.assign(F, ex[FK]);
     track('demo_fill', {kind: FK});
     renderForm();
@@ -1285,6 +1332,7 @@
 
   function startMode(){
     const m = draftMode();
+    if (!m.name.trim()) m.name = nickname(m.key);
     const name = m.name.trim();
     if (!name || state.modes.some(x => x.name.toLowerCase() === name.toLowerCase())) { validate(); return; }
     Object.assign(m, { id: state.nextId++, name, lastTime: '', slotClosed: false, checks: {}, created: nowHM() });

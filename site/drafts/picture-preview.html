@@ -1,0 +1,1385 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[검토용 시안] 하나원큐 MODE 시안 (예시 데이터)</title>
+<style>
+  /* 디자인 토큰: design/04_하나원큐_실제앱_시각규칙.md (실제 앱 캡처 04~08 기준, D-009)
+     색 대비: 흰 글씨 버튼은 #008573(4.6:1), 연민트 위 글씨는 #007A68(4.7:1). #00A38E는 막대·큰 숫자·아이콘에만 */
+  :root{
+    --teal:#00A38E; --teal-btn:#008573; --teal-text:#007A68; --mint:#E2F7F3; --mint-line:#C9EDE5;
+    --grad-a:#A9EDEE; --grad-b:#E2FCF3;
+    --warn-bg:#FFF8EC; --warn-border:#F1D9AE; --warn-title:#6B4A12; --warn-body:#5A4A30;
+    --text:#1A1A1A; --text-sub:#4A5551; --text-caption:#6B7076;
+    --bg:#F1F2F4; --card:#FFFFFF; --row:#F4F5F7; --pill:#E4E8EB; --line:#EEF0F2; --input-line:#D9DDE1;
+    --r-card:20px; --r-button:14px; --r-input:12px; --r-pill:999px;
+    --font:'Hana2', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#DADFE3;font-family:var(--font);color:var(--text);word-break:keep-all}
+  .ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  /* 시안 이동 탭 (발표·검토용, 손님 화면 아님) */
+  .devnav{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:12px 12px 0;max-width:390px;margin:0 auto}
+  .devnav a{font-size:12px;color:var(--text-sub);text-decoration:none;padding:6px 10px;border-radius:var(--r-pill);border:1px solid var(--input-line);background:#fff}
+  .devnav a.on{background:#3A4047;color:#fff;border-color:#3A4047}
+  /* 휴대폰 화면: 자산 탭 맨 위만 민트 그라데이션 (캡처 04) */
+  .phone{width:390px;max-width:100%;min-height:844px;margin:12px auto 24px;position:relative;
+    background:linear-gradient(180deg,rgba(241,242,244,0) 0,var(--bg) 300px),linear-gradient(115deg,var(--grad-a),var(--grad-b) 70%);background-color:var(--bg)}
+  /* 자산 탭 상단: 큰 제목 + 오른쪽 아이콘 */
+  .appbar{padding:18px 16px 10px;display:flex;align-items:center;gap:4px}
+  .app-title{font-size:24px;font-weight:700;margin:0;flex:1}
+  .iconbtn{width:40px;height:44px;border:0;background:none;color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+  /* CMP-01 모드 스위치: 하나카드 트래블로그 "여행 모드/여행 중" 토글과 같은 모양 (D-010)
+     꺼짐 = 연회청 알약 + 왼쪽 흰 원 안 회색 전원 아이콘 / 켜짐 = 녹색 그라데이션 알약(트래블로그 파랑을 하나원큐 녹색톤으로) + 오른쪽 흰 원 안 녹색 아이콘 */
+  .switch{height:40px;min-width:118px;justify-content:space-between;border:0;border-radius:var(--r-pill);padding:0 16px 0 5px;display:flex;align-items:center;gap:6px;font-family:inherit;font-size:15px;font-weight:500;letter-spacing:-.2px;cursor:pointer;background:#E8EFF2;color:#4B5557;transition:background .25s,color .25s;margin-right:2px;position:relative}
+  .switch::after{content:"";position:absolute;inset:-2px -2px;}  /* 터치 영역 44px 확보 */
+  .switch .pw{width:30px;height:30px;padding:6px;background:#fff;border-radius:50%;color:#65696C;stroke-width:2.2}
+  .switch span{flex:none}
+  .switch.on{background:linear-gradient(90deg,#006656 0%,#00A08A 100%);color:#fff;padding:0 5px 0 16px}
+  .switch.on .pw{order:2;color:#00806F}
+  .switch.on span{order:1}
+  main{padding:8px 16px 96px}
+  .screen{display:none}.screen.on{display:block}
+  h1.hero{font-size:22px;line-height:1.35;font-weight:700;margin:4px 0 8px}
+  h2{font-size:17px;font-weight:700;margin:0 0 12px;line-height:1.4}
+  /* 카드: 흰색, 테두리 없음 (캡처 05·06) */
+  .card{background:var(--card);border-radius:var(--r-card);padding:20px;margin-bottom:12px}
+  .card.tint{background:var(--card)}
+  .muted{color:var(--text-caption);font-size:13px;line-height:1.5}
+  .sub{color:var(--text-sub);font-size:15px;line-height:1.5}
+  .fine{font-size:11px;color:var(--text-caption);line-height:1.6;margin-top:12px}
+  .tag{display:inline-block;font-size:12px;font-weight:700;color:var(--teal-text);background:var(--mint);border-radius:var(--r-pill);padding:4px 10px}
+  .est{display:inline-block;font-size:11px;color:var(--warn-title);border:1px solid var(--warn-border);background:var(--warn-bg);border-radius:6px;padding:1px 6px;margin-left:4px;font-weight:400;vertical-align:middle}
+  .warnbox{background:var(--warn-bg);border:1px solid var(--warn-border);border-radius:var(--r-button);padding:12px 14px;font-size:12px;color:var(--warn-body);line-height:1.5;margin-top:12px}
+  .warnbox b{display:block;color:var(--warn-title);font-size:13px;margin-bottom:4px}
+  .safe{display:flex;gap:8px;align-items:center;background:var(--row);border-radius:var(--r-button);padding:12px 14px;color:var(--text-sub);font-size:13px;line-height:1.5;margin-top:14px}
+  .safe .ic{color:var(--teal);width:20px;height:20px}
+  .big{font-size:32px;font-weight:700;color:var(--text);margin:4px 0 8px}
+  .bar{height:10px;background:var(--line);border-radius:var(--r-pill);overflow:hidden;margin:8px 0}
+  .bar i{display:block;height:100%;background:var(--teal);border-radius:var(--r-pill)}
+  .amt{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .amt:last-child{border-bottom:0}
+  .amt b{font-size:16px;color:var(--text)}
+  /* 버튼: 주요 = 청록 / 보조 = 연민트 + 청록 글씨 (캡처 04 "예·아니요") */
+  .btn{display:block;width:100%;height:52px;border:0;border-radius:var(--r-button);font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;background:var(--teal-btn);color:#fff;margin-top:10px}
+  .btn:disabled{background:var(--pill);color:var(--text-caption);cursor:not-allowed}
+  .btn.sub{height:48px;background:var(--mint);color:var(--teal-text);border:0;font-size:15px;font-weight:700}
+  .btn.tint{height:48px;background:var(--mint);color:var(--teal-text);font-size:15px;font-weight:700;border:0}
+  .btn.small{display:inline-block;width:auto;height:44px;padding:0 14px;font-size:14px;margin:0}
+  .btn.ghost{background:#fff;color:var(--text-sub);font-weight:500}
+  .link-btn{background:none;border:0;color:var(--text-sub);font-family:inherit;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:0 0 0 8px;min-height:44px}
+  /* 회색 알약 버튼 "⊕ 자산연결" (캡처 08) */
+  .pillbtn{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 18px;border:0;border-radius:var(--r-pill);background:var(--pill);color:var(--text-sub);font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
+  .pillbtn .ic{width:20px;height:20px;color:var(--text-sub)}
+  .center{text-align:center}
+  /* 카드 안 회색 둥근 줄 + 오른쪽 › (캡처 06·07) */
+  .grayrow{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--row);border-radius:12px;padding:14px;font-size:14px;color:var(--text);margin-top:10px}
+  .grayrow .ic{width:18px;height:18px;color:var(--text-caption)}
+  /* 목록 줄 (모드 고르기) */
+  .rowbtn{width:100%;background:#fff;border:0;display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 0;border-bottom:1px solid var(--line);font-family:inherit;font-size:16px;text-align:left;color:var(--text);cursor:pointer}
+  .rowbtn:last-child{border-bottom:0}
+  .rowbtn .ibox{width:44px;height:44px;border-radius:14px;background:var(--row);display:flex;align-items:center;justify-content:center;flex:none}
+  .rowbtn small{display:block;color:var(--text-caption);font-size:13px;margin-top:2px}
+  .rowbtn .chev{margin-left:auto;color:var(--text-caption);width:20px;height:20px}
+  .rowbtn .txt{flex:1}
+  /* 입력 */
+  label{display:block;font-size:13px;color:var(--text-sub);margin:14px 0 6px}
+  input,select{width:100%;padding:12px;border:1px solid var(--input-line);border-radius:var(--r-input);font-size:15px;background:#fff;font-family:inherit;color:var(--text)}
+  .err{color:#B81D18;font-size:12px;margin-top:6px;min-height:16px;line-height:1.5}
+  .err .link-btn{color:var(--teal-text)}
+  /* 선택 칩 */
+  .chipsel{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;border:0;border-radius:12px;margin-bottom:8px;background:var(--row);font-size:15px;cursor:pointer}
+  .chipsel input{width:20px;height:20px;padding:0;margin:0;accent-color:var(--teal-btn)}
+  .chipsel:has(input:checked){background:var(--mint);color:var(--teal-text);font-weight:700}
+  /* 바로가기 타일: 색 있는 아이콘 (캡처 03·07) */
+  .tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;text-align:center}
+  .tile{background:none;border:0;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;color:var(--text);min-height:44px}
+  .tile .box{width:48px;height:48px;border-radius:16px;background:var(--row);display:flex;align-items:center;justify-content:center}
+  .tile span{font-size:12px;line-height:1.3}
+  .c1{color:#00A38E}.c2{color:#E5487A}.c3{color:#7A68E8}.c4{color:#E9862B}.c5{color:#3C86E8}
+  /* 모드 선택 행 */
+  .modebar{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+  .modebar select{flex:1;font-weight:700;height:44px;border:0;background:#fff}
+  .modebar .btn.small{white-space:nowrap;background:#fff;color:var(--teal-text)}
+  /* 재계산 */
+  .ba{display:flex;gap:8px;align-items:stretch}
+  .ba div{flex:1;background:var(--row);border-radius:16px;padding:14px;text-align:center;font-size:13px;color:var(--text-sub)}
+  .ba div:last-child{background:var(--mint);color:var(--teal-text)}
+  .ba b{display:block;font-size:28px;color:var(--text);margin:4px 0}
+  .ba div:last-child b{color:var(--teal-text)}
+  .ba .arrow{align-self:center;color:var(--text-caption);flex:0 0 auto;padding:0 2px;background:none!important}
+  .time{font-size:12px;color:var(--text-caption)}
+  /* 선택된 모드 줄 */
+  .rowbtn.sel{background:var(--mint);border-radius:14px;margin:0 -10px;padding-left:10px;padding-right:10px;width:calc(100% + 20px);font-weight:700}
+  .rowbtn.sel .ibox{background:#fff}
+  .rowbtn.sel small{font-weight:400}
+  .demo-tag{display:inline-block;font-size:11px;font-weight:700;color:var(--text-caption);background:var(--pill);border-radius:var(--r-pill);padding:2px 8px;margin-left:6px;vertical-align:middle}
+  .modecard-top{display:flex;justify-content:space-between;align-items:center}
+  .modecard-pct{font-size:26px;font-weight:700;color:var(--text);margin:8px 0 4px}
+  .calcinfo{display:none;margin-top:12px}
+  .calcinfo.on{display:block}
+  /* 자산 탭 맨 아래 (캡처 08) */
+  .assetfoot{text-align:center;padding:12px 0 4px}
+  .assetfoot .links{margin-top:6px}
+  .assetfoot .links span{color:var(--input-line)}
+  .assetfoot .slogan{font-size:13px;color:var(--text-caption);margin-top:16px}
+  .assetfoot .slogan b{color:var(--teal-text)}
+  /* 하단 탭 바 (캡처 04~08) */
+  .tabbar{position:sticky;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(5,1fr);height:76px;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -1px 2px rgba(0,0,0,.04);padding:10px 0 14px}
+  .tabbar button{background:none;border:0;font-family:inherit;font-size:11px;color:var(--text-caption);display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
+  .tabbar .ic{width:22px;height:22px}
+  .tabbar .on{color:var(--text);font-weight:700}
+  .tabbar .on .dot{width:22px;height:22px;border-radius:50%;background:#1A1A1A;color:#fff;display:flex;align-items:center;justify-content:center}
+  .tabbar .on .dot .ic{width:14px;height:14px;stroke-width:2.4}
+  /* 안내 메시지 (토스트) */
+  .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);max-width:340px;width:calc(100% - 48px);background:#1A1A1A;color:#fff;font-size:14px;line-height:1.5;text-align:center;padding:12px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:10}
+  .toast.on{opacity:1}
+  /* 모드 설정 화면 */
+  .seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+  .seg button{flex:1 1 30%;min-height:44px;border:0;border-radius:12px;background:var(--row);font-family:inherit;font-size:14px;color:var(--text-sub);cursor:pointer;padding:8px 10px;line-height:1.35}
+  .seg button.on{background:var(--mint);color:var(--teal-text);font-weight:700;box-shadow:inset 0 0 0 1.5px var(--teal-btn)}
+  .sub-h{font-size:15px;font-weight:700;margin:22px 0 6px;color:var(--text)}
+  .sub-h.big-h{font-size:17px;margin-top:28px;padding-top:16px;border-top:1px solid var(--line)}
+  .pair{display:flex;gap:8px}.pair>div{flex:1;min-width:0}.pair>div.narrow{flex:0 0 42%}
+  .loadrow{display:flex;align-items:center;gap:6px;margin-top:2px}
+  .pillbtn.small{height:36px;font-size:13px;padding:0 14px}
+  .sumbox{background:var(--mint);border-radius:14px;padding:14px 16px;margin-top:18px}
+  .sumbox .amt{border-color:#CDEDE5}
+  .grayrow.btnrow{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}
+  .grayrow b{font-weight:700}
+  .tag.warm{background:#FFF1E6;color:#8A4A12}
+  .ic.inl{width:20px;height:20px;vertical-align:-5px;margin-right:6px}
+  .stack{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--line);margin:4px 0 8px}
+  .stack i{display:block;height:100%}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
+  /* select-arrow: 모드 선택 상자 화살표를 오른쪽 끝에서 안쪽으로 (좌우 여백 대칭) */
+  .modebar select{-webkit-appearance:none;appearance:none;padding:0 44px 0 16px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%234A5551' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center;background-size:18px 18px}
+  .wseg button{flex:1 1 30%}
+  /* 연결·재원 화면 */
+  .ctxbar{background:#fff;border-radius:var(--r-pill);padding:10px 16px;font-size:13px;color:var(--text-sub);margin-bottom:10px}
+  .stepper{display:flex;gap:6px;margin:4px 0 14px}
+  .stepper span{flex:1;text-align:center;font-size:12px;padding:6px 0;border-radius:var(--r-pill);background:rgba(255,255,255,.7);color:var(--text-caption)}
+  .stepper span.on{background:var(--mint);color:var(--teal-text);font-weight:700}
+  .catgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .catbtn{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 0;border:0;border-radius:14px;background:none;font-family:inherit;font-size:13px;color:var(--text);cursor:pointer;min-height:44px}
+  .catbtn .box{width:48px;height:48px;border-radius:16px;background:var(--row);display:flex;align-items:center;justify-content:center}
+  .catbtn.on{background:var(--mint);color:var(--teal-text);font-weight:700;box-shadow:inset 0 0 0 1.5px var(--teal-btn)}
+  .catbtn.on .box{background:#fff}
+  .box.sm{width:36px;height:36px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+  .box.sm .ic{width:20px;height:20px}
+  .chipsel.found{min-height:60px}
+  .spinner{width:40px;height:40px;margin:0 auto;border-radius:50%;border:4px solid var(--mint);border-top-color:var(--teal);animation:spin 1s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .fundrow{padding:10px 0;border-bottom:1px solid var(--line)}
+  .fundrow:last-child{border-bottom:0}
+  .fundamt{display:flex;align-items:center;gap:8px;margin:8px 0 0 4px;font-size:13px;color:var(--text-sub)}
+  .fundamt span:first-child{flex:1}
+  .fundamt input{width:120px;flex:none;text-align:right;padding:10px 12px}
+  .catnote{font-size:12px;line-height:1.5;color:var(--warn-body);background:var(--warn-bg);border-radius:10px;padding:8px 10px;margin:6px 0 2px 4px}
+  .catnote.warn{color:#8A1F1A;background:#FDECEA}
+  /* devnav-fix: 시안 이동 탭 6개를 한 줄로 */
+  .devnav{gap:4px;padding:12px 8px 0}
+  .devnav a{padding:6px 8px}
+  h1.hero{word-break:keep-all}
+  .scopemore{color:var(--text-caption);font-size:12px}
+  /* [검토 중] 그림 채우기 */
+  .picinl{display:inline-block;width:52px;height:52px;vertical-align:-10px;margin-right:12px;background:var(--row);border-radius:16px;padding:6px}
+  .picsvg{width:40px;height:40px}
+  .picsvg path,.picsvg circle{stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+  .pic-base *{fill:#fff;stroke:#C9D0D4}
+  .pic-fill *{fill:#BFEDE3;stroke:var(--teal)}
+  .picsvg .cut{fill:none!important}
+  .picsvg .ring{fill:none!important;stroke-width:6}
+  .chipsel input[type=radio]{width:20px;height:20px;padding:0;margin:0;accent-color:var(--teal-btn);flex:none}
+  .chipsel:has(input:checked) .muted{color:var(--teal-text)}
+  @media (prefers-reduced-motion: reduce){ .toast,.switch{transition:none} }
+</style>
+</head>
+<body>
+<div style="background:#3A4047;color:#fff;font-size:12px;line-height:1.5;padding:8px 14px;text-align:center">검토용 시안 · 그림 채우기 (팀 논의 과제, 배포 화면에는 없음)</div>
+<!-- 아이콘 세트 (선 아이콘, 이모지 사용 안 함) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4"/><path d="M12 11v10"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.5-7 10-7 10z"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-bar" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 12h.01M13 12h.01M9 16h.01M13 16h.01"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.5 8-8 9-4.5-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5"/><path d="M5 9v9M10 9v9M14 9v9M19 9v9M3 20h18"/></symbol>
+  <symbol id="i-pie" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-pluscircle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="3"/><path d="M6 9V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/><path d="M8 5V4M16 5V4"/></symbol>
+  <symbol id="i-tabhome" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M9 15h6"/></symbol>
+  <symbol id="i-won" viewBox="0 0 24 24"><path d="M6 8l2.5 8L12 9l3.5 7L18 8M5 12h14"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="13" rx="3"/><path d="M9 7a3 3 0 0 1 6 0"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 15l3-3 2 2 3-4"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><path d="M4 18h16"/><path d="M7 18a5 5 0 0 1 10 0"/><path d="M12 6v2M5.6 9.6l1.4 1.4M18.4 9.6L17 11M3 14h2M19 14h2"/></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5 11v9h14v-9M10 20v-5h4v5"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5"/></symbol>
+  <symbol id="i-smile" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M9 10v.01M15 10v.01M8.5 14a4 4 0 0 0 7 0"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16V12l2-5h10l2 5v4"/><path d="M3 16h18v2H3zM5 12h14"/><circle cx="7.5" cy="16" r="1.5"/><circle cx="16.5" cy="16" r="1.5"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M5 21V5l7-2v18M12 8l7 2v11M3 21h18M8 8h1M8 12h1M8 16h1M15 13h1M15 17h1"/></symbol>
+  <symbol id="i-dice" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.5v.01"/></symbol>
+</svg>
+
+<!-- 시안 화면 이동 (발표·검토용, 손님 화면 아님) -->
+<nav class="devnav">
+  <a href="#/off" data-r="off">⓪ 자산</a>
+  <a href="#/start" data-r="start">① 등록</a>
+  <a href="#/home" data-r="home">② 홈</a>
+  <a href="#/link" data-r="link">③ 연결</a>
+  <a href="#/result" data-r="result">④ 결과</a>
+  <a href="#/fund" data-r="fund">⑤ 재원</a>
+</nav>
+
+<div class="phone">
+  <header class="appbar">
+    <h1 class="app-title">자산</h1>
+    <button class="switch" id="modeSwitch" role="switch" aria-checked="false" aria-label="준비 모드 꺼짐. 누르면 켜져요" onclick="toggleMode()">
+      <svg class="ic pw" aria-hidden="true"><use href="#i-power"/></svg>
+      <span id="swLabel">준비 모드</span>
+    </button>
+    <button class="iconbtn" aria-label="자산 추가" onclick="go('link')"><svg class="ic"><use href="#i-plus"/></svg></button>
+    <button class="iconbtn" aria-label="원큐지갑" onclick="demoMove('원큐지갑')"><svg class="ic"><use href="#i-wallet"/></svg></button>
+  </header>
+
+  <main>
+    <!-- ① 모드 선택·등록 -->
+    <section class="screen" id="start">
+      <h1 class="hero">지금 준비하고 있는 일이 있나요?</h1>
+      <p class="sub">목표를 정하면 자산 탭에서 필요한 것만 보여 드려요.</p>
+      <div class="card" style="margin-top:12px;padding:6px 18px">
+        <button class="rowbtn" data-kind="내 집 마련" onclick="pick('내 집 마련')"><span class="ibox"><svg class="ic c1"><use href="#i-home"/></svg></span><span class="txt">내 집 마련<small>살고 싶은 집·소득과 직장 기준 추천·금액으로 정해요</small></span><svg class="ic chev"><use href="#i-chev"/></svg></button>
+        <button class="rowbtn" data-kind="이사" onclick="pick('이사')"><span class="ibox"><svg class="ic c4"><use href="#i-box"/></svg></span><span class="txt">이사<small>전월세 보증금·이사비·등기부등본까지 챙겨요</small></span><svg class="ic chev"><use href="#i-chev"/></svg></button>
+        <button class="rowbtn" data-kind="결혼" onclick="pick('결혼')"><span class="ibox"><svg class="ic c2"><use href="#i-heart"/></svg></span><span class="txt">결혼<small>둘의 자산과 예식·스드메·신혼여행 비용을 함께 봐요</small></span><svg class="ic chev"><use href="#i-chev"/></svg></button>
+        <button class="rowbtn" data-kind="은퇴" onclick="pick('은퇴')"><span class="ibox"><svg class="ic c5"><use href="#i-sun"/></svg></span><span class="txt">은퇴<small>국민연금·개인연금·퇴직금으로 매달 받을 돈을 계산해요</small></span><svg class="ic chev"><use href="#i-chev"/></svg></button>
+        <button class="rowbtn" data-kind="창업" onclick="pick('창업')"><span class="ibox"><svg class="ic c3"><use href="#i-store"/></svg></span><span class="txt">창업<small>초기 자금과 버틸 돈, 정책자금까지 준비해요</small></span><svg class="ic chev"><use href="#i-chev"/></svg></button>
+        <button class="rowbtn" data-kind="직접 만들기" onclick="pick('직접 만들기')"><span class="ibox"><svg class="ic c3"><use href="#i-pencil"/></svg></span><span class="txt">직접 만들기<small>목표 이름·금액·날짜를 직접 입력해요</small></span><svg class="ic chev"><use href="#i-chev"/></svg></button>
+      </div>
+
+      <div class="card" id="form" style="display:none">
+        <h2 id="formTitle">목표 정하기</h2>
+        <div id="formBody"></div>
+        <div class="sumbox" id="formSum" style="display:none"></div>
+        <div class="err" id="formErr"></div>
+        <button class="btn" id="startBtn" disabled onclick="startMode()">모드 시작</button>
+      </div>
+
+      <button class="btn ghost" onclick="go('off')">나중에 할게요</button>
+      <p class="fine">"나중에 할게요"를 누르면 자산 탭 화면(모드 꺼짐)으로 돌아가요.</p>
+    </section>
+
+    <!-- ② 모드 홈과 연결 제안 -->
+    <section class="screen" id="home">
+      <!-- 스위치 꺼짐: 기존 자산 탭 -->
+      <div id="offView" style="display:none">
+        <div class="card">
+          <h2>자산 메뉴</h2>
+          <div class="tiles">
+            <button class="tile" onclick="demoMove('총자산')"><span class="box"><svg class="ic c1"><use href="#i-pie"/></svg></span><span>총자산</span></button>
+            <button class="tile" onclick="demoMove('실물자산')"><span class="box"><svg class="ic c3"><use href="#i-home"/></svg></span><span>실물자산</span></button>
+            <button class="tile" onclick="demoMove('지출')"><span class="box"><svg class="ic c2"><use href="#i-receipt"/></svg></span><span>지출</span></button>
+            <button class="tile" onclick="demoMove('신용정보')"><span class="box"><svg class="ic c5"><use href="#i-gauge"/></svg></span><span>신용정보</span></button>
+            <button class="tile" onclick="go('link')"><span class="box"><svg class="ic c4"><use href="#i-link"/></svg></span><span>연결 관리</span></button>
+          </div>
+        </div>
+        <!-- 모드 카드 (REQ-004): 모드가 있을 때 -->
+        <div class="card" id="modeCard" style="display:none">
+          <div class="modecard-top"><span class="tag" id="mcKind"></span><span class="time" id="mcDday"></span></div>
+          <h2 style="margin:12px 0 0" id="mcName"></h2>
+          <div class="modecard-pct" id="mcPct"></div>
+          <div class="bar"><i id="mcBar" style="width:0%"></i></div>
+          <div class="sub" id="mcTodo"></div>
+          <div class="muted" style="margin-top:8px">모드가 꺼져 있어요. 목표 정보는 그대로 있어요.</div>
+          <button class="btn sub" onclick="toggleMode()">준비 모드 켜기</button>
+        </div>
+        <!-- 모드가 없을 때 -->
+        <div class="card tint" id="modeIntro" style="display:none">
+          <h2>준비하는 일이 있나요?</h2>
+          <div class="sub">오른쪽 위 [준비 모드]를 켜면 목표에 필요한 것만 모아 보여 드려요.</div>
+          <button class="btn sub" onclick="toggleMode()">준비 모드 켜기</button>
+        </div>
+        <div class="assetfoot">
+          <button class="pillbtn" onclick="go('link')"><svg class="ic"><use href="#i-pluscircle"/></svg>자산연결</button>
+          <div class="links"><button class="link-btn" style="padding:0 8px" onclick="demoMove('서비스 전체')">서비스 전체</button><span>|</span><button class="link-btn" style="padding:0 8px" onclick="demoMove('연결 관리')">연결 관리</button></div>
+          <div class="slogan">내 모든 금융정보를 하나로. <b>하나합</b></div>
+        </div>
+      </div>
+
+      <!-- 스위치 켜짐, 모드 없음 -->
+      <div id="emptyHome" class="card" style="display:none">
+        <h2>등록된 모드가 없어요</h2>
+        <div class="sub">목표를 정하면 여기에 준비율이 보여요.</div>
+        <button class="btn" onclick="go('start')">모드 만들기</button>
+      </div>
+
+      <div id="homeBody" style="display:none">
+        <div class="modebar">
+          <select id="modeSel" aria-label="모드 바꾸기" onchange="switchMode(this.value)"></select>
+          <button class="btn small sub" onclick="go('start')">+ 모드 추가</button>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag" id="modeKind"></span><span class="time" id="dday"></span></div>
+          <h1 class="hero" style="margin:12px 0 4px" id="modeName"></h1>
+          <div class="muted" id="modeGoal"></div>
+          <div style="margin-top:16px" class="muted">준비율<span class="est">추정치</span></div>
+          <div class="big" id="pct"></div>
+          <div class="bar"><i id="barFill" style="width:0%"></i></div>
+          <div class="amt"><span id="savedLbl">준비 금액</span><span id="saved"></span></div>
+          <div class="amt"><span id="gapLbl">부족액</span><span id="gap"></span></div>
+          <div class="amt" id="extraRow" style="display:none"></div>
+          <div class="safe"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span id="scopeNote"></span></div>
+        </div>
+
+        <div id="kindDetail"></div>
+
+        <div class="card">
+          <h2>지금 가장 중요한 한 가지</h2>
+          <div class="sub" id="todo"></div>
+        </div>
+
+        <!-- 연결 제안 슬롯 -->
+        <div class="card tint" id="linkSlot">
+          <h2 id="linkSlotTitle">다른 은행·증권사에 모아둔 돈도 넣어볼까요?</h2>
+          <div class="sub">연결하지 않아도 모드를 쓸 수 있어요.</div>
+          <div class="center" style="margin-top:14px"><button class="pillbtn" onclick="go('link')"><svg class="ic"><use href="#i-pluscircle"/></svg>하나합으로 자산연결</button></div>
+          <div style="text-align:right"><button class="link-btn" onclick="closeSlot()">닫기</button></div>
+        </div>
+        <div class="muted" id="reopen" style="display:none;margin-bottom:12px">
+          <button class="link-btn" style="padding-left:0" onclick="openSlot()">하나합 연결 다시 보기</button>
+        </div>
+
+        <!-- 이 목표에 쓰는 자산 (재원) -->
+        <div id="fundCard"></div>
+
+        <!-- 관련 기능 (상품 안내는 맨 아래) -->
+        <div class="card">
+          <h2>함께 볼 수 있어요</h2>
+          <div class="tiles" id="homeTiles"></div>
+          <div class="warnbox calcinfo" id="calcInfo"><b>준비율은 이렇게 계산해요</b>준비율 = (하나은행에 모은 금액 + 연결한 다른 금융사 자산) ÷ 목표 금액<br>모든 금액은 추정치이고, 연결한 자산은 마지막 조회 시각 기준이에요.</div>
+          <div class="warnbox" id="loanNote"><b>대출 한도·금리 알아보기</b>조회해도 신용점수는 떨어지지 않아요. 결과는 예상치이고, 실제 신청 시 달라질 수 있어요. 준법감시인 심의필 제[ ]호</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ③ 하나합 연결: 종류 고르기 → 찾기 → 고르기 → 연결 → 잔액 → 모드 배정 -->
+    <section class="screen" id="link"><div id="linkBody"></div></section>
+
+    <!-- ⑤ 재원 설정: 모드별로 쓸 자산과 금액 -->
+    <section class="screen" id="fund"><div id="fundBody"></div></section>
+
+    <!-- ④ 재계산 결과 -->
+    <section class="screen" id="result">
+      <h1 class="hero" id="resTitle">연결 후 준비율이 달라졌어요</h1>
+      <div class="muted" style="margin-bottom:12px">모드: <b id="resultMode"></b></div>
+      <div class="card">
+        <div class="ba">
+          <div>연결 전<b id="bPct"></b>연결 전 기준</div>
+          <div class="arrow"><svg class="ic" style="width:20px;height:20px"><use href="#i-chev"/></svg></div>
+          <div>연결 후<b id="aPct"></b>재원 반영 후</div>
+        </div>
+        <div class="amt" style="margin-top:12px"><span><span id="resSavedTxt">준비 금액</span> <span class="est">추정</span></span><span id="resSaved"></span></div>
+        <div class="amt"><span><span id="resGapTxt">부족액</span> <span class="est">추정</span></span><span id="resGap"></span></div>
+        <div class="warnbox" id="resNote"></div>
+      </div>
+      <div class="card">
+        <h2>이번에 재원으로 더한 자산</h2>
+        <div id="resAdded"></div>
+      </div>
+      <div class="card">
+        <h2>오늘 할 일</h2>
+        <div class="sub" id="resTodo"></div>
+      </div>
+      <button class="btn" onclick="go('home')">모드 홈으로</button>
+      <p class="fine">자산 탭의 모드 카드에도 같은 준비율이 반영돼요.</p>
+    </section>
+
+    <p class="fine" style="text-align:center">예시 데이터예요. 실제 금액과 문구는 준법 검토 후 확정해요.</p>
+  </main>
+  <nav class="tabbar" aria-label="하단 탭">
+    <button onclick="demoMove('홈')"><svg class="ic"><use href="#i-tabhome"/></svg>홈</button>
+    <button class="on" aria-current="page"><span class="dot"><svg class="ic"><use href="#i-won"/></svg></span>자산</button>
+    <button onclick="demoMove('상품')"><svg class="ic"><use href="#i-bag"/></svg>상품</button>
+    <button onclick="demoMove('투자')"><svg class="ic"><use href="#i-chart"/></svg>투자</button>
+    <button onclick="demoMove('메뉴')"><svg class="ic"><use href="#i-menu"/></svg>메뉴</button>
+  </nav>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>window.PIC_PREVIEW=true;
+  // 이벤트 기록 자리 (REQ-007). 실제 연동 전까지 콘솔에만 남깁니다.
+  function track(name, data){ console.log('[event]', name, data || {}); }
+
+  // 시안은 화면 메모리에만 저장합니다. 새로고침하면 초기화됩니다.
+  const state = { modes: [], currentId: null, nextId: 1, chosen: null, modeOn: false };
+  const KIND = { home:'내 집 마련', move:'이사', wed:'결혼', retire:'은퇴', biz:'창업', custom:'직접 만들기' };
+  const KEY_OF = Object.fromEntries(Object.entries(KIND).map(([k,v]) => [v,k]));
+  let F = {};          // 모드 설정 화면 입력값 (모드 시작 전 초안)
+  let FK = null;       // 설정 중인 모드 종류 key
+
+  function currentMode(){ return state.modes.find(m => m.id === state.currentId) || null; }
+  const num = v => Math.max(0, Number(String(v ?? '').replace(/,/g, '')) || 0);
+  const pctOf = (a, b) => b > 0 ? Math.min(100, Math.round(a / b * 100)) : 0;
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  // 만원 단위 → "7억", "2.18억", "3,000만원"
+  function fmt(manwon){
+    manwon = Math.max(0, manwon || 0);
+    if (manwon >= 10000) return (manwon / 10000).toFixed(2).replace(/\.?0+$/, '') + '억';
+    return Math.round(manwon).toLocaleString('ko-KR') + '만원';
+  }
+  function dday(dateStr){
+    if (!dateStr) return '';
+    const today = new Date(new Date().toDateString());
+    const n = Math.ceil((new Date(dateStr) - today) / 86400000);
+    return n >= 0 ? 'D-' + n : '기간 지남';
+  }
+  function nowHM(){ return new Date().toTimeString().slice(0, 5); }
+  function fmtDate(d){ if (!d) return ''; const [y,mo,da] = d.split('-').map(Number); return da ? `${y}년 ${mo}월 ${da}일` : `${y}년 ${mo}월`; }
+  function addMonths(n, day){ const t = new Date(); t.setDate(1); t.setMonth(t.getMonth() + n); const y = t.getFullYear(), m = String(t.getMonth()+1).padStart(2,'0'); return day ? `${y}-${m}-${day}` : `${y}-${m}`; }
+
+  // 안내 메시지 (토스트, 05 화면설계서 CMP-01)
+  let toastTimer;
+  function toast(msg){
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 2400);
+  }
+  function demoMove(name){ track('slot_click', {name}); toast(`시안에서는 기존 [${name}] 화면으로 이동해요`); }
+
+  /* ---------- 내 집 계산 (2조 3주차 '내 집 구매력 진단' 로직 재사용, 09_내집구매력진단_기능설계.md 4장) ---------- */
+  function taxOf(p, first){
+    const rate = p <= 60000 ? 0.01 : (p <= 90000 ? ((p / 10000) * 2 / 3 - 3) / 100 : 0.03);
+    let t = p * rate * 1.1;
+    if (first && p <= 120000) t = Math.max(0, t - 200);
+    return t;
+  }
+  function feeOf(p){
+    let f;
+    if (p < 5000) f = Math.min(p * 0.006, 25);
+    else if (p < 20000) f = Math.min(p * 0.005, 80);
+    else if (p < 90000) f = p * 0.004;
+    else if (p < 120000) f = p * 0.005;
+    else if (p < 150000) f = p * 0.006;
+    else f = p * 0.007;
+    return f * 1.1;
+  }
+  const ETC = 300; // 등기 등 기타 (예시)
+  const capOf = (p, reg) => !reg ? Infinity : (p <= 150000 ? 60000 : (p <= 250000 ? 40000 : 20000));
+  const ltvLoan = (p, reg, first) => Math.min(p * (reg ? (first ? 0.7 : 0.4) : 0.7), capOf(p, reg));
+  function dsrLoan(income, debt, reg){
+    const r = (4.0 + (reg ? 2.4 : 1.2)) / 100 / 12, n = 360;   // 금리 4.0% + 스트레스 금리(혼합형 80%) 가정
+    const monthlyCap = Math.max(0, (income * 0.4 - debt) / 12);
+    return monthlyCap * (1 - Math.pow(1 + r, -n)) / r;
+  }
+  function homeCost(p, loan, first){
+    loan = Math.min(loan, p);
+    const tax = taxOf(p, first), fee = feeOf(p);
+    return { price: p, loan, tax, fee, etc: ETC, need: Math.max(0, p - loan + tax + fee + ETC) };
+  }
+  // 가상 시세(교육용). 규제지역 여부는 시안 가정 [확인 필요]
+  // 업무지구(직장 위치)별 통근 시간(분)은 대중교통 기준 예시값이에요. 실제 서비스는 회사 주소로 지도 API 계산 [확인 필요]
+  const WORKS = [
+    ['도심','서울 도심','광화문 시청 종로 중구 을지로 서울역 명동'],
+    ['강남','강남·역삼','강남 역삼 선릉 삼성동 테헤란로 서초 교대 양재'],
+    ['여의도','여의도','여의도 영등포 국회 IFC 파크원'],
+    ['성수','성수·건대','성수 건대 뚝섬 성동 광진'],
+    ['구로','구로·가산','구로 가산 디지털단지 금천 G밸리'],
+    ['상암','상암 DMC','상암 DMC 수색 방송'],
+    ['마곡','마곡','마곡 강서 발산 LG사이언스파크'],
+    ['판교','판교','판교 분당 성남 정자 테크노밸리 카카오 네이버'],
+    ['수원','수원·광교','수원 광교 영통 삼성전자 매탄 동탄 화성'],
+    ['송도','인천 송도','송도 인천 연수 셀트리온 삼성바이오 청라 인천공항'],
+    ['기타','그 밖의 지역','']
+  ];
+  //            도심 강남 여의도 성수 구로 상암 마곡 판교 수원 송도
+  const T = (a) => ({도심:a[0],강남:a[1],여의도:a[2],성수:a[3],구로:a[4],상암:a[5],마곡:a[6],판교:a[7],수원:a[8],송도:a[9]});
+  const AREAS = [
+    {n:'마포·공덕', p:115000, reg:true,  t:T([15,35,15,30,30,20,30,55,80,65])},
+    {n:'성동·왕십리', p:120000, reg:true, t:T([20,25,35,10,40,40,50,45,70,80])},
+    {n:'송파·잠실', p:180000, reg:true,  t:T([40,20,45,25,50,60,65,30,60,95])},
+    {n:'성남 분당·정자', p:150000, reg:true, t:T([55,30,55,45,55,75,75,10,40,100])},
+    {n:'강서·마곡', p:105000, reg:true,  t:T([40,55,25,55,30,25,10,80,90,50])},
+    {n:'광명·철산', p:85000, reg:true,   t:T([40,45,25,50,15,40,35,60,60,55])},
+    {n:'노원·상계', p:70000, reg:true,   t:T([40,55,55,35,65,55,65,70,95,110])},
+    {n:'용인 수지', p:80000, reg:true,   t:T([70,45,70,55,70,90,90,25,35,105])},
+    {n:'수원 영통', p:70000, reg:true,   t:T([75,55,70,70,60,90,90,40,15,90])},
+    {n:'고양 일산', p:60000, reg:false,  t:T([45,70,45,60,55,25,30,90,110,70])},
+    {n:'부천 중동', p:55000, reg:false,  t:T([50,65,35,60,25,40,30,85,75,40])},
+    {n:'인천 송도', p:75000, reg:false,  t:T([80,85,65,90,55,70,50,100,80,10])}
+  ];
+  const hasArea = d => d.area !== '' && d.area !== undefined && d.area !== null && AREAS[d.area];
+
+  // 모드 '내 집 마련'과 '이사(자가)'가 함께 쓰는 목표 집 계산
+  function homeTarget(d){
+    if (d.how === 'manual') return { need: num(d.amt), manual: true };
+    if (!hasArea(d)) return null;
+    const a = AREAS[d.area], first = !!d.first;
+    let loan, binding = '';
+    if (d.how === 'reco') {
+      const l1 = ltvLoan(a.p, a.reg, first), l2 = dsrLoan(num(d.inc) + num(d.inc2), num(d.debt), a.reg);
+      loan = Math.min(l1, l2);
+      binding = l2 < l1 ? '소득 대비 상환 부담(DSR)' : (capOf(a.p, a.reg) < a.p * (a.reg ? (first ? 0.7 : 0.4) : 0.7) ? '수도권·규제지역 대출 금액 한도' : '집값 대비 대출 비율(LTV)');
+    } else {
+      loan = (d.loan !== undefined && d.loan !== '') ? num(d.loan) : ltvLoan(a.p, a.reg, first);
+    }
+    return { ...homeCost(a.p, loan, first), area: a, binding };
+  }
+  function recoList(d){
+    const lim = num(d.commute) || 45, assets = d._have || 0;
+    return AREAS.map((a, i) => ({ a, i, t: a.t[d.work || '도심'] }))
+      .filter(x => x.t <= lim)
+      .map(x => { const h = homeTarget({ ...d, how:'reco', area: x.i }); return { ...x, need: h.need, ok: h.need <= assets }; })
+      .sort((x, y) => x.t - y.t);
+  }
+
+  /* ---------- 모드별 계산 ---------- */
+  function moveCalc(d){
+    if (d.own === 'buy') {
+      const nh = homeTarget(d) || { need: 0 };
+      const sell = num(d.sell), mort = num(d.mort), sellFee = sell ? feeOf(sell) : 0;
+      const net = Math.max(0, sell - mort - sellFee);
+      return { nh, sell, mort, sellFee, net, move: num(d.moveCost), extra: num(d.extra),
+               need: Math.max(0, nh.need + num(d.moveCost) + num(d.extra) - net) };
+    }
+    const jl = d.jl === 'yes' ? num(d.jLoan) : 0;
+    const diff = num(d.newDep) - num(d.curDep);
+    return { diff, jl, move: num(d.moveCost), extra: num(d.extra), need: Math.max(0, diff + num(d.moveCost) + num(d.extra) - jl) };
+  }
+  const WED = [['hall','예식장'],['sdm','스드메 (스튜디오·드레스·메이크업)'],['trip','신혼여행'],['gift','예물·예단'],['nest','혼수 (가구·가전)'],['etc','기타 (청첩장·답례품 등)']];
+  function wedCalc(d){
+    const items = WED.map(([k, label]) => ({ k, label, amt: num(d['c_' + k]), month: d['m_' + k] || '' })).filter(x => x.amt > 0);
+    const total = items.reduce((s, x) => s + x.amt, 0);
+    const partner = (d.share === 'together' || d.share === 'manual') ? num(d.pAmt) : 0;
+    return { items: items.sort((a, b) => (a.month || '9999').localeCompare(b.month || '9999')), total, partner };
+  }
+  function annuity(pv, ratePct, yrs){ const i = ratePct / 100 / 12, n = yrs * 12; return n <= 0 ? 0 : (i > 0 ? pv * i / (1 - Math.pow(1 + i, -n)) : pv / n); }
+  function bizMode(){ return state.modes.find(m => m.key === 'biz'); }
+  function retireMode(){ return state.modes.find(m => m.key === 'retire'); }
+  function retireCalc(d, pensAmt){
+    const age = num(d.age), rAge = num(d.rAge), years = Math.max(0, rAge - age);
+    const rate = d.rate === '' || d.rate === undefined ? 3 : Math.max(0, Number(d.rate) || 0);
+    const yrs = num(d.yrs) || 20;
+    const bm = bizMode();
+    const bizUse = bm ? num(bm.d.sev) : 0;
+    const sev = num(d.sev), sevLeft = Math.max(0, sev - bizUse);
+    const pens = pensAmt || 0;   // 재원 설정에서 이 모드에 배정한 연금 등 자산
+    const pensAtRet = pens * Math.pow(1 + rate / 100, years);
+    const fromPens = annuity(pensAtRet, rate, yrs), fromSev = annuity(sevLeft, rate, yrs);
+    const nps = num(d.nps);
+    const monthly = nps + fromPens + fromSev;
+    const goal = num(d.goal);
+    const gapM = Math.max(0, goal - monthly);
+    const i = rate / 100 / 12, N = yrs * 12;
+    const needLump = gapM <= 0 ? 0 : (i > 0 ? gapM * (1 - Math.pow(1 + i, -N)) / i : gapM * N);
+    const m = years * 12;
+    const save = needLump <= 0 ? 0 : (m <= 0 ? needLump : (i > 0 ? needLump * i / (Math.pow(1 + i, m) - 1) : needLump / m));
+    const npsGap = rAge ? Math.max(0, 65 - rAge) : 0;
+    const lostByBiz = annuity(Math.min(bizUse, sev), rate, yrs);
+    return { age, rAge, years, rate, yrs, nps, fromPens, fromSev, monthly, goal, gapM, needLump, save, npsGap, bizUse, sev, sevLeft, lostByBiz };
+  }
+  function bizCalc(d){
+    const init = num(d.dep) + num(d.key) + num(d.inter) + num(d.stock) + num(d.etc);
+    const op = num(d.fixed) * num(d.months);
+    const life = num(d.life) * num(d.lmonths);
+    const loan = num(d.loanPlan), total = init + op + life;
+    return { init, op, life, loan, total, need: Math.max(0, total - loan), sev: num(d.sev) };
+  }
+
+  // 모드 하나의 요약 (모드 홈·결과·모드 카드·설정 미리보기 공통)
+  function summarize(m){
+    const d = m.d, K = m.key, alloc = allocSum(m);
+    const s = { labels: ['준비 금액', '부족액'] };
+    if (K === 'retire') {
+      const r = retireCalc(d, alloc);
+      Object.assign(s, { r, target: r.goal, have: r.monthly, pct: pctOf(r.monthly, r.goal), gap: r.gapM,
+        haveText: fmt(r.monthly) + ' / 월', gapText: r.gapM > 0 ? fmt(r.gapM) + ' / 월' : '부족 없음', labels: ['예상 월 수령', '월 부족액'] });
+      return s;
+    }
+    let target = 0, have = alloc;
+    if (K === 'home') { s.h = homeTarget(d); target = s.h ? s.h.need : 0; }
+    else if (K === 'move') { s.mv = moveCalc(d); target = s.mv.need; }
+    else if (K === 'wed') { s.w = wedCalc(d); target = s.w.total; have += s.w.partner; }
+    else if (K === 'biz') { s.b = bizCalc(d); target = s.b.need; have += s.b.sev; }
+    else target = num(d.amt);
+    Object.assign(s, { target, have, pct: pctOf(have, target), gap: Math.max(0, target - have), haveText: fmt(have), gapText: target - have > 0 ? fmt(target - have) : '부족 없음' });
+    return s;
+  }
+  function goalLine(m, s){
+    if (m.key === 'retire') return `목표 매달 ${fmt(s.r.goal)} · ${s.r.rAge}세 은퇴 (${s.r.years}년 남음)`;
+    const what = m.key === 'home' ? '필요한 내 돈' : (m.key === 'wed' ? '결혼 비용' : '필요한 돈');
+    return `${what} ${fmt(s.target)} · 목표일 ${fmtDate(m.date)}`;
+  }
+  const BIZCHECK = [['area','상권 분석 (소상공인 상권정보)'],['reg','사업자등록 준비'],['fund','정책자금·대출 상담'],['tax','4대보험·세무 준비'],['acct','사업자 통장 만들기']];
+  function todoOf(m, s){
+    const linked = myUsed(m) > 0, d = m.d;
+    if (m.key === 'move') return d.own === 'buy' ? '지금 집 예상 매도가를 최근 실거래가로 한 번 확인해 보세요.' : (d.reg ? '계약 전 이사 갈 집 등기부등본에 근저당이 새로 생기지 않았는지 확인해 보세요.' : '이사 갈 집 등기부등본 변동 알림을 켜 두면 계약 전까지 확인해 드려요.');
+    if (m.key === 'wed') { const nx = s.w.items[0]; return nx ? `${nx.month ? fmtDate(nx.month) + ' ' : ''}${nx.label.split(' (')[0]} ${fmt(nx.amt)} 지출이 가장 먼저 예정돼 있어요.` : '결혼 비용 항목과 지출 시기를 넣어 보세요.'; }
+    if (m.key === 'retire') return s.r.save > 0 ? `은퇴까지 매달 ${fmt(s.r.save)}씩 더 모으면 목표에 닿아요.` : '목표 연금액을 채울 수 있어요. 국민연금 예상액을 1년에 한 번 다시 불러오세요.';
+    if (m.key === 'biz') { const c = BIZCHECK.find(([k]) => !(m.checks || {})[k]); return c ? `창업 준비: ${c[1]}부터 해 보세요.` : '창업 준비 체크를 모두 마쳤어요.'; }
+    return linked ? '연결한 자산의 만기일과 평가금액을 한 번 확인해 보세요.' : '하나은행 예·적금 만기일을 한 번 확인해 보세요.';
+  }
+
+
+  /* ================= 자산 연결(하나합)과 재원 설정 =================
+     - 하나은행 자산은 처음부터 보여요. 다른 금융사 자산은 하나합(마이데이터)으로 찾고 → 고르고 → 연결해야 잔액이 들어와요.
+     - 모드마다 어떤 자산을 얼마나 쓸지(재원)를 정해요. 같은 자산을 여러 모드에 나눠 쓸 수 있고, 합이 잔액을 넘으면 '자금 충돌'로 알려요.
+     - 모든 금액은 교육용 가상값이에요. */
+  const CATS = {
+    dep:  { label: '예금·적금', ic: 'i-bank',  c: 'c1' },
+    sub:  { label: '청약',      ic: 'i-home',  c: 'c3' },
+    pen:  { label: '연금',      ic: 'i-sun',   c: 'c5' },
+    card: { label: '카드',      ic: 'i-card',  c: 'c2' },
+    inv:  { label: '투자',      ic: 'i-chart', c: 'c4' },
+    ins:  { label: '보험',      ic: 'i-shield',c: 'c3' },
+    car:  { label: '자동차',    ic: 'i-car',   c: 'c5' },
+    re:   { label: '부동산',    ic: 'i-building', c: 'c1' }
+  };
+  const CAT_ORDER = ['dep','sub','pen','inv','ins','card','car','re'];
+  // 하나은행 보유 자산 (처음부터 연결된 상태)
+  const HANA_ASSETS = [
+    { id:'h1', cat:'dep', inst:'하나은행', name:'주거래하나통장 (입출금)', bal:900, payAcct:true },
+    { id:'h2', cat:'dep', inst:'하나은행', name:'하나 적금 (2027년 3월 만기)', bal:4000 },
+    { id:'h3', cat:'dep', inst:'하나은행', name:'하나 정기예금', bal:10000 },
+    { id:'h4', cat:'sub', inst:'하나은행', name:'주택청약종합저축', bal:1200 },
+    { id:'h5', cat:'pen', inst:'하나은행', name:'연금저축신탁', bal:1800 },
+    { id:'h6', cat:'pen', inst:'하나은행', name:'개인형 IRP', bal:2200 }
+  ];
+  // 하나합으로 찾을 수 있는 다른 금융사 자산 (찾기 전에는 잔액을 모름)
+  const MYDATA_POOL = [
+    { id:'m1', cat:'dep', inst:'○○은행', name:'○○은행 정기적금', bal:2000 },
+    { id:'m2', cat:'inv', inst:'○○증권', name:'○○증권 주식·ETF 계좌', bal:1500, note:'평가금액이라 매일 바뀌어요' },
+    { id:'m3', cat:'pen', inst:'○○증권', name:'○○증권 연금저축펀드', bal:2500 },
+    { id:'m4', cat:'card', inst:'○○카드', name:'○○카드 신용카드', bal:0, due:180 },
+    { id:'m5', cat:'ins', inst:'○○생명', name:'○○생명 종신보험', bal:900, paid:1500 },
+    { id:'m6', cat:'car', inst:'차량 시세', name:'[예시] 2021년식 중형 세단', bal:1800, how:'차량번호로 시세 등록' },
+    { id:'m7', cat:'re',  inst:'KB시세', name:'[예시] 고양 일산 84㎡ (보유 주택)', bal:60000, how:'주소로 시세 등록' }
+  ];
+  state.assets = HANA_ASSETS.map(a => ({ ...a, src:'hana', connected:true, time:'' }));
+
+  // 모드별 기본 재원 규칙 (규칙 기반, AI 미사용 D-001)
+  const USE_RULE = {
+    home:   ['dep','inv'], move: ['dep','inv'], wed: ['dep','inv'],
+    retire: ['pen'],       biz:  ['dep','inv'], custom: ['dep','inv']
+  };
+  const CAT_NOTE = {
+    sub: '청약통장을 해지하면 청약 자격과 납입 인정 기간이 사라져요. 내 집 마련에서는 보통 재원보다 청약 자격으로 남겨 둬요.',
+    pen: '연금저축·IRP를 중도 해지하면 세액공제 받은 금액에 기타소득세가 붙을 수 있어요 [확인 필요]. 은퇴 외 모드에서는 기본으로 빼 둬요.',
+    ins: '지금 해지하면 낸 보험료보다 적게 받을 수 있어요. 해지환급금 기준으로만 계산해요.',
+    inv: '평가금액은 매일 바뀌어요. 준비율도 함께 바뀔 수 있어요.',
+    card: '카드는 자산이 아니라 곧 빠져나갈 돈이에요. 결제 예정 금액만큼 결제 통장에서 쓸 수 있는 돈을 줄여요.',
+    car: '팔 계획이 있을 때만 예상 매도가를 재원으로 넣어요. 시세는 추정치예요.',
+    re: '팔 계획이 있을 때만 넣어요. 남은 주택담보대출·세금·중개보수를 빼고 실제로 남을 금액을 넣어 주세요.'
+  };
+  const cardDue = () => state.assets.filter(a => a.cat === 'card' && a.connected).reduce((s, a) => s + (a.due || 0), 0);
+  // 쓸 수 있는 금액 = 잔액 − (결제 통장이면 카드 결제 예정액)
+  const availOf = a => Math.max(0, (a.bal || 0) - (a.payAcct ? cardDue() : 0));
+  const assetById = id => state.assets.find(a => a.id === id);
+  const usedByOthers = (aid, mid) => state.modes.filter(m => m.id !== mid).reduce((s, m) => s + num((m.alloc || {})[aid]), 0);
+  function allocSum(m){ return Object.entries(m.alloc || {}).reduce((s, [aid, v]) => { const a = assetById(aid); return s + (a && a.connected ? num(v) : 0); }, 0); }
+  // 남은 금액 안에서 규칙대로 기본 배정
+  // cap: 목표에 필요한 만큼만 배정 (한 모드가 자산을 다 가져가지 않게). 예금·적금 → 입출금 → 투자 순서
+  function autoAlloc(key, mid, onlyIds, cap){
+    const out = {}; let left = cap === undefined ? Infinity : Math.max(0, cap);
+    const rank = a => a.cat === 'inv' ? 2 : (a.payAcct ? 1 : 0);
+    state.assets.filter(a => a.connected && (USE_RULE[key] || []).includes(a.cat) && (!onlyIds || onlyIds.includes(a.id)))
+      .sort((x, y) => rank(x) - rank(y)).forEach(a => {
+        if (left <= 0) return;
+        const v = Math.min(left, Math.max(0, availOf(a) - usedByOthers(a.id, mid)));
+        if (v > 0) { out[a.id] = Math.round(v); left -= v; }
+      });
+    return out;
+  }
+  // 연결 직후 손님이 고른 자산은 종류와 상관없이 배정 (부족한 만큼까지)
+  function autoAllocAny(ids, mid, cap){
+    const out = {}; let left = cap === undefined ? Infinity : cap;
+    ids.forEach(id => { const a = assetById(id); if (!a || left <= 0) return; const v = Math.min(left, Math.max(0, availOf(a) - usedByOthers(id, mid))); if (v > 0) { out[id] = Math.round(v); left -= v; } });
+    return out;
+  }
+  // 재원 없이 계산한 '아직 채워야 할 돈' (은퇴는 상한 없음)
+  function needCap(m){ if (m.key === 'retire') return undefined; const s = summarize({ ...m, alloc: {} }); return Math.max(0, s.target - s.have); }
+  // 자금 충돌: 여러 모드 배정 합이 쓸 수 있는 금액을 넘는 자산
+  function conflicts(){
+    return state.assets.filter(a => a.connected && a.cat !== 'card').map(a => {
+      const uses = state.modes.map(m => [m, num((m.alloc || {})[a.id])]).filter(x => x[1] > 0);
+      const total = uses.reduce((s, x) => s + x[1], 0);
+      return { a, uses, total, over: total - availOf(a) };
+    }).filter(x => x.over > 0 && x.uses.length);
+  }
+  // 카드 결제 예정 등으로 쓸 수 있는 금액이 줄면 배정을 자동으로 줄임
+  function clipAllocs(){
+    let clipped = 0;
+    state.assets.forEach(a => {
+      const av = availOf(a); let total = state.modes.reduce((s, m) => s + num((m.alloc || {})[a.id]), 0);
+      if (total <= av) return;
+      for (const m of [...state.modes].reverse()) {
+        if (total <= av) break;
+        const v = num((m.alloc || {})[a.id]); if (!v) continue;
+        const cut = Math.min(v, total - av); m.alloc[a.id] = v - cut; total -= cut; clipped += cut;
+      }
+    });
+    return clipped;
+  }
+  const hasMy = () => state.assets.some(a => a.src === 'my' && a.connected);
+  const myUsed = m => Object.keys(m.alloc || {}).filter(id => num(m.alloc[id]) > 0 && (assetById(id) || {}).src === 'my').length;
+
+  /* ---------- ③ 하나합 연결: 찾기 → 고르기 → 연결 → 잔액 ---------- */
+  const L = { step:'pick', cats:new Set(['dep','inv','pen','card']), found:[], sel:new Set(), newIds:[], use:{} };
+  function renderLink(){
+    const m = currentMode(), body = document.getElementById('linkBody');
+    const ctx = m ? `<div class="ctxbar">모드: <b>${esc(m.name)}</b> 맥락을 유지한 채 연결해요.</div>` : '';
+    const stepper = ['자산 종류','찾은 자산','연결 완료'].map((t, i) => `<span class="${['pick','found','done'].indexOf(L.step === 'scan' ? 'pick' : L.step === 'connecting' ? 'found' : L.step) >= i ? 'on' : ''}">${i + 1}. ${t}</span>`).join('');
+    let h = ctx + `<div class="stepper">${stepper}</div>`;
+    if (L.step === 'pick') {
+      h += `<h1 class="hero">어떤 자산을 찾아 볼까요?</h1><div class="sub" style="margin-bottom:12px">하나합(마이데이터)으로 다른 금융사에 있는 자산을 찾아요. 자동차·부동산은 차량번호·주소로 시세를 등록해요.</div>
+        <div class="card"><div class="catgrid">${CAT_ORDER.map(k => `<button type="button" class="catbtn ${L.cats.has(k) ? 'on' : ''}" aria-pressed="${L.cats.has(k)}" onclick="toggleCat('${k}')"><span class="box"><svg class="ic ${CATS[k].c}"><use href="#${CATS[k].ic}"/></svg></span>${CATS[k].label}</button>`).join('')}</div>
+        <div class="muted" style="margin-top:10px">하나은행 자산은 이미 보여요. 고른 종류에서 다른 금융사 자산만 찾아요.</div></div>
+        <button class="btn" ${L.cats.size ? '' : 'disabled'} onclick="scanAssets()">본인인증하고 자산 찾기</button>
+        <button class="btn ghost" onclick="cancelLink()">취소</button>
+        <p class="fine">연결하지 않아도 모드를 쓸 수 있어요. [시연] 인증 단계는 생략해요.</p>`;
+    } else if (L.step === 'scan' || L.step === 'connecting') {
+      h += `<div class="card center" style="padding:40px 20px"><div class="spinner" aria-hidden="true"></div><h2 style="margin-top:16px">${L.step === 'scan' ? '금융사에서 자산 목록을 찾고 있어요' : '연결하고 잔액을 불러오고 있어요'}</h2><div class="muted">${L.step === 'scan' ? '잠시만 기다려 주세요. 잔액은 연결한 뒤에 불러와요.' : '선택한 자산만 연결해요.'}</div></div>`;
+    } else if (L.step === 'found') {
+      const f = L.found;
+      h += `<h1 class="hero">자산 ${f.length}개를 찾았어요</h1><div class="sub" style="margin-bottom:12px">연결할 자산을 골라 주세요. 잔액은 연결한 뒤에 불러와요.</div>
+        <div class="card">${f.length ? f.map(a => {
+          const done = (assetById(a.id) || {}).connected;
+          return `<label class="chipsel found"><input type="checkbox" ${done ? 'checked disabled' : (L.sel.has(a.id) ? 'checked' : '')} onchange="toggleSel('${a.id}', this.checked)"><span class="box sm"><svg class="ic ${CATS[a.cat].c}"><use href="#${CATS[a.cat].ic}"/></svg></span><span style="flex:1">${esc(a.name)}<br><span class="muted">${CATS[a.cat].label} · ${a.how || a.inst}</span></span>${done ? '<span class="tag">연결됨</span>' : ''}</label>`; }).join('')
+          : '<div class="muted">고른 종류에서 새로 찾은 자산이 없어요.</div>'}
+          ${L.cats.has('sub') ? '<div class="muted" style="margin-top:6px">청약통장은 1인 1계좌라 하나은행 주택청약종합저축만 있어요.</div>' : ''}</div>
+        <button class="btn" ${L.sel.size ? '' : 'disabled'} onclick="connectSel()">선택한 자산 연결하기 (${L.sel.size}개)</button>
+        <button class="btn ghost" onclick="L.step='pick';renderLink()">자산 종류 다시 고르기</button>`;
+    } else if (L.step === 'done') {
+      const news = L.newIds.map(assetById);
+      const due = news.filter(a => a.cat === 'card').reduce((s, a) => s + a.due, 0);
+      h += `<h1 class="hero">${news.length}개 자산을 연결했어요</h1>
+        <div class="card"><h2>불러온 잔액</h2>${news.map(a => `<div class="amt"><span><svg class="ic ${CATS[a.cat].c} inl"><use href="#${CATS[a.cat].ic}"/></svg>${esc(a.name)}<br><span class="time">${CATS[a.cat].label} · 조회 ${a.time}</span></span><b>${a.cat === 'card' ? '결제 예정 ' + fmt(a.due) : fmt(a.bal)}</b></div>`).join('')}
+        ${due ? `<div class="warnbox"><b>카드 결제 예정 ${fmt(due)}</b>결제 통장(하나은행 주거래하나통장)에서 빠져나갈 돈이라, 그만큼 쓸 수 있는 돈에서 빼요.</div>` : ''}</div>`;
+      if (m) {
+        const cand = news.filter(a => a.cat !== 'card');
+        h += `<div class="card"><h2>이 자산을 「${esc(m.name)}」에 쓸까요?</h2><div class="muted" style="margin-bottom:6px">연결만 하고 재원으로 쓰지 않을 수도 있어요. 나중에 모드 홈 '재원 설정'에서 바꿀 수 있어요.</div>
+          ${cand.length ? cand.map(a => `<label class="chipsel"><input type="checkbox" ${L.use[a.id] ? 'checked' : ''} onchange="L.use['${a.id}']=this.checked;renderLink()"><span style="flex:1">${esc(a.name)}<br><span class="muted">${fmt(availOf(a))}${CAT_NOTE[a.cat] && !(USE_RULE[m.key] || []).includes(a.cat) ? ' · 기본으로 빼 둔 자산' : ''}</span></span></label>${L.use[a.id] && CAT_NOTE[a.cat] ? `<div class="catnote">${CAT_NOTE[a.cat]}</div>` : ''}`).join('') : '<div class="muted">재원으로 쓸 자산이 없어요.</div>'}</div>
+          <button class="btn" onclick="applyLink()">「${esc(m.name)}」에 반영하기</button>
+          <button class="btn ghost" onclick="finishLinkOnly()">연결만 하고 나중에 정할게요</button>`;
+      } else {
+        h += `<button class="btn" onclick="finishLinkOnly()">자산 탭으로</button>`;
+      }
+    }
+    body.innerHTML = h;
+  }
+  function toggleCat(k){ L.cats.has(k) ? L.cats.delete(k) : L.cats.add(k); renderLink(); }
+  function toggleSel(id, v){ v ? L.sel.add(id) : L.sel.delete(id); renderLink(); }
+  function scanAssets(){
+    L.step = 'scan'; renderLink(); track('mydata_scan', {cats: [...L.cats]});
+    setTimeout(() => {
+      L.found = MYDATA_POOL.filter(a => L.cats.has(a.cat));
+      L.sel = new Set(L.found.filter(a => !(assetById(a.id) || {}).connected).map(a => a.id));
+      L.step = 'found'; renderLink();
+    }, 900);
+  }
+  function connectSel(){
+    const m = currentMode();
+    if (m) m.snap = summarize(m);              // 연결 전 상태 기억 (결과 화면 비교용)
+    L.step = 'connecting'; renderLink();
+    setTimeout(() => {
+      const t = nowHM();
+      L.newIds = [...L.sel];
+      L.newIds.forEach(id => {
+        const p = MYDATA_POOL.find(x => x.id === id);
+        const ex = assetById(id);
+        if (ex) Object.assign(ex, { connected:true, time:t }); else state.assets.push({ ...p, src:'my', connected:true, time:t });
+      });
+      const clipped = clipAllocs();
+      if (clipped) toast(`카드 결제 예정 금액만큼 배정을 ${fmt(clipped)} 줄였어요`);
+      L.use = {};
+      if (m) L.newIds.forEach(id => { const a = assetById(id); L.use[id] = a.cat !== 'card' && (USE_RULE[m.key] || []).includes(a.cat); });
+      track('mydata_connect', {count: L.newIds.length});
+      L.step = 'done'; renderLink();
+    }, 900);
+  }
+  function applyLink(){
+    const m = currentMode(); if (!m) return;
+    m.alloc = m.alloc || {};
+    const ids = Object.entries(L.use).filter(([, on]) => on).map(([id]) => id);
+    const gap = m.key === 'retire' ? undefined : Math.max(0, summarize(m).target - summarize(m).have);
+    const add = autoAllocAny(ids, m.id, gap);
+    Object.entries(add).forEach(([id, v]) => { m.alloc[id] = v; });
+    m.lastLinked = L.newIds.slice(); m.lastTime = nowHM();
+    track('fund_apply', {id: m.id});
+    resetLink(); go('result');
+  }
+  function finishLinkOnly(){ const m = currentMode(); if (m) m.snap = null; resetLink(); toast('연결했어요. 재원 설정에서 언제든 쓸 수 있어요'); go(m && state.modeOn ? 'home' : 'off'); }
+  function resetLink(){ L.step = 'pick'; L.found = []; L.sel = new Set(); L.newIds = []; L.use = {}; }
+  function cancelLink(){ track('link_cancel'); resetLink(); go(state.modeOn && currentMode() ? 'home' : 'off'); }
+
+  /* ---------- ⑤ 재원 설정 ---------- */
+  let FD = null; // 편집 중인 배정 초안
+  function openFund(){ const m = currentMode(); if (!m) return; FD = { ...(m.alloc || {}) }; go('fund'); }
+  function renderFund(){
+    const m = currentMode(), body = document.getElementById('fundBody');
+    if (!m) { body.innerHTML = '<div class="card">먼저 모드를 등록해 주세요.</div>'; return; }
+    if (!FD) FD = { ...(m.alloc || {}) };
+    const rule = USE_RULE[m.key] || [];
+    let h = `<div class="ctxbar">모드: <b>${esc(m.name)}</b></div><h1 class="hero">이 목표에 쓸 자산을 골라 주세요</h1>
+      <div class="sub" style="margin-bottom:12px">같은 자산을 여러 모드에 나눠 쓸 수 있어요. 다른 모드에서 쓰는 금액도 함께 보여 드려요.</div>`;
+    CAT_ORDER.forEach(cat => {
+      const list = state.assets.filter(a => a.connected && a.cat === cat);
+      if (!list.length) return;
+      h += `<div class="card"><div class="modecard-top"><h2 style="margin:0"><svg class="ic ${CATS[cat].c} inl"><use href="#${CATS[cat].ic}"/></svg>${CATS[cat].label}</h2>${cat !== 'card' && !rule.includes(cat) ? '<span class="tag warm">기본 제외</span>' : ''}</div>`;
+      if (cat === 'card') {
+        h += list.map(a => `<div class="amt"><span>${esc(a.name)}<br><span class="time">조회 ${a.time}</span></span><b>결제 예정 −${fmt(a.due)}</b></div>`).join('') + `<div class="catnote">${CAT_NOTE.card}</div></div>`;
+        return;
+      }
+      h += list.map(a => {
+        const on = num(FD[a.id]) > 0 || FD[a.id] === '' , other = usedByOthers(a.id, m.id), av = availOf(a);
+        const sellCat = a.cat === 'car' || a.cat === 're';
+        return `<div class="fundrow">
+          <label class="chipsel" style="margin:0"><input type="checkbox" ${on ? 'checked' : ''} onchange="fundToggle('${a.id}', this.checked)"><span style="flex:1">${esc(a.name)}<br><span class="muted">${a.src === 'hana' ? '하나은행' : esc(a.inst) + (a.time ? ' · 조회 ' + a.time : '')} · ${a.cat === 'ins' ? '해지환급금 ' : (sellCat ? '시세 ' : '')}${fmt(a.bal)}${a.payAcct && cardDue() ? ` (카드값 빼고 ${fmt(av)})` : ''}</span></span></label>
+          ${on ? `<div class="fundamt"><span>${sellCat ? '팔아서 쓸 금액' : '이 모드에 쓸 금액'}</span><input inputmode="numeric" value="${num(FD[a.id])}" oninput="fundAmt('${a.id}', this.value)" aria-label="${esc(a.name)} 배정 금액"><span>만원</span></div>` : ''}
+          ${other ? `<div class="muted" style="margin:4px 0 0 4px">다른 모드에서 ${fmt(other)} 쓰는 중 · 남은 금액 ${fmt(Math.max(0, av - other))}</div>` : ''}
+          ${on && av - other - num(FD[a.id]) < 0 ? `<div class="catnote warn">쓸 수 있는 금액보다 ${fmt(num(FD[a.id]) + other - av)} 더 배정했어요. 자금 충돌로 표시돼요.</div>` : ''}
+          ${on && CAT_NOTE[a.cat] ? `<div class="catnote">${CAT_NOTE[a.cat]}${a.cat === 'ins' && a.paid ? ` 낸 보험료 ${fmt(a.paid)} → 받을 돈 ${fmt(a.bal)}.` : ''}</div>` : ''}
+        </div>`;
+      }).join('') + `</div>`;
+    });
+    const tmp = { ...m, alloc: FD }, s = summarize(tmp);
+    h += `<div class="sumbox" style="margin-top:4px"><div class="sub-h" style="margin-top:0">이렇게 바뀌어요</div>
+      ${m.key === 'retire' ? row('예상 월 수령', `${fmt(summarize(m).r.monthly)} → ${fmt(s.r.monthly)}`) + row('매달 더 모을 돈', fmt(s.r.save), true)
+        : row('배정한 자산', fmt(allocSum(tmp))) + row(m.key === 'home' ? '필요한 내 돈' : '필요한 돈', fmt(s.target)) + row('준비율', `${summarize(m).pct}% → ${s.pct}%`, true)}</div>
+      <button class="btn" onclick="saveFund()">저장하기</button><button class="btn ghost" onclick="FD=null;go('home')">취소</button>
+      <p class="fine">자산을 더 연결하려면 <button class="link-btn" style="min-height:0;padding:0" onclick="FD=null;go('link')">하나합으로 자산연결</button></p>`;
+    body.innerHTML = h;
+  }
+  function fundToggle(id, on){
+    const m = currentMode(), a = assetById(id);
+    if (on) FD[id] = Math.max(0, availOf(a) - usedByOthers(id, m.id)) || ''; else delete FD[id];
+    renderFund();
+  }
+  function fundAmt(id, v){ FD[id] = num(v); clearTimeout(fundAmt.t); fundAmt.t = setTimeout(renderFundKeepFocus, 500); }
+  function renderFundKeepFocus(){ const ae = document.activeElement, lab = ae && ae.getAttribute('aria-label'), pos = ae && ae.selectionStart; renderFund(); if (lab) { const el = [...document.querySelectorAll('#fundBody input')].find(x => x.getAttribute('aria-label') === lab); if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch(e){} } } }
+  function saveFund(){
+    const m = currentMode(); if (!m) return;
+    m.alloc = Object.fromEntries(Object.entries(FD).filter(([, v]) => num(v) > 0).map(([k, v]) => [k, num(v)]));
+    FD = null; track('fund_save', {id: m.id}); toast('재원 설정을 저장했어요'); go('home');
+  }
+  function fundCardHTML(m){
+    const items = Object.entries(m.alloc || {}).map(([id, v]) => [assetById(id), num(v)]).filter(([a, v]) => a && a.connected && v > 0);
+    const cf = conflicts().filter(x => x.uses.some(u => u[0].id === m.id));
+    return `<div class="card"><div class="modecard-top"><h2 style="margin:0">이 목표에 쓰는 자산</h2><button class="btn small sub" onclick="openFund()">재원 설정</button></div>
+      ${items.length ? items.map(([a, v]) => `<div class="amt"><span><svg class="ic ${CATS[a.cat].c} inl"><use href="#${CATS[a.cat].ic}"/></svg>${esc(a.name)}<br><span class="time">${a.src === 'hana' ? '하나은행' : esc(a.inst) + ' · 조회 ' + a.time}</span></span><b>${fmt(v)}</b></div>`).join('') + row('합계', fmt(items.reduce((s, x) => s + x[1], 0)), true)
+        : '<div class="muted" style="margin-top:8px">아직 이 목표에 쓰는 자산이 없어요. 재원 설정에서 골라 주세요.</div>'}
+      ${cardDue() && items.some(([a]) => a.payAcct) ? `<div class="muted" style="margin-top:6px">카드 결제 예정 ${fmt(cardDue())}은 결제 통장에서 빼고 계산했어요.</div>` : ''}
+      ${cf.map(x => `<div class="warnbox"><b>자금 충돌: ${esc(x.a.name)}</b>${x.uses.map(u => `${esc(u[0].name)} ${fmt(u[1])}`).join(' + ')}, 합계 ${fmt(x.total)}. 쓸 수 있는 금액(${fmt(availOf(x.a))})보다 ${fmt(x.over)} 많아요. 재원 설정에서 나눠 주세요.</div>`).join('')}</div>`;
+  }
+
+  /* ---------- 자동 이름 (D-013): 손님이 이름을 정하지 않으면 감성 이름을 붙여요 ---------- */
+  const NICK = {
+    home:   [['햇살 드는','창 넓은','볕 좋은','바람 잘 드는','포근한','골목 끝'], ['첫 거실','우리 현관','작은 서재','베란다 화분','나만의 부엌']],
+    move:   [['설레는','가벼운','새 동네의','두근대는','볕 바뀌는'], ['열쇠 꾸러미','이삿짐 상자','첫 산책','현관 매트']],
+    wed:    [['나란한','두 사람의','같은 박자의','오래 갈'], ['식탁','우산','칫솔','약속','산책길']],
+    retire: [['느긋한','두 번째','오후 세 시의','여유로운','천천히 걷는'], ['봄','일요일','낚싯대','정원','찻잔']],
+    biz:    [['불 켜진','첫 손님 기다리는','작지만 단단한','골목 끝','나만의'], ['간판','가게','작업실','문패']],
+    custom: [['반짝이는','차곡차곡','꾸준한','작은'], ['저금통','별자리','주머니','씨앗']]
+  };
+  function nickname(key, not){
+    const [a, n] = NICK[key] || NICK.custom;
+    for (let i = 0; i < 30; i++) { const x = a[Math.floor(Math.random() * a.length)] + ' ' + n[Math.floor(Math.random() * n.length)]; if (x !== not && !state.modes.some(m => m.name === x)) return x; }
+    return a[0] + ' ' + n[0];
+  }
+  function reNick(){ F.name = nickname(FK, F.name); track('nickname_reroll', {kind: FK}); renderForm(); }
+
+  // [검토 중 시안 · docs/drafts 7번] 준비율만큼 그림 채우기. 배포 화면에서는 꺼 둠 (window.PIC_PREVIEW)
+  const PIC = {
+    home:   '<path d="M10 34 L36 12 L62 34 V64 H10 Z"/><path d="M30 64 V46 H42 V64" class="cut"/>',
+    move:   '<path d="M12 26 L36 14 L60 26 V56 L36 68 L12 56 Z"/><path d="M12 26 L36 38 L60 26 M36 38 V68" class="cut"/>',
+    wed:    '<circle cx="28" cy="42" r="16" class="ring"/><circle cx="46" cy="42" r="16" class="ring"/><path d="M40 14 l6 6 l6 -6 l-6 -6z"/>',
+    retire: '<path d="M8 60 H64"/><path d="M14 60 A22 22 0 0 1 58 60 Z"/><path d="M36 16 V24 M16 28 l5 5 M56 28 l-5 5" class="cut"/>',
+    biz:    '<path d="M10 30 L16 14 H56 L62 30 Z"/><path d="M14 30 V64 H58 V30"/><path d="M30 64 V48 H42 V64" class="cut"/>',
+    custom: '<path d="M36 10 L44 28 L64 30 L49 43 L53 63 L36 53 L19 63 L23 43 L8 30 L28 28 Z"/>'
+  };
+  function picSVG(key, pct){
+    const shape = PIC[key] || PIC.custom, y = 72 - 72 * Math.min(100, pct) / 100, uid = 'cp' + Math.random().toString(36).slice(2, 7);
+    return `<svg viewBox="0 0 72 72" class="picsvg" role="img" aria-label="준비율 ${pct}%만큼 채워진 그림"><defs><clipPath id="${uid}"><rect x="0" y="${y}" width="72" height="72"/></clipPath></defs><g class="pic-base">${shape}</g><g class="pic-fill" clip-path="url(#${uid})">${shape}</g></svg>`;
+  }
+
+  /* ---------- 자산 탭 스위치 (CMP-01, D-003, REQ-008) ---------- */
+  function syncSwitch(){
+    const btn = document.getElementById('modeSwitch');
+    btn.classList.toggle('on', state.modeOn);
+    btn.setAttribute('aria-checked', String(state.modeOn));
+    document.getElementById('swLabel').textContent = state.modeOn ? '준비 중' : '준비 모드';
+    btn.setAttribute('aria-label', state.modeOn ? '준비 중. 누르면 꺼져요' : '준비 모드 꺼짐. 누르면 켜져요');
+  }
+  function toggleMode(){
+    if (state.modeOn) {
+      state.modeOn = false; track('mode_switch_off'); syncSwitch(); go('off');
+      toast('모드를 껐어요. 목표 정보는 그대로 있어요'); return;
+    }
+    if (state.modes.length === 0) { track('mode_switch_on_no_mode'); syncSwitch(); go('start'); return; }
+    state.modeOn = true; track('mode_switch_on'); syncSwitch(); go('home');
+    toast(`${currentMode().name} 모드를 켰어요`);
+  }
+
+  function show(id, navId){
+    document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
+    document.querySelectorAll('.devnav a').forEach(a => a.classList.toggle('on', a.dataset.r === (navId || id)));
+  }
+  function go(id){ location.hash = '#/' + id; }
+  function route(){
+    const id = (location.hash.replace('#/','') || 'start');
+    const target = ['off','start','home','link','result','fund'].includes(id) ? id : 'start';
+    if (target === 'off') { state.modeOn = false; syncSwitch(); renderHome(); show('home', 'off'); return; }
+    if (target === 'home' && !state.modeOn) { state.modeOn = true; syncSwitch(); }
+    if (target === 'home') renderHome();
+    if (target === 'link') renderLink();
+    if (target === 'result') renderResult();
+    if (target === 'fund') renderFund();
+    show(target);
+    if (target !== 'start') window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+
+  /* ---------- 모드 홈 ---------- */
+  const TILES = {
+    home:   [['i-cal','적금 만기'],['i-home','청약 일정'],['i-bar','대출 한도'],['i-link','자산 연결'],['i-calc','계산 기준']],
+    move:   [['i-doc','등기부 확인'],['i-bar','전세대출 한도'],['i-cal','적금 만기'],['i-link','자산 연결'],['i-calc','계산 기준']],
+    wed:    [['i-receipt','결혼 비용'],['i-users','함께 보기'],['i-cal','적금 만기'],['i-link','자산 연결'],['i-calc','계산 기준']],
+    retire: [['i-sun','국민연금'],['i-pie','개인연금'],['i-bank','퇴직연금'],['i-link','연금 연결'],['i-calc','계산 기준']],
+    biz:    [['i-store','상권 분석'],['i-bar','정책자금'],['i-bank','사업자 통장'],['i-link','자산 연결'],['i-calc','계산 기준']],
+    custom: [['i-cal','적금 만기'],['i-receipt','소비 분석'],['i-bank','계좌 조회'],['i-link','자산 연결'],['i-calc','계산 기준']]
+  };
+  function tileAction(name){
+    if (name === '자산 연결' || name === '연금 연결') return "go('link')";
+    if (name === '계산 기준') return 'toggleCalc()';
+    if (name === '결혼 비용') return "jump('wedCosts')";
+    if (name === '함께 보기') return "jump('wedAssets')";
+    if (name === '등기부 확인') return 'recheckReg()';
+    return `demoMove('${name}')`;
+  }
+  function jump(id){ const el = document.getElementById(id); if (el) el.scrollIntoView({block:'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); }
+  function toggleCalc(){ document.getElementById('calcInfo').classList.toggle('on'); track('slot_click', {name:'계산 기준'}); }
+  function calcText(m){
+    const r = m.key === 'retire' ? summarize(m).r : null;
+    const t = {
+      home: '필요한 내 돈 = 목표 집 가격 − 받을 대출 + 취득세(지방교육세 포함, 생애최초 감면 반영) + 중개보수(상한요율, VAT 포함) + 기타 300만원. 대출은 LTV, 수도권·규제지역 금액 한도, DSR 40%(스트레스 DSR 포함) 중 가장 작은 값이에요.<br>준비율 = 이 모드에 배정한 자산(재원) ÷ 필요한 내 돈',
+      move: m.d.own === 'buy' ? '필요한 돈 = 새 집에 필요한 내 돈 + 이사·부대비용 − (지금 집 매도가 − 남은 대출 − 매도 중개보수)<br>준비율 = 이 모드에 배정한 자산(재원) ÷ 필요한 돈' : '필요한 돈 = 새 보증금 − 지금 보증금 + 이사 비용 + 부대비용 − 전세자금대출 예정액<br>준비율 = 이 모드에 배정한 자산(재원) ÷ 필요한 돈',
+      wed: '준비율 = (이 모드에 배정한 내 자산 + 결혼할 분 자산) ÷ 결혼 비용 합계',
+      retire: r ? `예상 월 수령 = 국민연금 + (재원으로 고른 연금 자산을 은퇴까지 연 ${r.rate}% 운용한 금액 + 남은 퇴직금)을 ${r.yrs}년 동안 나눠 받는 금액<br>매달 더 모을 돈 = 부족한 월 수령액을 ${r.yrs}년 받으려면 은퇴 때 필요한 ${fmt(r.needLump)}을 ${r.years}년 동안 매달 모으는 금액` : '',
+      biz: '필요한 돈 = 초기 자금 + 월 고정비 × 버틸 개월 + 월 생활비 × 준비 개월 − 정책자금·대출 예정액<br>준비된 돈 = 이 모드에 배정한 자산 + 퇴직금에서 쓸 돈',
+      custom: '준비율 = 이 모드에 배정한 자산(재원) ÷ 목표 금액'
+    }[m.key];
+    return t + '<br>모든 금액은 추정치이고, 연결한 자산은 마지막 조회 시각 기준이에요. 카드 결제 예정 금액은 결제 통장에서 빼고 계산해요.';
+  }
+
+  function renderHome(){
+    const m = currentMode(), on = state.modeOn;
+    document.getElementById('offView').style.display = on ? 'none' : 'block';
+    document.getElementById('emptyHome').style.display = (on && !m) ? 'block' : 'none';
+    document.getElementById('homeBody').style.display = (on && m) ? 'block' : 'none';
+    if (!on) { renderModeCard(m); return; }
+    if (!m) return;
+
+    document.getElementById('modeSel').innerHTML = state.modes.map(x =>
+      `<option value="${x.id}" ${x.id === m.id ? 'selected' : ''}>${x.kind}${state.modes.filter(y => y.kind === x.kind).length > 1 ? ' · ' + esc(x.name) : ''}</option>`).join('');
+    const s = summarize(m), linked = myUsed(m) > 0;
+    document.getElementById('homeTiles').innerHTML = (TILES[m.key] || TILES.custom).map(([ic, name], i) =>
+      `<button class="tile" onclick="${tileAction(name)}"><span class="box"><svg class="ic c${i+1}"><use href="#${ic}"/></svg></span><span>${name}</span></button>`).join('');
+    document.getElementById('loanNote').style.display = m.key === 'home' ? 'block' : 'none';
+    const ci = document.getElementById('calcInfo'); ci.classList.remove('on');
+    ci.innerHTML = '<b>이렇게 계산해요</b>' + calcText(m);
+
+    document.getElementById('modeKind').textContent = m.kind;
+    document.getElementById('modeKind').style.display = 'none';   // 종류는 위 선택 상자에 있어 카드에서는 이름만 (D-013)
+    document.getElementById('dday').textContent = dday(m.date);
+    document.getElementById('modeName').textContent = m.name;
+    document.getElementById('modeGoal').textContent = goalLine(m, s);
+    document.getElementById('pct').innerHTML = (window.PIC_PREVIEW ? `<span class="picinl">${picSVG(m.key, s.pct)}</span>` : '') + s.pct + '%';
+    document.getElementById('barFill').style.width = s.pct + '%';
+    document.getElementById('savedLbl').textContent = s.labels[0];
+    document.getElementById('gapLbl').textContent = s.labels[1];
+    document.getElementById('saved').innerHTML = `<b>${s.haveText}</b> <span class="est">추정</span>`;
+    document.getElementById('gap').innerHTML = `<b>${s.gapText}</b> <span class="est">추정</span>`;
+    const ex = document.getElementById('extraRow');
+    ex.style.display = m.key === 'retire' ? 'flex' : 'none';
+    if (m.key === 'retire') ex.innerHTML = `<span>매달 더 모을 돈</span><span><b>${fmt(s.r.save)}</b> <span class="est">추정</span></span>`;
+    // 하나합에 연결된 자산(하나은행 포함) 중 재원으로 고른 자산 기준. 더 연결하면 정확해진다는 안내를 함께 둠
+    let note = m.key === 'retire' ? '하나합에 연결된 연금 자산 중 재원으로 고른 자산을 반영한 준비율이에요.' : '하나합에 연결된 자산 중 재원으로 고른 자산을 반영한 준비율이에요.';
+    if (m.key === 'wed' && s.w.partner > 0) note += ' 결혼할 분 자산도 함께 봐요.';
+    const more = hasMy() ? '다른 금융사 자산을 더 연결하면 준비율이 더 정확해져요.' : '아직 하나은행 자산만 연결돼 있어요. 다른 금융사 자산을 연결하면 준비율이 더 정확해져요.';
+    document.getElementById('scopeNote').innerHTML = `${note}<br><span class="scopemore">${more}</span>`;
+    document.getElementById('todo').textContent = todoOf(m, s);
+    document.getElementById('kindDetail').innerHTML = detailHTML(m, s);
+
+    document.getElementById('linkSlot').style.display = (!hasMy() && !m.slotClosed) ? 'block' : 'none';
+    document.getElementById('linkSlotTitle').textContent = m.key === 'retire' ? '다른 금융사에 흩어진 연금도 넣어볼까요?' : '다른 은행·증권사에 모아둔 돈도 넣어볼까요?';
+    document.getElementById('reopen').style.display = (!hasMy() && m.slotClosed) ? 'block' : 'none';
+    document.getElementById('fundCard').innerHTML = fundCardHTML(m);
+  }
+
+  const row = (l, v, strong) => `<div class="amt"><span>${l}</span>${strong ? `<b>${v}</b>` : `<span>${v}</span>`}</div>`;
+  const infoRow = (title, sub, act) => `<button type="button" class="grayrow btnrow" onclick="${act || `demoMove('${title}')`}"><span><b>${title}</b>${sub ? `<br><span class="muted">${sub}</span>` : ''}</span><svg class="ic"><use href="#i-chev"/></svg></button>`;
+
+  function detailHTML(m, s){
+    const d = m.d;
+    if (m.key === 'home') return homeDetail(s.h, d, '목표 집');
+    if (m.key === 'move') {
+      const v = s.mv;
+      if (d.own === 'buy') {
+        return `<div class="card"><h2>지금 집 → 새 집</h2>
+          ${row('지금 집 예상 매도가', fmt(v.sell))}${row('남은 주택담보대출', '− ' + fmt(v.mort))}${row('매도 중개보수 (상한요율)', '− ' + fmt(v.sellFee))}
+          ${row('지금 집에서 생기는 돈', fmt(v.net), true)}
+          ${row('새 집에 필요한 내 돈', fmt(v.nh.need))}${row('이사·부대비용', fmt(v.move + v.extra))}
+          ${row('추가로 필요한 돈', fmt(v.need), true)}
+          <div class="muted" style="margin-top:8px">${esc(d.curHome || '지금 집')} 기준 · 매도가는 직접 넣은 추정치예요.</div></div>` + homeDetail(v.nh, d, '새 집');
+      }
+      let h = `<div class="card"><h2>이사에 필요한 돈</h2>
+        ${row('새 보증금 − 지금 보증금', fmt(Math.max(0, v.diff)))}${row('이사 비용', fmt(v.move))}${row('가구·가전 등 부대비용', fmt(v.extra))}
+        ${v.jl ? row('전세자금대출 예정액', '− ' + fmt(v.jl)) : ''}${row('추가로 필요한 돈', fmt(v.need), true)}
+        ${num(d.rentM) ? `<div class="muted" style="margin-top:8px">월세 ${fmt(num(d.rentM))}은 준비율 계산에서 빼고, 매달 나갈 돈으로만 보여 드려요.</div>` : ''}
+        ${d.jl === 'yes' || d.jl === 'ask' ? infoRow('하나은행 전세자금대출 한도·금리 알아보기', '조회해도 신용점수는 떨어지지 않아요. 결과는 예상치예요.') : ''}</div>`;
+      if (d.reg) h += `<div class="card"><div class="modecard-top"><h2 style="margin:0">등기부등본 변동 알림</h2><span class="tag">켜짐</span></div>
+        <div class="muted" style="margin:6px 0 4px">${esc(d.addr || '이사 갈 집')}</div>
+        ${row('갑구 (소유권)', '<span class="tag">변동 없음</span>')}${row('을구 (근저당·전세권 등)', '<span class="tag">변동 없음</span>')}
+        ${row('마지막 확인', `<span class="time">${m.regTime || m.created}</span>`)}
+        <div class="center" style="margin-top:12px"><button class="pillbtn" onclick="recheckReg()"><svg class="ic"><use href="#i-doc"/></svg>지금 다시 확인</button></div>
+        <div class="muted" style="margin-top:10px">계약 전부터 잔금일까지 매일 확인하고, 소유자가 바뀌거나 근저당이 새로 잡히면 바로 알려 드려요. [시연] 인터넷등기소 열람 연동·수수료 [확인 필요]</div></div>`;
+      return h;
+    }
+    if (m.key === 'wed') {
+      const w = s.w, me = allocSum(m);
+      const pname = d.share === 'together' ? (esc(d.pName) || '결혼할 분') : '결혼할 분';
+      return `<div class="card" id="wedAssets"><div class="modecard-top"><h2 style="margin:0">우리 자산</h2>${d.share === 'together' ? '<span class="tag">하나로 자산관리로 함께 보는 중</span>' : ''}</div>
+        <div class="grayrow"><span><svg class="ic c1 inl"><use href="#i-smile"/></svg>나 <span class="muted">(재원으로 고른 자산${myUsed(m) ? ', 연결 자산 포함' : ''})</span></span><b>${fmt(me)}</b></div>
+        ${d.share === 'me' ? infoRow('결혼할 분과 자산 함께 보기', '하나로 자산관리로 초대하면 서로 고른 자산만 보여요', "setShare('together')")
+          : `<div class="grayrow"><span><svg class="ic c3 inl"><use href="#i-smile"/></svg>${pname} <span class="muted">(${d.share === 'together' ? '공유한 자산' : '직접 입력'})</span></span><b>${fmt(w.partner)}</b></div>`}
+        ${row('합계', fmt(me + w.partner), true)}</div>
+        <div class="card" id="wedCosts"><h2>결혼 비용</h2>
+        ${w.items.length ? w.items.map(x => `<div class="amt"><span>${x.label}<br><span class="time">${x.month ? fmtDate(x.month) + ' 지출 예정' : '시기 미정'}</span></span><b>${fmt(x.amt)}</b></div>`).join('') : '<div class="muted">아직 넣은 비용이 없어요.</div>'}
+        ${row('합계', fmt(w.total), true)}
+        <div class="muted" style="margin-top:8px">지출 시기 순으로 보여 드려요. 다음 단계에서 달력 일정표로 볼 수 있게 할 예정이에요.</div></div>`;
+    }
+    if (m.key === 'retire') {
+      const r = s.r, bm = bizMode();
+      const scale = Math.max(r.goal, r.monthly) || 1;
+      const seg = (v, c) => `<i style="width:${Math.min(100, v / scale * 100)}%;background:${c}"></i>`;
+      return `<div class="card"><h2>은퇴 후 매달 받을 돈</h2>
+        <div class="stack" aria-hidden="true">${seg(r.nps, '#00A38E')}${seg(r.fromPens, '#7A68E8')}${seg(r.fromSev, '#E9862B')}</div>
+        <div class="muted" style="margin:-2px 0 6px;text-align:right">목표 ${fmt(r.goal)} 기준</div>
+        <div class="amt"><span><span class="dot" style="background:#00A38E"></span>국민연금 <span class="time">65세부터</span></span><span>${fmt(r.nps)}</span></div>
+        <div class="amt"><span><span class="dot" style="background:#7A68E8"></span>연금저축·IRP${myUsed(m) ? ' (연결 포함)' : ''}</span><span>${fmt(r.fromPens)}</span></div>
+        <div class="amt"><span><span class="dot" style="background:#E9862B"></span>퇴직금 ${r.bizUse ? `<span class="time">창업에 ${fmt(Math.min(r.bizUse, r.sev))} 사용</span>` : ''}</span><span>${fmt(r.fromSev)}</span></div>
+        ${row('합계 / 목표', `${fmt(r.monthly)} / ${fmt(r.goal)}`, true)}
+        ${r.npsGap > 0 ? `<div class="warnbox"><b>국민연금 받기 전 ${r.npsGap}년</b>${r.rAge}세에 은퇴하면 65세까지 국민연금 없이 지내야 해요. 이 기간 생활비를 따로 준비해 두면 좋아요.</div>` : ''}
+        <div class="muted" style="margin-top:10px">연 ${r.rate}% 운용, ${r.yrs}년 동안 나눠 받는다고 가정한 추정치예요. 국민연금은 국민연금공단 예상 연금월액 기준 [시연 값].</div></div>
+        ${bm ? `<div class="card"><h2>창업모드와 함께 보기</h2><div class="sub">창업모드에서 퇴직금 ${fmt(Math.min(r.bizUse, r.sev))}을 쓰기로 해서, 은퇴 후 매달 받을 돈이 약 ${fmt(r.lostByBiz)} 줄었어요.</div>${infoRow('창업모드로 가기', esc(bm.name), `switchMode(${bm.id})`)}</div>`
+          : (d.biz === 'yes' ? `<div class="card"><h2>은퇴 후 창업 계획</h2><div class="sub">창업모드를 만들면 퇴직금을 얼마나 쓸지에 따라 은퇴 후 연금이 어떻게 달라지는지 함께 보여 드려요.</div><button class="btn sub" onclick="startBizFromRetire()">창업모드 만들기</button></div>` : '')}`;
+    }
+    if (m.key === 'biz') {
+      const b = s.b, rm = retireMode(), checks = m.checks || {};
+      const typeName = { food:'카페·음식점', retail:'소매·편의점', online:'온라인 쇼핑몰', service:'교육·서비스' }[d.type] || '창업';
+      return `<div class="card"><h2>창업 자금</h2>
+        <div class="muted" style="margin-bottom:4px">${typeName} · ${d.staff === 'hire' ? '직원 고용' : '1인'}${d.region ? ' · ' + esc(d.region) : ''}</div>
+        ${row('초기 자금 (보증금·권리금·인테리어·재고·기타)', fmt(b.init))}${row(`운영 안전자금 (고정비 ${num(d.months)}개월)`, fmt(b.op))}${row(`생활비 안전자금 (${num(d.lmonths)}개월)`, fmt(b.life))}
+        ${b.loan ? row('정책자금·사업자대출 예정액', '− ' + fmt(b.loan)) : ''}${row('필요한 돈', fmt(b.need), true)}
+        ${b.sev ? row('퇴직금에서 쓸 돈 (준비된 돈에 포함)', fmt(b.sev)) : ''}
+        ${infoRow('소상공인 정책자금·사업자대출 한도 알아보기', '조회해도 신용점수는 떨어지지 않아요. 정책자금 조건 [확인 필요]')}</div>
+        ${rm && b.sev ? `<div class="card"><h2>은퇴모드와 함께 보기</h2><div class="sub">퇴직금 ${fmt(b.sev)}을 창업에 쓰면 은퇴 후 매달 받을 돈이 약 ${fmt(retireCalc(rm.d, allocSum(rm)).lostByBiz)} 줄어요.</div>${infoRow('은퇴모드로 가기', esc(rm.name), `switchMode(${rm.id})`)}</div>` : ''}
+        <div class="card"><h2>창업 준비 체크</h2>${BIZCHECK.map(([k, t]) => `<label class="chipsel"><input type="checkbox" ${checks[k] ? 'checked' : ''} onchange="setCheck('${k}', this.checked)">${t}</label>`).join('')}</div>`;
+    }
+    return '';
+  }
+  function homeDetail(h, d, title){
+    if (!h) return '';
+    if (h.manual) return `<div class="card"><h2>${title}</h2><div class="sub">금액만 정해 둔 목표예요. 살고 싶은 집을 고르거나 추천을 받으면 세금·대출까지 넣어 다시 계산해 드려요.</div></div>`;
+    const wk = (WORKS.find(w => w[0] === d.work) || WORKS[0]);
+    return `<div class="card"><h2>${title}</h2>
+      <div class="muted" style="margin-bottom:4px">[예시] ${h.area.n} 84㎡ · 가상 시세 ${fmt(h.price)}</div>
+      ${row('받을 대출 (예정)', '− ' + fmt(h.loan))}${row('취득세 (지방교육세 포함)', fmt(h.tax))}${row('중개보수 (상한요율)', fmt(h.fee))}${row('등기 등 기타', fmt(h.etc))}
+      ${row('필요한 내 돈', fmt(h.need), true)}
+      ${d.how === 'reco' ? `<div class="muted" style="margin-top:8px">직장(${d.workQ ? esc(d.workQ) + ' → ' : ''}${wk[1]}) 통근 ${h.area.t[wk[0]]}분 · 연소득 ${fmt(num(d.inc) + num(d.inc2))} 기준으로 추천했어요. 대출은 ${h.binding}이 정했어요.</div>` : ''}
+      <div class="muted" style="margin-top:6px">가상 시세·추정치이며 매수 권유가 아니에요.</div></div>`;
+  }
+  function recheckReg(){ const m = currentMode(); if (m) m.regTime = nowHM(); track('reg_recheck'); toast('시연: 등기부등본을 다시 확인했어요. 변동 없어요'); renderHome(); }
+  function setShare(v){ const m = currentMode(); if (m) m.d.share = v; toast('시연: 결혼할 분에게 하나로 자산관리 초대를 보냈어요'); renderHome(); }
+  function setCheck(k, v){ const m = currentMode(); if (!m) return; m.checks = m.checks || {}; m.checks[k] = v; renderHome(); }
+  function startBizFromRetire(){ go('start'); setTimeout(() => { pick('창업'); toast('은퇴모드의 퇴직금과 연결해서 볼 수 있어요'); }, 60); }
+
+  // 자산 탭(스위치 꺼짐)의 모드 카드 (REQ-004)
+  function renderModeCard(m){
+    document.getElementById('modeCard').style.display = m ? 'block' : 'none';
+    document.getElementById('modeIntro').style.display = m ? 'none' : 'block';
+    if (!m) return;
+    const s = summarize(m);
+    document.getElementById('mcKind').textContent = m.kind;
+    document.getElementById('mcDday').textContent = dday(m.date);
+    document.getElementById('mcName').textContent = m.name;
+    document.getElementById('mcPct').innerHTML = `${s.pct}% <span class="est">추정치</span>`;
+    document.getElementById('mcBar').style.width = s.pct + '%';
+    document.getElementById('mcTodo').textContent = '오늘 할 일: ' + todoOf(m, s);
+  }
+  function switchMode(id){ state.currentId = Number(id); track('mode_switch', {id: state.currentId}); if (location.hash !== '#/home') go('home'); else { renderHome(); window.scrollTo(0, 0); } }
+
+  /* ---------- ① 모드 선택·설정 (뎁스) ---------- */
+  function pick(kind){
+    FK = KEY_OF[kind] || 'custom';
+    F = { name: nickname(KEY_OF[kind] || 'custom') };
+    if (FK === 'home' || FK === 'move') F.commute = '45';
+    if (FK === 'retire') { F.rate = 3; F.yrs = 20; }
+    if (FK === 'biz') { F.months = 6; F.lmonths = 6; F.type = 'food'; F.staff = 'solo'; }
+    document.querySelectorAll('#start .rowbtn').forEach(b => b.classList.toggle('sel', b.dataset.kind === kind));
+    document.getElementById('form').style.display = 'block';
+    document.getElementById('formTitle').textContent = FK === 'custom' ? '목표 직접 만들기' : kind + ' 목표 정하기';
+    track('mode_select', {kind});
+    renderForm();
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById('form').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'});
+  }
+  function setF(k, v){ F[k] = v; renderForm(); }
+  const sh = t => `<div class="sub-h">${t}</div>`;
+  function fld(k, label, o = {}){
+    const type = o.type === 'date' ? 'type="date"' : o.type === 'month' ? 'type="month"' : o.type === 'text' ? 'type="text"' : 'inputmode="numeric"';
+    return `<label for="f_${k}">${label}${o.demo ? '<span class="demo-tag">시연용</span>' : ''}</label><input id="f_${k}" data-k="${k}" ${type} placeholder="${o.ph || ''}" value="${esc(F[k] ?? '')}">${o.help ? `<div class="muted" style="margin-top:4px">${o.help}</div>` : ''}`;
+  }
+  function seg(k, opts){ return `<div class="seg" role="group">${opts.map(([v, t]) => `<button type="button" class="${String(F[k]) === String(v) ? 'on' : ''}" aria-pressed="${String(F[k]) === String(v)}" onclick="setF('${k}','${v}')">${t}</button>`).join('')}</div>`; }
+  const chk = (k, label) => `<label class="chipsel"><input type="checkbox" data-k="${k}" ${F[k] ? 'checked' : ''}>${label}</label>`;
+  const loadBtn = (fn, ic, t) => `<div class="loadrow"><button type="button" class="pillbtn small" onclick="${fn}()"><svg class="ic"><use href="#${ic}"/></svg>${t}</button><span class="demo-tag">시연용</span></div>`;
+
+  function homeBlock(){
+    let h = sh('목표를 어떻게 정할까요?') + seg('how', [['pick','살고 싶은 집이 있어요'],['reco','소득·직장으로 추천받을래요'],['manual','금액만 정할래요']]);
+    if (F.how === 'pick') {
+      h += sh('목표 아파트 고르기') + `<div class="muted" style="margin-bottom:6px">[예시] 단지 · 가상 시세(교육용)</div>` +
+        AREAS.map((a, i) => `<label class="chipsel"><input type="radio" name="area" ${hasArea(F) && Number(F.area) === i ? 'checked' : ''} onchange="setF('area', ${i})"><span style="flex:1">${a.n} 84㎡</span><span class="muted">${fmt(a.p)}</span></label>`).join('') +
+        chk('first', '생애최초 주택 구입이에요') +
+        fld('loan', '받을 대출 예정액 (만원)', { ph: hasArea(F) ? '예: ' + Math.round(ltvLoan(AREAS[F.area].p, AREAS[F.area].reg, !!F.first)) : '집을 고르면 계산해요', help: '비워 두면 LTV·규제 한도 기준 최대치로 계산해요. 실제 한도는 소득(DSR)에 따라 줄 수 있어요.' });
+    }
+    if (F.how === 'reco') {
+      h += sh('내 소득과 직장') + loadBtn('loadIncome', 'i-doc', '건보 납부내역으로 소득 불러오기') +
+        fld('inc', '본인 연소득 (만원)', { ph: '예: 6000' }) + fld('inc2', '배우자 연소득 (만원, 선택)', { ph: '예: 3000' }) +
+        fld('debt', '기존 대출 연간 원리금 (만원)', { ph: '예: 600', help: '하나합(마이데이터)으로 연결한 대출은 자동으로 불러와요.' }) +
+        fld('workQ', '직장 위치 (회사 주소나 건물명)', { type: 'text', ph: '예: 수원 삼성전자, 가산디지털단지, 판교 카카오' }) + `<div id="workBox"></div>` +
+        `<label>통근 시간</label>` + seg('commute', [['30','30분 이내'],['45','45분 이내'],['60','60분 이내']]) +
+        chk('first', '생애최초 주택 구입이에요') + `<div id="recoBox"></div>`;
+    }
+    if (F.how === 'manual') h += fld('amt', '필요한 금액 (만원)', { ph: '예: 30000' });
+    return h;
+  }
+  function matchWorks(q){
+    q = (q || '').replace(/\s+/g, ' ').trim();
+    if (!q) return WORKS;
+    const words = q.split(' ').filter(x => x.length >= 2);
+    const hit = WORKS.filter(w => w[0] !== '기타' && words.some(x => (w[1] + ' ' + w[2]).includes(x)));
+    return hit.length ? hit.concat([WORKS[WORKS.length - 1]]) : WORKS;
+  }
+  function renderWorkBox(){
+    const box = document.getElementById('workBox'); if (!box) return;
+    const q = (F.workQ || '').trim(), list = matchWorks(q), found = q && list.length < WORKS.length;
+    if (found && list.length === 2 && F.work !== '기타') F.work = list[0][0];
+    box.innerHTML = `<div class="muted" style="margin:8px 0 6px">${!q ? '회사 주소를 넣거나 가장 가까운 업무지구를 골라 주세요.' : (found ? '가까운 업무지구를 찾았어요.' : '정확히 찾지 못했어요. 가장 가까운 업무지구를 골라 주세요.')}</div>` +
+      `<div class="seg wseg" role="group" aria-label="가까운 업무지구">${list.map(([v, t]) => `<button type="button" class="${F.work === v ? 'on' : ''}" aria-pressed="${F.work === v}" onclick="pickWork('${v}')">${t}</button>`).join('')}</div>` +
+      `<div class="muted" style="margin-top:6px">실제 서비스는 회사 주소로 대중교통 통근 시간을 계산해요(지도 API) [확인 필요]. 시안은 가까운 업무지구 기준 예시 시간이에요.</div>`;
+  }
+  function pickWork(v){ F.work = v; renderWorkBox(); renderRecoBox(); updateSum(); }
+  function renderRecoBox(){
+    const box = document.getElementById('recoBox'); if (!box) return;
+    if (F.work === '기타') { box.innerHTML = '<div class="warnbox"><b>이 지역은 아직 예시 데이터가 없어요</b>시안에는 수도권 주요 업무지구만 들어 있어요. 실제 서비스는 전국 회사 주소로 통근 시간을 계산해요 [확인 필요]. 지금은 "살고 싶은 집이 있어요"나 "금액만 정할래요"로 목표를 정해 주세요.</div>'; return; }
+    if (!num(F.inc) || !F.work) { box.innerHTML = '<div class="muted" style="margin-top:10px">소득과 직장 위치를 넣으면 통근권 안에서 목표로 삼을 만한 곳을 골라 드려요.</div>'; return; }
+    F._have = allocSum({ alloc: autoAlloc(FK, -1) });   // 추천은 상한 없이 쓸 수 있는 하나은행 자산 기준
+    const list = recoList(F);
+    box.innerHTML = sh(`통근 ${F.commute || 45}분 안에서 고른 곳`) + `<div class="muted" style="margin-bottom:6px">하나은행 자산 ${fmt(F._have)} 기준 · [예시] 지역 · 가상 시세</div>` +
+      (list.length ? list.map(x => `<label class="chipsel"><input type="radio" name="reco" ${hasArea(F) && Number(F.area) === x.i ? 'checked' : ''} onchange="setF('area', ${x.i})"><span style="flex:1">${x.a.n} <span class="time">통근 ${x.t}분 · ${fmt(x.a.p)}</span><br><span class="muted">필요한 내 돈 ${fmt(x.need)}</span></span><span class="tag ${x.ok ? '' : 'warm'}">${x.ok ? '지금 가능' : fmt(x.need - F._have) + ' 더'}</span></label>`).join('')
+        : '<div class="muted">이 통근 시간 안에는 예시 지역이 없어요. 통근 시간을 늘려 보세요.</div>');
+  }
+  function loadIncome(){ F.inc = 6000; F.debt = F.debt || 600; toast('시연: 건강보험 납부내역으로 연소득 6,000만원을 불러왔어요'); renderForm(); }
+  function loadNps(){ F.nps = 98; F.npsPaid = 4800; F.npsYears = 18; toast('시연: 국민연금 예상 연금월액을 불러왔어요'); renderForm(); }
+  function loadHouse(){ F.curHome = '[예시] 고양 일산 84㎡'; F.sell = 60000; F.mort = 20000; toast('시연: 하나합 실물자산에서 지금 집을 불러왔어요'); renderForm(); }
+
+  function renderForm(){
+    const k = FK;
+    let h = `<button type="button" class="pillbtn small" style="margin-bottom:4px" onclick="fillDemo()"><svg class="ic"><use href="#i-pencil"/></svg>시연용 예시값 채우기</button>`;
+    h += fld('name', '목표 이름', { type: 'text', ph: '비워 두면 자동으로 지어 드려요', help: '정하지 않아도 이름을 자동으로 붙여요. 언제든 바꿀 수 있어요.' }) + `<button type="button" class="pillbtn small" style="margin-top:6px" onclick="reNick()"><svg class="ic"><use href="#i-dice"/></svg>다른 이름 추천</button>`;
+    if (k === 'home') {
+      h += homeBlock() + sh('목표 시기') + fld('date', '목표 날짜', { type: 'date' });
+    } else if (k === 'move') {
+      h += sh('어떤 집으로 이사하나요?') + seg('own', [['rent','전세·월세'],['buy','내 집 (자가)']]);
+      if (F.own === 'rent') {
+        h += fld('curDep', '지금 집 보증금 (돌려받을 돈, 만원)', { ph: '예: 20000' }) + fld('newDep', '이사 갈 집 보증금 (예상, 만원)', { ph: '예: 35000' }) +
+          fld('rentM', '월세 (있으면, 만원)', { ph: '예: 0' }) + fld('moveCost', '이사 비용 (만원)', { ph: '예: 250' }) + fld('extra', '가구·가전 등 부대비용 (만원)', { ph: '예: 800' }) +
+          sh('전세자금대출을 받을 예정인가요?') + seg('jl', [['yes','받을 예정'],['no','안 받아요'],['ask','아직 몰라요']]) +
+          (F.jl === 'yes' ? fld('jLoan', '예상 대출액 (만원)', { ph: '예: 10000' }) : '') +
+          (F.jl === 'yes' || F.jl === 'ask' ? infoRow('하나은행 전세자금대출 한도·금리 알아보기', '조회해도 신용점수는 떨어지지 않아요') : '') +
+          sh('이사 갈 집 등기부등본') + fld('addr', '주소', { type: 'text', ph: '예: 서울 마포구 ○○로 00, 101동 1001호' }) +
+          chk('reg', '계약 전부터 잔금일까지 갑구·을구 변동 알림 받기');
+      }
+      if (F.own === 'buy') {
+        h += sh('지금 집') + loadBtn('loadHouse', 'i-home', '하나합 실물자산에서 불러오기') +
+          fld('curHome', '지금 집', { type: 'text', ph: '예: 고양 일산 84㎡' }) + fld('sell', '예상 매도 가격 (만원)', { ph: '예: 60000' }) + fld('mort', '남은 주택담보대출 (만원)', { ph: '예: 20000' }) +
+          '<div class="sub-h big-h">새 집</div>' + homeBlock() + fld('moveCost', '이사 비용 (만원)', { ph: '예: 300' }) + fld('extra', '가구·가전 등 부대비용 (만원)', { ph: '예: 1000' });
+      }
+      h += sh('이사 시기') + fld('date', '이사 예정일', { type: 'date' });
+    } else if (k === 'wed') {
+      h += sh('결혼할 분과 자산을 어떻게 볼까요?') + seg('share', [['together','함께 보기'],['manual','직접 입력'],['me','나만 보기']]);
+      if (F.share === 'together') h += `<div class="grayrow" style="display:block"><b>하나로 자산관리로 함께 봐요</b><br><span class="muted">결혼할 분을 초대하면 서로 고른 자산만 공유돼요. 이미 하나원큐 자산 탭에 있는 기능이에요.</span></div>` +
+        fld('pName', '결혼할 분 이름', { type: 'text', ph: '예: 이하나' }) + fld('pAmt', '결혼할 분이 공유한 자산 (만원)', { ph: '예: 4000', demo: true, help: '실제로는 초대를 수락하면 자동으로 불러와요.' });
+      if (F.share === 'manual') h += fld('pAmt', '결혼할 분 자산 (만원, 선택)', { ph: '예: 4000', help: '자동으로 연결하지 않고, 대략 알고 있는 금액만 넣어요.' });
+      h += sh('결혼 비용과 지출 시기') + WED.map(([c, label]) => `<div class="pair"><div>${fld('c_' + c, label + ' (만원)', { ph: '0' })}</div><div class="narrow">${fld('m_' + c, '지출 시기', { type: 'month' })}</div></div>`).join('') +
+        sh('결혼 날짜') + fld('date', '결혼 예정일', { type: 'date' });
+    } else if (k === 'retire') {
+      h += sh('나이') + `<div class="pair"><div>${fld('age', '지금 나이', { ph: '예: 45' })}</div><div>${fld('rAge', '은퇴 예정 나이', { ph: '예: 60' })}</div></div>` +
+        sh('국민연금') + loadBtn('loadNps', 'i-sun', '국민연금 불러오기') +
+        fld('nps', '예상 월 수령액 (만원, 65세부터)', { ph: '예: 98', help: '국민연금공단 예상 연금월액이에요. 지금 소득으로 60세까지 계속 낸다고 가정한 값이라 남은 납부 기간이 이미 들어 있어요.' }) +
+        `<div class="pair"><div>${fld('npsPaid', '지금까지 낸 보험료 (만원)', { ph: '예: 4800' })}</div><div>${fld('npsYears', '가입 기간 (년)', { ph: '예: 18' })}</div></div>` +
+        sh('개인연금과 퇴직금') + `<div class="grayrow" style="display:block"><b>연금저축·IRP는 자동으로 넣어요</b><br><span class="muted">하나은행 연금 ${fmt(state.assets.filter(a => a.cat === 'pen' && a.src === 'hana').reduce((s, a) => s + a.bal, 0))}을 기본 재원으로 넣고, 다른 금융사 연금은 모드를 만든 뒤 하나합으로 연결해 더해요.</span></div>` +
+        fld('sev', '예상 퇴직금 (만원)', { ph: '예: 8000' }) +
+        sh('목표') + fld('goal', '은퇴 후 매달 받고 싶은 돈 (만원)', { ph: '예: 300' }) +
+        `<div class="pair"><div>${fld('rate', '운용 수익률 가정 (%)', { ph: '3' })}</div><div>${fld('yrs', '나눠 받을 기간 (년)', { ph: '20' })}</div></div>` +
+        sh('은퇴 후 창업 계획이 있나요?') + seg('biz', [['yes','있어요'],['no','없어요']]) +
+        (F.biz === 'yes' ? '<div class="muted" style="margin-top:6px">모드를 시작한 뒤 창업모드를 만들면, 퇴직금을 창업에 쓸 때 연금이 얼마나 줄어드는지 함께 보여 드려요.</div>' : '');
+    } else if (k === 'biz') {
+      h += sh('어떤 창업인가요?') + seg('type', [['food','카페·음식점'],['retail','소매·편의점'],['online','온라인 쇼핑몰'],['service','교육·서비스']]) +
+        `<label>운영 형태</label>` + seg('staff', [['solo','1인'],['hire','직원 고용']]) +
+        fld('region', '창업할 지역', { type: 'text', ph: '예: 서울 마포구' }) + fld('date', '창업 예정일', { type: 'date' }) +
+        sh('초기 자금') + `<div class="pair"><div>${fld('dep', '점포 보증금 (만원)', { ph: '0' })}</div><div>${fld('key', '권리금 (만원)', { ph: '0' })}</div></div>` +
+        `<div class="pair"><div>${fld('inter', '인테리어·설비 (만원)', { ph: '0' })}</div><div>${fld('stock', '초기 재고·물품 (만원)', { ph: '0' })}</div></div>` +
+        fld('etc', '인허가·마케팅 등 기타 (만원)', { ph: '0' }) +
+        sh('수익이 나기 전까지 버틸 돈') + `<div class="pair"><div>${fld('fixed', '월 고정비 (임대료·인건비 등)', { ph: '예: 500' })}</div><div>${fld('months', '버틸 개월 수', { ph: '6' })}</div></div>` +
+        `<div class="pair"><div>${fld('life', '월 생활비 (만원)', { ph: '예: 300' })}</div><div>${fld('lmonths', '생활비 준비 개월', { ph: '6' })}</div></div>` +
+        sh('자금 마련') +
+        fld('sev', '퇴직금에서 쓸 돈 (만원)', { ph: '0', help: retireMode() ? '은퇴모드와 연결돼요. 여기서 쓰는 만큼 은퇴 후 연금이 줄어들어요.' : '은퇴모드를 만들면 퇴직금 사용이 연금에 미치는 영향을 함께 볼 수 있어요.' }) +
+        fld('loanPlan', '정책자금·사업자대출 예정액 (만원)', { ph: '0' }) + infoRow('소상공인 정책자금·사업자대출 한도 알아보기', '조회해도 신용점수는 떨어지지 않아요');
+    } else {
+      h += fld('amt', '목표 금액 (만원)', { ph: '예: 3000' }) + fld('date', '목표 날짜', { type: 'date' });
+    }
+    document.getElementById('formBody').innerHTML = h;
+    renderWorkBox();
+    renderRecoBox();
+    updateSum();
+  }
+  // 입력할 때마다 초안 갱신 (다시 그리지 않아 입력 중 커서를 유지)
+  document.addEventListener('input', e => {
+    const k = e.target.dataset && e.target.dataset.k;
+    if (!k || !e.target.closest('#formBody') || e.target.type === 'checkbox') return;
+    F[k] = e.target.value; if (k === 'workQ') renderWorkBox(); renderRecoBox(); updateSum();
+  });
+  document.addEventListener('change', e => {
+    const k = e.target.dataset && e.target.dataset.k;
+    if (!k || !e.target.closest('#formBody') || e.target.type !== 'checkbox') return;
+    F[k] = e.target.checked; renderForm();
+  });
+
+  function draftMode(){
+    const m = { id: -1, key: FK, kind: KIND[FK], name: F.name || '', date: F.date, d: { ...F }, alloc: {} };
+    m.alloc = autoAlloc(FK, -1, null, needCap(m));
+    if (FK === 'retire' && num(F.rAge) > num(F.age)) m.date = addMonths((num(F.rAge) - num(F.age)) * 12, '01');
+    return m;
+  }
+  function updateSum(){
+    const box = document.getElementById('formSum');
+    const s = summarize(draftMode());
+    const ok = FK === 'retire' ? s.r.goal > 0 : s.target > 0;
+    box.innerHTML = !ok ? '' : `<div class="sub-h" style="margin-top:0">미리 보기</div>` +
+      (FK === 'retire'
+        ? row('예상 월 수령', fmt(s.r.monthly)) + row('목표', fmt(s.r.goal)) + row('매달 더 모을 돈', fmt(s.r.save), true)
+        : row(FK === 'home' ? '필요한 내 돈' : (FK === 'wed' ? '결혼 비용 합계' : '필요한 돈'), fmt(s.target)) + row('준비된 돈', fmt(s.have)) + row('준비율', s.pct + '%', true)) +
+      `<div class="muted" style="margin-top:6px">${allocSum(draftMode()) ? `준비된 돈에는 하나은행 자산 중 이 목표에 쓸 만한 ${fmt(allocSum(draftMode()))}을 기본으로 넣었어요` : '하나은행 자산은 이미 다른 모드에서 쓰고 있어서 기본으로 넣은 금액이 없어요'}${allocSum(draftMode()) ? (FK === 'retire' ? '(연금저축·IRP)' : '(예금·적금·투자 중 필요한 만큼, 다른 모드에 쓰는 금액 제외)') : ''}. 모드를 만든 뒤 '재원 설정'에서 바꾸고, 하나합으로 다른 금융사 자산을 연결하면 더 정확해져요.</div>`;
+    box.style.display = ok ? 'block' : 'none';
+    validate(s);
+  }
+  function validate(s){
+    s = s || summarize(draftMode());
+    const err = document.getElementById('formErr');
+    const name = (F.name || '').trim();
+    const dup = state.modes.find(m => m.name.toLowerCase() === name.toLowerCase());
+    let msg = '';
+    if (FK === 'retire') { if (F.age && F.rAge && num(F.rAge) <= num(F.age)) msg = '은퇴 나이는 지금 나이보다 많아야 해요'; }
+    else if (F.date && new Date(F.date) < new Date(new Date().toDateString())) msg = '오늘 이후 날짜를 골라 주세요';
+    err.innerHTML = '';
+    if (dup) err.innerHTML = '이미 진행 중인 모드예요. <button class="link-btn" onclick="switchMode(' + dup.id + ')">그 모드로 갈까요?</button>';
+    else err.textContent = msg;
+    const filled = FK === 'retire' ? (num(F.age) && num(F.rAge) && s.r.goal > 0) : (F.date && s.target > 0);
+    document.getElementById('startBtn').disabled = !filled || !!msg || !!dup;
+  }
+
+  // 시연용 예시값 (교육용 가상값)
+  function fillDemo(){
+    const d = n => addMonths(n, '28');
+    const ex = {
+      home: { how:'reco', inc:6000, inc2:3000, debt:600, workQ:'서울 중구 을지로', work:'도심', commute:'45', first:true, date:'2031-12-31', area: 5 },
+      move: { own:'rent', curDep:20000, newDep:35000, rentM:'', moveCost:250, extra:800, jl:'yes', jLoan:10000, addr:'[예시] 서울 마포구 ○○로 00, 101동 1001호', reg:true, date:d(6) },
+      wed: { share:'together', pName:'이하나', pAmt:2000, c_hall:2000, m_hall:addMonths(9), c_sdm:400, m_sdm:addMonths(6), c_trip:800, m_trip:addMonths(9), c_gift:1000, m_gift:addMonths(7), c_nest:1500, m_nest:addMonths(8), c_etc:300, m_etc:addMonths(8), date:d(9) },
+      retire: { age:45, rAge:60, nps:98, npsPaid:4800, npsYears:18, sev:8000, goal:300, rate:3, yrs:25, biz:'yes' },
+      custom: { amt:5000, date:d(18) }
+    };
+    const bizEx = { food:{dep:3000,key:2000,inter:4000,stock:500,etc:500,fixed:500,life:300}, retail:{dep:3000,key:3000,inter:2500,stock:2000,etc:300,fixed:600,life:300}, online:{dep:0,key:0,inter:300,stock:1500,etc:800,fixed:150,life:300}, service:{dep:2000,key:500,inter:2500,stock:300,etc:500,fixed:400,life:300} };
+    if (FK === 'biz') Object.assign(F, bizEx[F.type || 'food'], { months:6, lmonths:6, region:'[예시] 서울 마포구', date:d(12), loanPlan:5000, sev: retireMode() ? 3000 : '' });
+    else Object.assign(F, ex[FK]);
+    track('demo_fill', {kind: FK});
+    renderForm();
+  }
+
+  function startMode(){
+    const m = draftMode();
+    if (!m.name.trim()) m.name = nickname(m.key);
+    const name = m.name.trim();
+    if (!name || state.modes.some(x => x.name.toLowerCase() === name.toLowerCase())) { validate(); return; }
+    Object.assign(m, { id: state.nextId++, name, lastTime: '', slotClosed: false, checks: {}, created: nowHM() });
+    m.alloc = autoAlloc(m.key, m.id, null, needCap({ ...m }));
+    state.modes.push(m);
+    state.currentId = m.id;
+    state.modeOn = true;
+    track('mode_start', {kind: m.kind, id: m.id});
+    syncSwitch();
+    document.querySelectorAll('#start .rowbtn').forEach(b => b.classList.remove('sel'));
+    document.getElementById('form').style.display = 'none';
+    F = {}; FK = null;
+    toast(`${m.name} 모드를 켰어요`);
+    go('home');
+  }
+
+  // 연결 제안 슬롯 (모드별 상태)
+  function closeSlot(){ const m = currentMode(); if (m) m.slotClosed = true; track('link_offer_close'); renderHome(); }
+  function openSlot(){ const m = currentMode(); if (m) m.slotClosed = false; renderHome(); }
+
+  /* ---------- ④ 재계산 결과 ---------- */
+  function renderResult(){
+    const m = currentMode();
+    const title = document.getElementById('resTitle');
+    if (!m) { title.textContent = '등록된 모드가 없어요'; return; }
+    document.getElementById('resultMode').textContent = m.name;
+    const a = summarize(m), b = m.snap || a;
+    title.textContent = m.snap ? '연결한 자산을 넣어 다시 계산했어요' : '아직 새로 반영한 자산이 없어요';
+    document.getElementById('bPct').textContent = b.pct + '%';
+    document.getElementById('aPct').textContent = a.pct + '%';
+    document.getElementById('resSavedTxt').textContent = a.labels[0];
+    document.getElementById('resGapTxt').textContent = a.labels[1];
+    document.getElementById('resSaved').textContent = `${b.haveText} → ${a.haveText}`;
+    document.getElementById('resGap').textContent = `${b.gapText} → ${a.gapText}`;
+    document.getElementById('resNote').innerHTML = '<b>추정치예요</b>' + calcText(m).split('<br>모든 금액')[0];
+    document.getElementById('resTodo').textContent = todoOf(m, a);
+    const list = document.getElementById('resAdded');
+    const ids = m.lastLinked || [];
+    const used = ids.filter(id => num((m.alloc || {})[id]) > 0), unused = ids.filter(id => !used.includes(id));
+    list.innerHTML = (used.length ? used.map(id => { const x = assetById(id); return `<div class="amt"><span>${esc(x.name)}<br><span class="time">${esc(x.inst)} · 조회 ${x.time}</span></span><b>+${fmt(m.alloc[id])}</b></div>`; }).join('') : '<div class="muted">이번에 이 모드 재원으로 넣은 자산이 없어요.</div>') +
+      (unused.length ? `<div class="muted" style="margin-top:8px">연결만 한 자산: ${unused.map(id => esc(assetById(id).name)).join(', ')}</div>` : '');
+  }
+
+  syncSwitch();
+  route();
+  if (!location.hash) show('start');
+</script>
+</body>
+</html>
