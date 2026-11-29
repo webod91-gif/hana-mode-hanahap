@@ -135,6 +135,26 @@
   /* 안내 메시지 (토스트) */
   .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);max-width:340px;width:calc(100% - 48px);background:#1A1A1A;color:#fff;font-size:14px;line-height:1.5;text-align:center;padding:12px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:10}
   .toast.on{opacity:1}
+  /* 모드 설정 화면 */
+  .seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+  .seg button{flex:1 1 30%;min-height:44px;border:0;border-radius:12px;background:var(--row);font-family:inherit;font-size:14px;color:var(--text-sub);cursor:pointer;padding:8px 10px;line-height:1.35}
+  .seg button.on{background:var(--mint);color:var(--teal-text);font-weight:700;box-shadow:inset 0 0 0 1.5px var(--teal-btn)}
+  .sub-h{font-size:15px;font-weight:700;margin:22px 0 6px;color:var(--text)}
+  .sub-h.big-h{font-size:17px;margin-top:28px;padding-top:16px;border-top:1px solid var(--line)}
+  .pair{display:flex;gap:8px}.pair>div{flex:1;min-width:0}.pair>div.narrow{flex:0 0 42%}
+  .loadrow{display:flex;align-items:center;gap:6px;margin-top:2px}
+  .pillbtn.small{height:36px;font-size:13px;padding:0 14px}
+  .sumbox{background:var(--mint);border-radius:14px;padding:14px 16px;margin-top:18px}
+  .sumbox .amt{border-color:#CDEDE5}
+  .grayrow.btnrow{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}
+  .grayrow b{font-weight:700}
+  .tag.warm{background:#FFF1E6;color:#8A4A12}
+  .ic.inl{width:20px;height:20px;vertical-align:-5px;margin-right:6px}
+  .stack{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--line);margin:4px 0 8px}
+  .stack i{display:block;height:100%}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
+  .chipsel input[type=radio]{width:20px;height:20px;padding:0;margin:0;accent-color:var(--teal-btn);flex:none}
+  .chipsel:has(input:checked) .muted{color:var(--teal-text)}
   @media (prefers-reduced-motion: reduce){ .toast,.switch{transition:none} }
 </style>
 </head>
@@ -165,6 +185,11 @@
   <symbol id="i-bag" viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="13" rx="3"/><path d="M9 7a3 3 0 0 1 6 0"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 15l3-3 2 2 3-4"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><path d="M4 18h16"/><path d="M7 18a5 5 0 0 1 10 0"/><path d="M12 6v2M5.6 9.6l1.4 1.4M18.4 9.6L17 11M3 14h2M19 14h2"/></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5 11v9h14v-9M10 20v-5h4v5"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5"/></symbol>
+  <symbol id="i-smile" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M9 10v.01M15 10v.01M8.5 14a4 4 0 0 0 7 0"/></symbol>
   <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.5v.01"/></symbol>
 </svg>
 
@@ -194,23 +219,18 @@
       <h1 class="hero">지금 준비하고 있는 일이 있나요?</h1>
       <p class="sub">목표를 정하면 자산 탭에서 필요한 것만 보여 드려요.</p>
       <div class="card" style="margin-top:12px;padding:6px 18px">
-        <button class="rowbtn" data-kind="내 집 마련" onclick="pick('내 집 마련')"><span class="ibox"><svg class="ic c1"><use href="#i-home"/></svg></span><span class="txt">내 집 마련<small>목표 금액과 날짜를 직접 정해요</small></span><svg class="ic chev"><use href="#i-chev"/></svg></button>
-        <button class="rowbtn" data-kind="이사" onclick="pick('이사')"><span class="ibox"><svg class="ic c4"><use href="#i-box"/></svg></span><span class="txt">이사<small>이사 자금을 함께 준비해요</small></span><svg class="ic chev"><use href="#i-chev"/></svg></button>
-        <button class="rowbtn" data-kind="결혼" onclick="pick('결혼')"><span class="ibox"><svg class="ic c2"><use href="#i-heart"/></svg></span><span class="txt">결혼<small>결혼 자금을 함께 준비해요</small></span><svg class="ic chev"><use href="#i-chev"/></svg></button>
+        <button class="rowbtn" data-kind="내 집 마련" onclick="pick('내 집 마련')"><span class="ibox"><svg class="ic c1"><use href="#i-home"/></svg></span><span class="txt">내 집 마련<small>살고 싶은 집·소득과 직장 기준 추천·금액으로 정해요</small></span><svg class="ic chev"><use href="#i-chev"/></svg></button>
+        <button class="rowbtn" data-kind="이사" onclick="pick('이사')"><span class="ibox"><svg class="ic c4"><use href="#i-box"/></svg></span><span class="txt">이사<small>전월세 보증금·이사비·등기부등본까지 챙겨요</small></span><svg class="ic chev"><use href="#i-chev"/></svg></button>
+        <button class="rowbtn" data-kind="결혼" onclick="pick('결혼')"><span class="ibox"><svg class="ic c2"><use href="#i-heart"/></svg></span><span class="txt">결혼<small>둘의 자산과 예식·스드메·신혼여행 비용을 함께 봐요</small></span><svg class="ic chev"><use href="#i-chev"/></svg></button>
+        <button class="rowbtn" data-kind="은퇴" onclick="pick('은퇴')"><span class="ibox"><svg class="ic c5"><use href="#i-sun"/></svg></span><span class="txt">은퇴<small>국민연금·개인연금·퇴직금으로 매달 받을 돈을 계산해요</small></span><svg class="ic chev"><use href="#i-chev"/></svg></button>
+        <button class="rowbtn" data-kind="창업" onclick="pick('창업')"><span class="ibox"><svg class="ic c3"><use href="#i-store"/></svg></span><span class="txt">창업<small>초기 자금과 버틸 돈, 정책자금까지 준비해요</small></span><svg class="ic chev"><use href="#i-chev"/></svg></button>
         <button class="rowbtn" data-kind="직접 만들기" onclick="pick('직접 만들기')"><span class="ibox"><svg class="ic c3"><use href="#i-pencil"/></svg></span><span class="txt">직접 만들기<small>목표 이름·금액·날짜를 직접 입력해요</small></span><svg class="ic chev"><use href="#i-chev"/></svg></button>
       </div>
 
       <div class="card" id="form" style="display:none">
         <h2 id="formTitle">목표 정하기</h2>
-        <div class="muted" id="formHint" style="display:none">시연용 예시값이 들어 있어요. 바꿔도 돼요.</div>
-        <label for="gName">목표 이름</label>
-        <input id="gName" placeholder="예: 내 집 마련">
-        <label for="gAmt">목표 금액 (만원)</label>
-        <input id="gAmt" inputmode="numeric" placeholder="예: 70000">
-        <label for="gSaved">지금까지 모은 금액 (만원, 없으면 비워 두세요)</label>
-        <input id="gSaved" inputmode="numeric" placeholder="예: 21800">
-        <label for="gDate">목표 날짜</label>
-        <input id="gDate" type="date">
+        <div id="formBody"></div>
+        <div class="sumbox" id="formSum" style="display:none"></div>
         <div class="err" id="formErr"></div>
         <button class="btn" id="startBtn" disabled onclick="startMode()">모드 시작</button>
       </div>
@@ -276,10 +296,13 @@
           <div style="margin-top:16px" class="muted">준비율<span class="est">추정치</span></div>
           <div class="big" id="pct"></div>
           <div class="bar"><i id="barFill" style="width:0%"></i></div>
-          <div class="amt"><span>준비 금액</span><span id="saved"></span></div>
-          <div class="amt"><span>부족액</span><span id="gap"></span></div>
+          <div class="amt"><span id="savedLbl">준비 금액</span><span id="saved"></span></div>
+          <div class="amt"><span id="gapLbl">부족액</span><span id="gap"></span></div>
+          <div class="amt" id="extraRow" style="display:none"></div>
           <div class="safe"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span id="scopeNote"></span></div>
         </div>
+
+        <div id="kindDetail"></div>
 
         <div class="card">
           <h2>지금 가장 중요한 한 가지</h2>
@@ -288,7 +311,7 @@
 
         <!-- 연결 제안 슬롯 -->
         <div class="card tint" id="linkSlot">
-          <h2>다른 은행·증권사에 모아둔 돈도 넣어볼까요?</h2>
+          <h2 id="linkSlotTitle">다른 은행·증권사에 모아둔 돈도 넣어볼까요?</h2>
           <div class="sub">연결하지 않아도 모드를 쓸 수 있어요.</div>
           <div class="center" style="margin-top:14px"><button class="pillbtn" onclick="go('link')"><svg class="ic"><use href="#i-pluscircle"/></svg>하나합으로 자산연결</button></div>
           <div style="text-align:right"><button class="link-btn" onclick="closeSlot()">닫기</button></div>
@@ -318,10 +341,10 @@
       <div class="card tint" style="padding:12px 16px;font-size:13px;color:var(--hana-dark-green)">모드: <b id="linkMode"></b> 맥락을 유지한 채 연결해요.</div>
       <h1 class="hero">연결할 금융사와 금액을 정해 주세요</h1>
       <div class="card">
-        <label class="chipsel"><input type="checkbox" id="b1" checked>타행 예금·적금</label>
-        <label class="chipsel"><input type="checkbox" id="b2" checked>증권사 투자 계좌</label>
-        <label class="chipsel"><input type="checkbox" id="b3">청약 통장 (타 기관)</label>
-        <label for="linkAmt">연결할 자산 합계 (만원)<span class="demo-tag">시연용</span></label>
+        <label class="chipsel"><input type="checkbox" id="b1" checked><span id="b1Txt">타행 예금·적금</span></label>
+        <label class="chipsel"><input type="checkbox" id="b2" checked><span id="b2Txt">증권사 투자 계좌</span></label>
+        <label class="chipsel"><input type="checkbox" id="b3"><span id="b3Txt">청약 통장 (타 기관)</span></label>
+        <label for="linkAmt"><span id="linkAmtTxt">연결할 자산 합계 (만원)</span><span class="demo-tag">시연용</span></label>
         <input id="linkAmt" inputmode="numeric">
         <div class="muted" style="margin-top:6px">실제 서비스에서는 하나합이 금융사 잔액을 자동으로 불러와요. 시연에서는 금액을 직접 넣고, 고른 금융사에 똑같이 나눠 반영해요.</div>
         <div class="err" id="linkErr"></div>
@@ -337,12 +360,12 @@
       <div class="muted" style="margin-bottom:12px">모드: <b id="resultMode"></b></div>
       <div class="card">
         <div class="ba">
-          <div>연결 전<b id="bPct"></b>하나은행만</div>
+          <div>연결 전<b id="bPct"></b>연결 전 기준</div>
           <div class="arrow"><svg class="ic" style="width:20px;height:20px"><use href="#i-chev"/></svg></div>
           <div>연결 후<b id="aPct"></b>반영 후</div>
         </div>
-        <div class="amt" style="margin-top:12px"><span>준비 금액 <span class="est">추정</span></span><span id="resSaved"></span></div>
-        <div class="amt"><span>부족액 <span class="est">추정</span></span><span id="resGap"></span></div>
+        <div class="amt" style="margin-top:12px"><span><span id="resSavedTxt">준비 금액</span> <span class="est">추정</span></span><span id="resSaved"></span></div>
+        <div class="amt"><span><span id="resGapTxt">부족액</span> <span class="est">추정</span></span><span id="resGap"></span></div>
         <div class="warnbox" id="resNote"></div>
       </div>
       <div class="card">
@@ -351,7 +374,7 @@
       </div>
       <div class="card">
         <h2>오늘 할 일</h2>
-        <div class="sub">연결한 자산의 만기일과 평가금액을 한 번 확인해 보세요.</div>
+        <div class="sub" id="resTodo"></div>
       </div>
       <button class="btn" onclick="go('home')">모드 홈으로</button>
       <p class="fine">자산 탭의 모드 카드에도 같은 준비율이 반영돼요.</p>
@@ -375,57 +398,203 @@
 
   // 시안은 화면 메모리에만 저장합니다. 새로고침하면 초기화됩니다.
   const state = { modes: [], currentId: null, nextId: 1, chosen: null, modeOn: false };
-  const INST = { b1: '타행 예금·적금', b2: '증권사 투자 계좌', b3: '청약 통장 (타 기관)' };
+  const INST_SETS = {
+    def: { b1: '타행 예금·적금', b2: '증권사 투자 계좌', b3: '청약 통장 (타 기관)' },
+    retire: { b1: '다른 금융사 연금저축', b2: '다른 금융사 IRP·퇴직연금', b3: '보험사 연금보험' }
+  };
+  const instOf = m => (m && m.key === 'retire') ? INST_SETS.retire : INST_SETS.def;
+  const KIND = { home:'내 집 마련', move:'이사', wed:'결혼', retire:'은퇴', biz:'창업', custom:'직접 만들기' };
+  const KEY_OF = Object.fromEntries(Object.entries(KIND).map(([k,v]) => [v,k]));
+  let F = {};          // 모드 설정 화면 입력값 (모드 시작 전 초안)
+  let FK = null;       // 설정 중인 모드 종류 key
 
   function currentMode(){ return state.modes.find(m => m.id === state.currentId) || null; }
+  const num = v => Math.max(0, Number(String(v ?? '').replace(/,/g, '')) || 0);
+  const pctOf = (a, b) => b > 0 ? Math.min(100, Math.round(a / b * 100)) : 0;
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
   // 만원 단위 → "7억", "2.18억", "3,000만원"
   function fmt(manwon){
+    manwon = Math.max(0, manwon || 0);
     if (manwon >= 10000) return (manwon / 10000).toFixed(2).replace(/\.?0+$/, '') + '억';
     return Math.round(manwon).toLocaleString('ko-KR') + '만원';
   }
   function dday(dateStr){
+    if (!dateStr) return '';
     const today = new Date(new Date().toDateString());
     const n = Math.ceil((new Date(dateStr) - today) / 86400000);
     return n >= 0 ? 'D-' + n : '기간 지남';
   }
   function nowHM(){ return new Date().toTimeString().slice(0, 5); }
-  // 2027-08-31 → 2027년 8월 31일
-  function fmtDate(d){ const [y,mo,da] = d.split('-').map(Number); return `${y}년 ${mo}월 ${da}일`; }
+  function fmtDate(d){ if (!d) return ''; const [y,mo,da] = d.split('-').map(Number); return da ? `${y}년 ${mo}월 ${da}일` : `${y}년 ${mo}월`; }
+  function addMonths(n, day){ const t = new Date(); t.setDate(1); t.setMonth(t.getMonth() + n); const y = t.getFullYear(), m = String(t.getMonth()+1).padStart(2,'0'); return day ? `${y}-${m}-${day}` : `${y}-${m}`; }
 
   // 안내 메시지 (토스트, 05 화면설계서 CMP-01)
   let toastTimer;
   function toast(msg){
     const t = document.getElementById('toast');
     t.textContent = msg; t.classList.add('on');
-    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 2200);
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 2400);
   }
-  // 시안에 없는 기존 화면: 이동 대신 안내
   function demoMove(name){ track('slot_click', {name}); toast(`시안에서는 기존 [${name}] 화면으로 이동해요`); }
 
-  // 모드별 바로가기 5개 (내 집 마련 전용 / 그 밖의 모드는 공통 템플릿, REQ-002)
-  const TILES = {
-    home: [['i-cal','적금 만기'],['i-home','청약 일정'],['i-bar','대출 한도'],['i-link','자산 연결'],['i-calc','계산 기준']],
-    common: [['i-cal','적금 만기'],['i-receipt','소비 분석'],['i-bank','계좌 조회'],['i-link','자산 연결'],['i-calc','계산 기준']]
-  };
-  function tileAction(name){
-    if (name === '자산 연결') return "go('link')";
-    if (name === '계산 기준') return "toggleCalc()";
-    return `demoMove('${name}')`;
+  /* ---------- 내 집 계산 (2조 3주차 '내 집 구매력 진단' 로직 재사용, 09_내집구매력진단_기능설계.md 4장) ---------- */
+  function taxOf(p, first){
+    const rate = p <= 60000 ? 0.01 : (p <= 90000 ? ((p / 10000) * 2 / 3 - 3) / 100 : 0.03);
+    let t = p * rate * 1.1;
+    if (first && p <= 120000) t = Math.max(0, t - 200);
+    return t;
   }
-  function toggleCalc(){ document.getElementById('calcInfo').classList.toggle('on'); track('slot_click', {name:'계산 기준'}); }
+  function feeOf(p){
+    let f;
+    if (p < 5000) f = Math.min(p * 0.006, 25);
+    else if (p < 20000) f = Math.min(p * 0.005, 80);
+    else if (p < 90000) f = p * 0.004;
+    else if (p < 120000) f = p * 0.005;
+    else if (p < 150000) f = p * 0.006;
+    else f = p * 0.007;
+    return f * 1.1;
+  }
+  const ETC = 300; // 등기 등 기타 (예시)
+  const capOf = (p, reg) => !reg ? Infinity : (p <= 150000 ? 60000 : (p <= 250000 ? 40000 : 20000));
+  const ltvLoan = (p, reg, first) => Math.min(p * (reg ? (first ? 0.7 : 0.4) : 0.7), capOf(p, reg));
+  function dsrLoan(income, debt, reg){
+    const r = (4.0 + (reg ? 2.4 : 1.2)) / 100 / 12, n = 360;   // 금리 4.0% + 스트레스 금리(혼합형 80%) 가정
+    const monthlyCap = Math.max(0, (income * 0.4 - debt) / 12);
+    return monthlyCap * (1 - Math.pow(1 + r, -n)) / r;
+  }
+  function homeCost(p, loan, first){
+    loan = Math.min(loan, p);
+    const tax = taxOf(p, first), fee = feeOf(p);
+    return { price: p, loan, tax, fee, etc: ETC, need: Math.max(0, p - loan + tax + fee + ETC) };
+  }
+  // 가상 시세(교육용)와 직장별 통근 시간(분, 예시). 규제지역 여부는 시안 가정 [확인 필요]
+  const AREAS = [
+    {n:'마포·공덕', p:115000, reg:true,  t:{도심:15,강남:35,여의도:15,판교:55,마곡:30}},
+    {n:'성동·왕십리', p:120000, reg:true, t:{도심:20,강남:25,여의도:35,판교:45,마곡:50}},
+    {n:'송파·잠실', p:180000, reg:true,  t:{도심:40,강남:20,여의도:45,판교:30,마곡:65}},
+    {n:'성남 분당·정자', p:150000, reg:true, t:{도심:55,강남:30,여의도:55,판교:10,마곡:75}},
+    {n:'강서·마곡', p:105000, reg:true,  t:{도심:40,강남:55,여의도:25,판교:80,마곡:10}},
+    {n:'광명·철산', p:85000, reg:true,   t:{도심:40,강남:45,여의도:25,판교:60,마곡:35}},
+    {n:'노원·상계', p:70000, reg:true,   t:{도심:40,강남:55,여의도:55,판교:70,마곡:65}},
+    {n:'용인 수지', p:80000, reg:true,   t:{도심:70,강남:45,여의도:70,판교:25,마곡:90}},
+    {n:'고양 일산', p:60000, reg:false,  t:{도심:45,강남:70,여의도:45,판교:90,마곡:30}},
+    {n:'부천 중동', p:55000, reg:false,  t:{도심:50,강남:65,여의도:35,판교:85,마곡:30}}
+  ];
+  const WORKS = [['도심','서울 도심'],['강남','강남·역삼'],['여의도','여의도'],['판교','판교'],['마곡','마곡']];
+  const hasArea = d => d.area !== '' && d.area !== undefined && d.area !== null && AREAS[d.area];
 
-  // 준비 금액 = 하나은행 모은 금액 + 연결한 자산
-  function calc(m){
-    const total = m.saved + m.linkAmt;
-    return {
-      total,
-      pct: Math.min(100, Math.round(total / m.amt * 100)),
-      gap: Math.max(0, m.amt - total)
-    };
+  // 모드 '내 집 마련'과 '이사(자가)'가 함께 쓰는 목표 집 계산
+  function homeTarget(d){
+    if (d.how === 'manual') return { need: num(d.amt), manual: true };
+    if (!hasArea(d)) return null;
+    const a = AREAS[d.area], first = !!d.first;
+    let loan, binding = '';
+    if (d.how === 'reco') {
+      const l1 = ltvLoan(a.p, a.reg, first), l2 = dsrLoan(num(d.inc) + num(d.inc2), num(d.debt), a.reg);
+      loan = Math.min(l1, l2);
+      binding = l2 < l1 ? '소득 대비 상환 부담(DSR)' : (capOf(a.p, a.reg) < a.p * (a.reg ? (first ? 0.7 : 0.4) : 0.7) ? '수도권·규제지역 대출 금액 한도' : '집값 대비 대출 비율(LTV)');
+    } else {
+      loan = (d.loan !== undefined && d.loan !== '') ? num(d.loan) : ltvLoan(a.p, a.reg, first);
+    }
+    return { ...homeCost(a.p, loan, first), area: a, binding };
+  }
+  function recoList(d){
+    const lim = num(d.commute) || 45, assets = num(d.saved);
+    return AREAS.map((a, i) => ({ a, i, t: a.t[d.work || '도심'] }))
+      .filter(x => x.t <= lim)
+      .map(x => { const h = homeTarget({ ...d, how:'reco', area: x.i }); return { ...x, need: h.need, ok: h.need <= assets }; })
+      .sort((x, y) => x.t - y.t);
   }
 
-  // 자산 탭 오른쪽 위 모드 스위치 (CMP-01, D-003, REQ-008)
+  /* ---------- 모드별 계산 ---------- */
+  function moveCalc(d){
+    if (d.own === 'buy') {
+      const nh = homeTarget(d) || { need: 0 };
+      const sell = num(d.sell), mort = num(d.mort), sellFee = sell ? feeOf(sell) : 0;
+      const net = Math.max(0, sell - mort - sellFee);
+      return { nh, sell, mort, sellFee, net, move: num(d.moveCost), extra: num(d.extra),
+               need: Math.max(0, nh.need + num(d.moveCost) + num(d.extra) - net) };
+    }
+    const jl = d.jl === 'yes' ? num(d.jLoan) : 0;
+    const diff = num(d.newDep) - num(d.curDep);
+    return { diff, jl, move: num(d.moveCost), extra: num(d.extra), need: Math.max(0, diff + num(d.moveCost) + num(d.extra) - jl) };
+  }
+  const WED = [['hall','예식장'],['sdm','스드메 (스튜디오·드레스·메이크업)'],['trip','신혼여행'],['gift','예물·예단'],['nest','혼수 (가구·가전)'],['etc','기타 (청첩장·답례품 등)']];
+  function wedCalc(d){
+    const items = WED.map(([k, label]) => ({ k, label, amt: num(d['c_' + k]), month: d['m_' + k] || '' })).filter(x => x.amt > 0);
+    const total = items.reduce((s, x) => s + x.amt, 0);
+    const partner = (d.share === 'together' || d.share === 'manual') ? num(d.pAmt) : 0;
+    return { items: items.sort((a, b) => (a.month || '9999').localeCompare(b.month || '9999')), total, partner };
+  }
+  function annuity(pv, ratePct, yrs){ const i = ratePct / 100 / 12, n = yrs * 12; return n <= 0 ? 0 : (i > 0 ? pv * i / (1 - Math.pow(1 + i, -n)) : pv / n); }
+  function bizMode(){ return state.modes.find(m => m.key === 'biz'); }
+  function retireMode(){ return state.modes.find(m => m.key === 'retire'); }
+  function retireCalc(d, link){
+    const age = num(d.age), rAge = num(d.rAge), years = Math.max(0, rAge - age);
+    const rate = d.rate === '' || d.rate === undefined ? 3 : Math.max(0, Number(d.rate) || 0);
+    const yrs = num(d.yrs) || 20;
+    const bm = bizMode();
+    const bizUse = bm ? num(bm.d.sev) : 0;
+    const sev = num(d.sev), sevLeft = Math.max(0, sev - bizUse);
+    const pens = num(d.pens) + (link || 0);
+    const pensAtRet = pens * Math.pow(1 + rate / 100, years);
+    const fromPens = annuity(pensAtRet, rate, yrs), fromSev = annuity(sevLeft, rate, yrs);
+    const nps = num(d.nps);
+    const monthly = nps + fromPens + fromSev;
+    const goal = num(d.goal);
+    const gapM = Math.max(0, goal - monthly);
+    const i = rate / 100 / 12, N = yrs * 12;
+    const needLump = gapM <= 0 ? 0 : (i > 0 ? gapM * (1 - Math.pow(1 + i, -N)) / i : gapM * N);
+    const m = years * 12;
+    const save = needLump <= 0 ? 0 : (m <= 0 ? needLump : (i > 0 ? needLump * i / (Math.pow(1 + i, m) - 1) : needLump / m));
+    const npsGap = rAge ? Math.max(0, 65 - rAge) : 0;
+    const lostByBiz = annuity(Math.min(bizUse, sev), rate, yrs);
+    return { age, rAge, years, rate, yrs, nps, fromPens, fromSev, monthly, goal, gapM, needLump, save, npsGap, bizUse, sev, sevLeft, lostByBiz };
+  }
+  function bizCalc(d){
+    const init = num(d.dep) + num(d.key) + num(d.inter) + num(d.stock) + num(d.etc);
+    const op = num(d.fixed) * num(d.months);
+    const life = num(d.life) * num(d.lmonths);
+    const loan = num(d.loanPlan), total = init + op + life;
+    return { init, op, life, loan, total, need: Math.max(0, total - loan), sev: num(d.sev) };
+  }
+
+  // 모드 하나의 요약 (모드 홈·결과·모드 카드·설정 미리보기 공통)
+  function summarize(m, noLink){
+    const d = m.d, link = noLink ? 0 : (m.linkAmt || 0), K = m.key;
+    const s = { labels: ['준비 금액', '부족액'] };
+    if (K === 'retire') {
+      const r = retireCalc(d, link);
+      Object.assign(s, { r, target: r.goal, have: r.monthly, pct: pctOf(r.monthly, r.goal), gap: r.gapM,
+        haveText: fmt(r.monthly) + ' / 월', gapText: r.gapM > 0 ? fmt(r.gapM) + ' / 월' : '부족 없음', labels: ['예상 월 수령', '월 부족액'] });
+      return s;
+    }
+    let target = 0, have = num(m.saved) + link;
+    if (K === 'home') { s.h = homeTarget(d); target = s.h ? s.h.need : 0; }
+    else if (K === 'move') { s.mv = moveCalc(d); target = s.mv.need; }
+    else if (K === 'wed') { s.w = wedCalc(d); target = s.w.total; have += s.w.partner; }
+    else if (K === 'biz') { s.b = bizCalc(d); target = s.b.need; have += s.b.sev; }
+    else target = num(d.amt);
+    Object.assign(s, { target, have, pct: pctOf(have, target), gap: Math.max(0, target - have), haveText: fmt(have), gapText: target - have > 0 ? fmt(target - have) : '부족 없음' });
+    return s;
+  }
+  function goalLine(m, s){
+    if (m.key === 'retire') return `목표 매달 ${fmt(s.r.goal)} · ${s.r.rAge}세 은퇴 (${s.r.years}년 남음)`;
+    const what = m.key === 'home' ? '필요한 내 돈' : (m.key === 'wed' ? '결혼 비용' : '필요한 돈');
+    return `${what} ${fmt(s.target)} · 목표일 ${fmtDate(m.date)}`;
+  }
+  const BIZCHECK = [['area','상권 분석 (소상공인 상권정보)'],['reg','사업자등록 준비'],['fund','정책자금·대출 상담'],['tax','4대보험·세무 준비'],['acct','사업자 통장 만들기']];
+  function todoOf(m, s){
+    const linked = m.insts.length > 0, d = m.d;
+    if (m.key === 'move') return d.own === 'buy' ? '지금 집 예상 매도가를 최근 실거래가로 한 번 확인해 보세요.' : (d.reg ? '계약 전 이사 갈 집 등기부등본에 근저당이 새로 생기지 않았는지 확인해 보세요.' : '이사 갈 집 등기부등본 변동 알림을 켜 두면 계약 전까지 확인해 드려요.');
+    if (m.key === 'wed') { const nx = s.w.items[0]; return nx ? `${nx.month ? fmtDate(nx.month) + ' ' : ''}${nx.label.split(' (')[0]} ${fmt(nx.amt)} 지출이 가장 먼저 예정돼 있어요.` : '결혼 비용 항목과 지출 시기를 넣어 보세요.'; }
+    if (m.key === 'retire') return s.r.save > 0 ? `은퇴까지 매달 ${fmt(s.r.save)}씩 더 모으면 목표에 닿아요.` : '목표 연금액을 채울 수 있어요. 국민연금 예상액을 1년에 한 번 다시 불러오세요.';
+    if (m.key === 'biz') { const c = BIZCHECK.find(([k]) => !(m.checks || {})[k]); return c ? `창업 준비: ${c[1]}부터 해 보세요.` : '창업 준비 체크를 모두 마쳤어요.'; }
+    return linked ? '연결한 자산의 만기일과 평가금액을 한 번 확인해 보세요.' : '하나은행 예·적금 만기일을 한 번 확인해 보세요.';
+  }
+
+  /* ---------- 자산 탭 스위치 (CMP-01, D-003, REQ-008) ---------- */
   function syncSwitch(){
     const btn = document.getElementById('modeSwitch');
     btn.classList.toggle('on', state.modeOn);
@@ -435,24 +604,11 @@
   }
   function toggleMode(){
     if (state.modeOn) {
-      state.modeOn = false;
-      track('mode_switch_off');
-      syncSwitch();
-      go('off');
-      toast('모드를 껐어요. 목표 정보는 그대로 있어요');
-      return;
+      state.modeOn = false; track('mode_switch_off'); syncSwitch(); go('off');
+      toast('모드를 껐어요. 목표 정보는 그대로 있어요'); return;
     }
-    // 등록된 모드가 없으면 켤 때 모드 등록으로 보냄 (기능 4 기본 흐름)
-    if (state.modes.length === 0) {
-      track('mode_switch_on_no_mode');
-      syncSwitch();
-      go('start');
-      return;
-    }
-    state.modeOn = true;
-    track('mode_switch_on');
-    syncSwitch();
-    go('home');
+    if (state.modes.length === 0) { track('mode_switch_on_no_mode'); syncSwitch(); go('start'); return; }
+    state.modeOn = true; track('mode_switch_on'); syncSwitch(); go('home');
     toast(`${currentMode().name} 모드를 켰어요`);
   }
 
@@ -464,20 +620,50 @@
   function route(){
     const id = (location.hash.replace('#/','') || 'start');
     const target = ['off','start','home','link','result'].includes(id) ? id : 'start';
-    // 주소와 스위치 상태를 맞춤: #/off = 꺼짐, #/home = 켜짐
     if (target === 'off') { state.modeOn = false; syncSwitch(); renderHome(); show('home', 'off'); return; }
     if (target === 'home' && !state.modeOn) { state.modeOn = true; syncSwitch(); }
     if (target === 'home') renderHome();
     if (target === 'link') renderLink();
     if (target === 'result') renderResult();
     show(target);
+    if (target !== 'start') window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', route);
 
-  // ② 모드 홈
+  /* ---------- 모드 홈 ---------- */
+  const TILES = {
+    home:   [['i-cal','적금 만기'],['i-home','청약 일정'],['i-bar','대출 한도'],['i-link','자산 연결'],['i-calc','계산 기준']],
+    move:   [['i-doc','등기부 확인'],['i-bar','전세대출 한도'],['i-cal','적금 만기'],['i-link','자산 연결'],['i-calc','계산 기준']],
+    wed:    [['i-receipt','결혼 비용'],['i-users','함께 보기'],['i-cal','적금 만기'],['i-link','자산 연결'],['i-calc','계산 기준']],
+    retire: [['i-sun','국민연금'],['i-pie','개인연금'],['i-bank','퇴직연금'],['i-link','연금 연결'],['i-calc','계산 기준']],
+    biz:    [['i-store','상권 분석'],['i-bar','정책자금'],['i-bank','사업자 통장'],['i-link','자산 연결'],['i-calc','계산 기준']],
+    custom: [['i-cal','적금 만기'],['i-receipt','소비 분석'],['i-bank','계좌 조회'],['i-link','자산 연결'],['i-calc','계산 기준']]
+  };
+  function tileAction(name){
+    if (name === '자산 연결' || name === '연금 연결') return "go('link')";
+    if (name === '계산 기준') return 'toggleCalc()';
+    if (name === '결혼 비용') return "jump('wedCosts')";
+    if (name === '함께 보기') return "jump('wedAssets')";
+    if (name === '등기부 확인') return 'recheckReg()';
+    return `demoMove('${name}')`;
+  }
+  function jump(id){ const el = document.getElementById(id); if (el) el.scrollIntoView({block:'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); }
+  function toggleCalc(){ document.getElementById('calcInfo').classList.toggle('on'); track('slot_click', {name:'계산 기준'}); }
+  function calcText(m){
+    const r = m.key === 'retire' ? summarize(m).r : null;
+    const t = {
+      home: '필요한 내 돈 = 목표 집 가격 − 받을 대출 + 취득세(지방교육세 포함, 생애최초 감면 반영) + 중개보수(상한요율, VAT 포함) + 기타 300만원. 대출은 LTV, 수도권·규제지역 금액 한도, DSR 40%(스트레스 DSR 포함) 중 가장 작은 값이에요.<br>준비율 = (하나은행 모은 돈 + 연결 자산) ÷ 필요한 내 돈',
+      move: m.d.own === 'buy' ? '필요한 돈 = 새 집에 필요한 내 돈 + 이사·부대비용 − (지금 집 매도가 − 남은 대출 − 매도 중개보수)<br>준비율 = (모은 돈 + 연결 자산) ÷ 필요한 돈' : '필요한 돈 = 새 보증금 − 지금 보증금 + 이사 비용 + 부대비용 − 전세자금대출 예정액<br>준비율 = (모은 돈 + 연결 자산) ÷ 필요한 돈',
+      wed: '준비율 = (내 자산 + 연결 자산 + 결혼할 분 자산) ÷ 결혼 비용 합계',
+      retire: r ? `예상 월 수령 = 국민연금 + (연금 적립액을 은퇴까지 연 ${r.rate}% 운용한 금액 + 남은 퇴직금)을 ${r.yrs}년 동안 나눠 받는 금액<br>매달 더 모을 돈 = 부족한 월 수령액을 ${r.yrs}년 받으려면 은퇴 때 필요한 ${fmt(r.needLump)}을 ${r.years}년 동안 매달 모으는 금액` : '',
+      biz: '필요한 돈 = 초기 자금 + 월 고정비 × 버틸 개월 + 월 생활비 × 준비 개월 − 정책자금·대출 예정액<br>준비된 돈 = 모은 돈 + 연결 자산 + 퇴직금에서 쓸 돈',
+      custom: '준비율 = (하나은행에 모은 금액 + 연결한 다른 금융사 자산) ÷ 목표 금액'
+    }[m.key];
+    return t + '<br>모든 금액은 추정치이고, 연결한 자산은 마지막 조회 시각 기준이에요.';
+  }
+
   function renderHome(){
-    const m = currentMode();
-    const on = state.modeOn;
+    const m = currentMode(), on = state.modeOn;
     document.getElementById('offView').style.display = on ? 'none' : 'block';
     document.getElementById('emptyHome').style.display = (on && !m) ? 'block' : 'none';
     document.getElementById('homeBody').style.display = (on && m) ? 'block' : 'none';
@@ -485,31 +671,35 @@
     if (!m) return;
 
     document.getElementById('modeSel').innerHTML = state.modes.map(x =>
-      `<option value="${x.id}" ${x.id === m.id ? 'selected' : ''}>${x.name}</option>`).join('');
-
-    const c = calc(m);
-    const linked = m.insts.length > 0;
-    const isHome = m.kind === '내 집 마련';
-    document.getElementById('homeTiles').innerHTML = (isHome ? TILES.home : TILES.common).map(([ic, name], i) =>
+      `<option value="${x.id}" ${x.id === m.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('');
+    const s = summarize(m), linked = m.insts.length > 0;
+    document.getElementById('homeTiles').innerHTML = (TILES[m.key] || TILES.custom).map(([ic, name], i) =>
       `<button class="tile" onclick="${tileAction(name)}"><span class="box"><svg class="ic c${i+1}"><use href="#${ic}"/></svg></span><span>${name}</span></button>`).join('');
-    document.getElementById('loanNote').style.display = isHome ? 'block' : 'none';
-    document.getElementById('calcInfo').classList.remove('on');
+    document.getElementById('loanNote').style.display = m.key === 'home' ? 'block' : 'none';
+    const ci = document.getElementById('calcInfo'); ci.classList.remove('on');
+    ci.innerHTML = '<b>이렇게 계산해요</b>' + calcText(m);
+
     document.getElementById('modeKind').textContent = m.kind;
     document.getElementById('dday').textContent = dday(m.date);
     document.getElementById('modeName').textContent = m.name;
-    document.getElementById('modeGoal').textContent = `목표 ${fmt(m.amt)} · 목표일 ${fmtDate(m.date)}`;
-    document.getElementById('pct').textContent = c.pct + '%';
-    document.getElementById('barFill').style.width = c.pct + '%';
-    document.getElementById('saved').innerHTML = `<b>${fmt(c.total)}</b> <span class="est">추정</span>`;
-    document.getElementById('gap').innerHTML = `<b>${fmt(c.gap)}</b> <span class="est">추정</span>`;
-    document.getElementById('scopeNote').textContent = linked
-      ? `다른 금융사 ${m.insts.length}곳이 반영됐어요.`
-      : '하나은행 자산만 반영된 준비율이에요.';
-    document.getElementById('todo').textContent = linked
-      ? '연결한 자산의 만기일과 평가금액을 한 번 확인해 보세요.'
-      : '하나은행 예·적금 만기일을 한 번 확인해 보세요.';
+    document.getElementById('modeGoal').textContent = goalLine(m, s);
+    document.getElementById('pct').textContent = s.pct + '%';
+    document.getElementById('barFill').style.width = s.pct + '%';
+    document.getElementById('savedLbl').textContent = s.labels[0];
+    document.getElementById('gapLbl').textContent = s.labels[1];
+    document.getElementById('saved').innerHTML = `<b>${s.haveText}</b> <span class="est">추정</span>`;
+    document.getElementById('gap').innerHTML = `<b>${s.gapText}</b> <span class="est">추정</span>`;
+    const ex = document.getElementById('extraRow');
+    ex.style.display = m.key === 'retire' ? 'flex' : 'none';
+    if (m.key === 'retire') ex.innerHTML = `<span>매달 더 모을 돈</span><span><b>${fmt(s.r.save)}</b> <span class="est">추정</span></span>`;
+    let note = linked ? `다른 금융사 ${m.insts.length}곳이 반영됐어요.` : (m.key === 'retire' ? '하나은행 연금 자산과 직접 넣은 값만 반영됐어요.' : '하나은행 자산만 반영된 준비율이에요.');
+    if (m.key === 'wed' && s.w.partner > 0) note += ' 결혼할 분 자산도 함께 봐요.';
+    document.getElementById('scopeNote').textContent = note;
+    document.getElementById('todo').textContent = todoOf(m, s);
+    document.getElementById('kindDetail').innerHTML = detailHTML(m, s);
 
     document.getElementById('linkSlot').style.display = (!linked && !m.slotClosed) ? 'block' : 'none';
+    document.getElementById('linkSlotTitle').textContent = m.key === 'retire' ? '다른 금융사에 흩어진 연금도 넣어볼까요?' : '다른 은행·증권사에 모아둔 돈도 넣어볼까요?';
     document.getElementById('reopen').style.display = (!linked && m.slotClosed) ? 'block' : 'none';
     document.getElementById('linkedInfo').style.display = linked ? 'block' : 'none';
     document.getElementById('linkedList').innerHTML =
@@ -517,104 +707,321 @@
       `<div class="amt"><span>합계</span><b>${fmt(m.linkAmt)}</b></div>`;
   }
 
-  // 자산 탭(스위치 꺼짐)의 모드 카드: D-day·준비율·할 일 한 줄 (REQ-004)
+  const row = (l, v, strong) => `<div class="amt"><span>${l}</span>${strong ? `<b>${v}</b>` : `<span>${v}</span>`}</div>`;
+  const infoRow = (title, sub, act) => `<button type="button" class="grayrow btnrow" onclick="${act || `demoMove('${title}')`}"><span><b>${title}</b>${sub ? `<br><span class="muted">${sub}</span>` : ''}</span><svg class="ic"><use href="#i-chev"/></svg></button>`;
+
+  function detailHTML(m, s){
+    const d = m.d;
+    if (m.key === 'home') return homeDetail(s.h, d, '목표 집');
+    if (m.key === 'move') {
+      const v = s.mv;
+      if (d.own === 'buy') {
+        return `<div class="card"><h2>지금 집 → 새 집</h2>
+          ${row('지금 집 예상 매도가', fmt(v.sell))}${row('남은 주택담보대출', '− ' + fmt(v.mort))}${row('매도 중개보수 (상한요율)', '− ' + fmt(v.sellFee))}
+          ${row('지금 집에서 생기는 돈', fmt(v.net), true)}
+          ${row('새 집에 필요한 내 돈', fmt(v.nh.need))}${row('이사·부대비용', fmt(v.move + v.extra))}
+          ${row('추가로 필요한 돈', fmt(v.need), true)}
+          <div class="muted" style="margin-top:8px">${esc(d.curHome || '지금 집')} 기준 · 매도가는 직접 넣은 추정치예요.</div></div>` + homeDetail(v.nh, d, '새 집');
+      }
+      let h = `<div class="card"><h2>이사에 필요한 돈</h2>
+        ${row('새 보증금 − 지금 보증금', fmt(Math.max(0, v.diff)))}${row('이사 비용', fmt(v.move))}${row('가구·가전 등 부대비용', fmt(v.extra))}
+        ${v.jl ? row('전세자금대출 예정액', '− ' + fmt(v.jl)) : ''}${row('추가로 필요한 돈', fmt(v.need), true)}
+        ${num(d.rentM) ? `<div class="muted" style="margin-top:8px">월세 ${fmt(num(d.rentM))}은 준비율 계산에서 빼고, 매달 나갈 돈으로만 보여 드려요.</div>` : ''}
+        ${d.jl === 'yes' || d.jl === 'ask' ? infoRow('하나은행 전세자금대출 한도·금리 알아보기', '조회해도 신용점수는 떨어지지 않아요. 결과는 예상치예요.') : ''}</div>`;
+      if (d.reg) h += `<div class="card"><div class="modecard-top"><h2 style="margin:0">등기부등본 변동 알림</h2><span class="tag">켜짐</span></div>
+        <div class="muted" style="margin:6px 0 4px">${esc(d.addr || '이사 갈 집')}</div>
+        ${row('갑구 (소유권)', '<span class="tag">변동 없음</span>')}${row('을구 (근저당·전세권 등)', '<span class="tag">변동 없음</span>')}
+        ${row('마지막 확인', `<span class="time">${m.regTime || m.created}</span>`)}
+        <div class="center" style="margin-top:12px"><button class="pillbtn" onclick="recheckReg()"><svg class="ic"><use href="#i-doc"/></svg>지금 다시 확인</button></div>
+        <div class="muted" style="margin-top:10px">계약 전부터 잔금일까지 매일 확인하고, 소유자가 바뀌거나 근저당이 새로 잡히면 바로 알려 드려요. [시연] 인터넷등기소 열람 연동·수수료 [확인 필요]</div></div>`;
+      return h;
+    }
+    if (m.key === 'wed') {
+      const w = s.w, me = num(m.saved) + (m.linkAmt || 0);
+      const pname = d.share === 'together' ? (esc(d.pName) || '결혼할 분') : '결혼할 분';
+      return `<div class="card" id="wedAssets"><div class="modecard-top"><h2 style="margin:0">우리 자산</h2>${d.share === 'together' ? '<span class="tag">하나로 자산관리로 함께 보는 중</span>' : ''}</div>
+        <div class="grayrow"><span><svg class="ic c1 inl"><use href="#i-smile"/></svg>나 <span class="muted">(하나은행${m.insts.length ? ' + 연결 자산' : ''})</span></span><b>${fmt(me)}</b></div>
+        ${d.share === 'me' ? infoRow('결혼할 분과 자산 함께 보기', '하나로 자산관리로 초대하면 서로 고른 자산만 보여요', "setShare('together')")
+          : `<div class="grayrow"><span><svg class="ic c3 inl"><use href="#i-smile"/></svg>${pname} <span class="muted">(${d.share === 'together' ? '공유한 자산' : '직접 입력'})</span></span><b>${fmt(w.partner)}</b></div>`}
+        ${row('합계', fmt(me + w.partner), true)}</div>
+        <div class="card" id="wedCosts"><h2>결혼 비용</h2>
+        ${w.items.length ? w.items.map(x => `<div class="amt"><span>${x.label}<br><span class="time">${x.month ? fmtDate(x.month) + ' 지출 예정' : '시기 미정'}</span></span><b>${fmt(x.amt)}</b></div>`).join('') : '<div class="muted">아직 넣은 비용이 없어요.</div>'}
+        ${row('합계', fmt(w.total), true)}
+        <div class="muted" style="margin-top:8px">지출 시기 순으로 보여 드려요. 다음 단계에서 달력 일정표로 볼 수 있게 할 예정이에요.</div></div>`;
+    }
+    if (m.key === 'retire') {
+      const r = s.r, bm = bizMode();
+      const scale = Math.max(r.goal, r.monthly) || 1;
+      const seg = (v, c) => `<i style="width:${Math.min(100, v / scale * 100)}%;background:${c}"></i>`;
+      return `<div class="card"><h2>은퇴 후 매달 받을 돈</h2>
+        <div class="stack" aria-hidden="true">${seg(r.nps, '#00A38E')}${seg(r.fromPens, '#7A68E8')}${seg(r.fromSev, '#E9862B')}</div>
+        <div class="muted" style="margin:-2px 0 6px;text-align:right">목표 ${fmt(r.goal)} 기준</div>
+        <div class="amt"><span><span class="dot" style="background:#00A38E"></span>국민연금 <span class="time">65세부터</span></span><span>${fmt(r.nps)}</span></div>
+        <div class="amt"><span><span class="dot" style="background:#7A68E8"></span>연금저축·IRP${m.linkAmt ? ' (연결 포함)' : ''}</span><span>${fmt(r.fromPens)}</span></div>
+        <div class="amt"><span><span class="dot" style="background:#E9862B"></span>퇴직금 ${r.bizUse ? `<span class="time">창업에 ${fmt(Math.min(r.bizUse, r.sev))} 사용</span>` : ''}</span><span>${fmt(r.fromSev)}</span></div>
+        ${row('합계 / 목표', `${fmt(r.monthly)} / ${fmt(r.goal)}`, true)}
+        ${r.npsGap > 0 ? `<div class="warnbox"><b>국민연금 받기 전 ${r.npsGap}년</b>${r.rAge}세에 은퇴하면 65세까지 국민연금 없이 지내야 해요. 이 기간 생활비를 따로 준비해 두면 좋아요.</div>` : ''}
+        <div class="muted" style="margin-top:10px">연 ${r.rate}% 운용, ${r.yrs}년 동안 나눠 받는다고 가정한 추정치예요. 국민연금은 국민연금공단 예상 연금월액 기준 [시연 값].</div></div>
+        ${bm ? `<div class="card"><h2>창업모드와 함께 보기</h2><div class="sub">창업모드에서 퇴직금 ${fmt(Math.min(r.bizUse, r.sev))}을 쓰기로 해서, 은퇴 후 매달 받을 돈이 약 ${fmt(r.lostByBiz)} 줄었어요.</div>${infoRow('창업모드로 가기', esc(bm.name), `switchMode(${bm.id})`)}</div>`
+          : (d.biz === 'yes' ? `<div class="card"><h2>은퇴 후 창업 계획</h2><div class="sub">창업모드를 만들면 퇴직금을 얼마나 쓸지에 따라 은퇴 후 연금이 어떻게 달라지는지 함께 보여 드려요.</div><button class="btn sub" onclick="startBizFromRetire()">창업모드 만들기</button></div>` : '')}`;
+    }
+    if (m.key === 'biz') {
+      const b = s.b, rm = retireMode(), checks = m.checks || {};
+      const typeName = { food:'카페·음식점', retail:'소매·편의점', online:'온라인 쇼핑몰', service:'교육·서비스' }[d.type] || '창업';
+      return `<div class="card"><h2>창업 자금</h2>
+        <div class="muted" style="margin-bottom:4px">${typeName} · ${d.staff === 'hire' ? '직원 고용' : '1인'}${d.region ? ' · ' + esc(d.region) : ''}</div>
+        ${row('초기 자금 (보증금·권리금·인테리어·재고·기타)', fmt(b.init))}${row(`운영 안전자금 (고정비 ${num(d.months)}개월)`, fmt(b.op))}${row(`생활비 안전자금 (${num(d.lmonths)}개월)`, fmt(b.life))}
+        ${b.loan ? row('정책자금·사업자대출 예정액', '− ' + fmt(b.loan)) : ''}${row('필요한 돈', fmt(b.need), true)}
+        ${b.sev ? row('퇴직금에서 쓸 돈 (준비된 돈에 포함)', fmt(b.sev)) : ''}
+        ${infoRow('소상공인 정책자금·사업자대출 한도 알아보기', '조회해도 신용점수는 떨어지지 않아요. 정책자금 조건 [확인 필요]')}</div>
+        ${rm && b.sev ? `<div class="card"><h2>은퇴모드와 함께 보기</h2><div class="sub">퇴직금 ${fmt(b.sev)}을 창업에 쓰면 은퇴 후 매달 받을 돈이 약 ${fmt(retireCalc(rm.d, rm.linkAmt).lostByBiz)} 줄어요.</div>${infoRow('은퇴모드로 가기', esc(rm.name), `switchMode(${rm.id})`)}</div>` : ''}
+        <div class="card"><h2>창업 준비 체크</h2>${BIZCHECK.map(([k, t]) => `<label class="chipsel"><input type="checkbox" ${checks[k] ? 'checked' : ''} onchange="setCheck('${k}', this.checked)">${t}</label>`).join('')}</div>`;
+    }
+    return '';
+  }
+  function homeDetail(h, d, title){
+    if (!h) return '';
+    if (h.manual) return `<div class="card"><h2>${title}</h2><div class="sub">금액만 정해 둔 목표예요. 살고 싶은 집을 고르거나 추천을 받으면 세금·대출까지 넣어 다시 계산해 드려요.</div></div>`;
+    const wk = (WORKS.find(w => w[0] === d.work) || WORKS[0]);
+    return `<div class="card"><h2>${title}</h2>
+      <div class="muted" style="margin-bottom:4px">[예시] ${h.area.n} 84㎡ · 가상 시세 ${fmt(h.price)}</div>
+      ${row('받을 대출 (예정)', '− ' + fmt(h.loan))}${row('취득세 (지방교육세 포함)', fmt(h.tax))}${row('중개보수 (상한요율)', fmt(h.fee))}${row('등기 등 기타', fmt(h.etc))}
+      ${row('필요한 내 돈', fmt(h.need), true)}
+      ${d.how === 'reco' ? `<div class="muted" style="margin-top:8px">직장(${wk[1]}) 통근 ${h.area.t[wk[0]]}분 · 연소득 ${fmt(num(d.inc) + num(d.inc2))} 기준으로 추천했어요. 대출은 ${h.binding}이 정했어요.</div>` : ''}
+      <div class="muted" style="margin-top:6px">가상 시세·추정치이며 매수 권유가 아니에요.</div></div>`;
+  }
+  function recheckReg(){ const m = currentMode(); if (m) m.regTime = nowHM(); track('reg_recheck'); toast('시연: 등기부등본을 다시 확인했어요. 변동 없어요'); renderHome(); }
+  function setShare(v){ const m = currentMode(); if (m) m.d.share = v; toast('시연: 결혼할 분에게 하나로 자산관리 초대를 보냈어요'); renderHome(); }
+  function setCheck(k, v){ const m = currentMode(); if (!m) return; m.checks = m.checks || {}; m.checks[k] = v; renderHome(); }
+  function startBizFromRetire(){ go('start'); setTimeout(() => { pick('창업'); toast('은퇴모드의 퇴직금과 연결해서 볼 수 있어요'); }, 60); }
+
+  // 자산 탭(스위치 꺼짐)의 모드 카드 (REQ-004)
   function renderModeCard(m){
     document.getElementById('modeCard').style.display = m ? 'block' : 'none';
     document.getElementById('modeIntro').style.display = m ? 'none' : 'block';
     if (!m) return;
-    const c = calc(m);
+    const s = summarize(m);
     document.getElementById('mcKind').textContent = m.kind;
     document.getElementById('mcDday').textContent = dday(m.date);
     document.getElementById('mcName').textContent = m.name;
-    document.getElementById('mcPct').innerHTML = `${c.pct}% <span class="est">추정치</span>`;
-    document.getElementById('mcBar').style.width = c.pct + '%';
-    document.getElementById('mcTodo').textContent = m.insts.length
-      ? '오늘 할 일: 연결한 자산의 만기일과 평가금액 확인하기'
-      : '오늘 할 일: 하나은행 예·적금 만기일 확인하기';
+    document.getElementById('mcPct').innerHTML = `${s.pct}% <span class="est">추정치</span>`;
+    document.getElementById('mcBar').style.width = s.pct + '%';
+    document.getElementById('mcTodo').textContent = '오늘 할 일: ' + todoOf(m, s);
   }
+  function switchMode(id){ state.currentId = Number(id); track('mode_switch', {id: state.currentId}); if (location.hash !== '#/home') go('home'); else { renderHome(); window.scrollTo(0, 0); } }
 
-  function switchMode(id){
-    state.currentId = Number(id);
-    track('mode_switch', {id: state.currentId});
-    renderHome();
-  }
-
-  // ① 모드 등록
+  /* ---------- ① 모드 선택·설정 (뎁스) ---------- */
   function pick(kind){
-    state.chosen = kind;
-    document.getElementById('form').style.display = 'block';
-    document.getElementById('formTitle').textContent = kind === '직접 만들기' ? '목표 직접 만들기' : kind + ' 목표 정하기';
+    FK = KEY_OF[kind] || 'custom';
+    F = { name: kind === '직접 만들기' ? '' : kind };
+    if (FK === 'retire') { F.rate = 3; F.yrs = 20; }
+    if (FK === 'biz') { F.months = 6; F.lmonths = 6; F.type = 'food'; F.staff = 'solo'; }
     document.querySelectorAll('#start .rowbtn').forEach(b => b.classList.toggle('sel', b.dataset.kind === kind));
-    document.getElementById('gName').value = kind === '직접 만들기' ? '' : kind;
-    document.getElementById('gName').placeholder = kind === '직접 만들기' ? '예: 유학 준비' : '예: ' + kind;
-    ['gAmt','gSaved','gDate'].forEach(id => document.getElementById(id).value = '');
-    // 시연 예시값: 내 집 마련만 문서의 예시값(목표 7억, 모은 금액 2.18억)을 미리 넣음. 바꿔도 됨
-    document.getElementById('formHint').style.display = kind === '내 집 마련' ? 'block' : 'none';
-    if (kind === '내 집 마련') {
-      document.getElementById('gAmt').value = 70000;
-      document.getElementById('gSaved').value = 21800;
-      document.getElementById('gDate').value = '2031-12-31';
-    }
+    document.getElementById('form').style.display = 'block';
+    document.getElementById('formTitle').textContent = FK === 'custom' ? '목표 직접 만들기' : kind + ' 목표 정하기';
     track('mode_select', {kind});
-    validate();
+    renderForm();
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    document.getElementById('form').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'center'});
+    document.getElementById('form').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'});
   }
-  function readForm(){
-    return {
-      name: document.getElementById('gName').value.trim(),
-      amt: Number(document.getElementById('gAmt').value) || 0,
-      saved: Math.max(0, Number(document.getElementById('gSaved').value) || 0),
-      date: document.getElementById('gDate').value
-    };
+  function setF(k, v){ F[k] = v; renderForm(); }
+  const sh = t => `<div class="sub-h">${t}</div>`;
+  function fld(k, label, o = {}){
+    const type = o.type === 'date' ? 'type="date"' : o.type === 'month' ? 'type="month"' : o.type === 'text' ? 'type="text"' : 'inputmode="numeric"';
+    return `<label for="f_${k}">${label}${o.demo ? '<span class="demo-tag">시연용</span>' : ''}</label><input id="f_${k}" data-k="${k}" ${type} placeholder="${o.ph || ''}" value="${esc(F[k] ?? '')}">${o.help ? `<div class="muted" style="margin-top:4px">${o.help}</div>` : ''}`;
   }
-  function validate(){
-    const f = readForm();
-    const err = document.getElementById('formErr');
-    const dup = state.modes.find(m => m.name.toLowerCase() === f.name.toLowerCase());
-    let msg = '';
-    if (f.date && new Date(f.date) < new Date(new Date().toDateString())) msg = '오늘 이후 날짜를 골라 주세요';
-    else if (f.amt > 0 && f.saved > f.amt) msg = '모은 금액이 목표 금액보다 커요. 금액을 다시 확인해 주세요';
+  function seg(k, opts){ return `<div class="seg" role="group">${opts.map(([v, t]) => `<button type="button" class="${String(F[k]) === String(v) ? 'on' : ''}" aria-pressed="${String(F[k]) === String(v)}" onclick="setF('${k}','${v}')">${t}</button>`).join('')}</div>`; }
+  const chk = (k, label) => `<label class="chipsel"><input type="checkbox" data-k="${k}" ${F[k] ? 'checked' : ''}>${label}</label>`;
+  const loadBtn = (fn, ic, t) => `<div class="loadrow"><button type="button" class="pillbtn small" onclick="${fn}()"><svg class="ic"><use href="#${ic}"/></svg>${t}</button><span class="demo-tag">시연용</span></div>`;
 
-    err.innerHTML = '';
-    if (dup) {
-      err.innerHTML = '이미 진행 중인 모드예요. <button class="link-btn" onclick="switchMode(' + dup.id + ');go(\'home\')">그 모드로 갈까요?</button>';
-    } else {
-      err.textContent = msg;
+  function homeBlock(){
+    let h = sh('목표를 어떻게 정할까요?') + seg('how', [['pick','살고 싶은 집이 있어요'],['reco','소득·직장으로 추천받을래요'],['manual','금액만 정할래요']]);
+    if (F.how === 'pick') {
+      h += sh('목표 아파트 고르기') + `<div class="muted" style="margin-bottom:6px">[예시] 단지 · 가상 시세(교육용)</div>` +
+        AREAS.map((a, i) => `<label class="chipsel"><input type="radio" name="area" ${hasArea(F) && Number(F.area) === i ? 'checked' : ''} onchange="setF('area', ${i})"><span style="flex:1">${a.n} 84㎡</span><span class="muted">${fmt(a.p)}</span></label>`).join('') +
+        chk('first', '생애최초 주택 구입이에요') +
+        fld('loan', '받을 대출 예정액 (만원)', { ph: hasArea(F) ? '예: ' + Math.round(ltvLoan(AREAS[F.area].p, AREAS[F.area].reg, !!F.first)) : '집을 고르면 계산해요', help: '비워 두면 LTV·규제 한도 기준 최대치로 계산해요. 실제 한도는 소득(DSR)에 따라 줄 수 있어요.' });
     }
-    document.getElementById('startBtn').disabled = !(f.name && f.amt > 0 && f.date) || !!msg || !!dup;
+    if (F.how === 'reco') {
+      h += sh('내 소득과 직장') + loadBtn('loadIncome', 'i-doc', '건보 납부내역으로 소득 불러오기') +
+        fld('inc', '본인 연소득 (만원)', { ph: '예: 6000' }) + fld('inc2', '배우자 연소득 (만원, 선택)', { ph: '예: 3000' }) +
+        fld('debt', '기존 대출 연간 원리금 (만원)', { ph: '예: 600', help: '하나합(마이데이터)으로 연결한 대출은 자동으로 불러와요.' }) +
+        fld('saved', '하나은행에 모아 둔 돈 (만원)', { ph: '예: 21800', help: '추천할 때 지금 자산으로 가능한지 함께 봐요.' }) +
+        `<label>직장 위치</label>` + seg('work', WORKS) +
+        `<label>통근 시간</label>` + seg('commute', [['30','30분 이내'],['45','45분 이내'],['60','60분 이내']]) +
+        chk('first', '생애최초 주택 구입이에요') + `<div id="recoBox"></div>`;
+    }
+    if (F.how === 'manual') h += fld('amt', '필요한 금액 (만원)', { ph: '예: 30000' });
+    return h;
   }
-  ['gName','gAmt','gSaved','gDate'].forEach(id => document.getElementById(id).addEventListener('input', validate));
+  function renderRecoBox(){
+    const box = document.getElementById('recoBox'); if (!box) return;
+    if (!num(F.inc)) { box.innerHTML = '<div class="muted" style="margin-top:10px">소득을 넣으면 통근권 안에서 목표로 삼을 만한 곳을 골라 드려요.</div>'; return; }
+    const list = recoList(F);
+    box.innerHTML = sh(`통근 ${F.commute || 45}분 안에서 고른 곳`) + `<div class="muted" style="margin-bottom:6px">모아 둔 돈 ${fmt(num(F.saved))} 기준 · [예시] 지역 · 가상 시세</div>` +
+      (list.length ? list.map(x => `<label class="chipsel"><input type="radio" name="reco" ${hasArea(F) && Number(F.area) === x.i ? 'checked' : ''} onchange="setF('area', ${x.i})"><span style="flex:1">${x.a.n} <span class="time">통근 ${x.t}분 · ${fmt(x.a.p)}</span><br><span class="muted">필요한 내 돈 ${fmt(x.need)}</span></span><span class="tag ${x.ok ? '' : 'warm'}">${x.ok ? '지금 가능' : fmt(x.need - num(F.saved)) + ' 더'}</span></label>`).join('')
+        : '<div class="muted">이 통근 시간 안에는 예시 지역이 없어요. 통근 시간을 늘려 보세요.</div>');
+  }
+  function loadIncome(){ F.inc = 6000; F.debt = F.debt || 600; toast('시연: 건강보험 납부내역으로 연소득 6,000만원을 불러왔어요'); renderForm(); }
+  function loadNps(){ F.nps = 98; F.npsPaid = 4800; F.npsYears = 18; toast('시연: 국민연금 예상 연금월액을 불러왔어요'); renderForm(); }
+  function loadHouse(){ F.curHome = '[예시] 고양 일산 84㎡'; F.sell = 60000; F.mort = 20000; toast('시연: 하나합 실물자산에서 지금 집을 불러왔어요'); renderForm(); }
+
+  function renderForm(){
+    const k = FK;
+    let h = `<button type="button" class="pillbtn small" style="margin-bottom:4px" onclick="fillDemo()"><svg class="ic"><use href="#i-pencil"/></svg>시연용 예시값 채우기</button>`;
+    h += fld('name', '목표 이름', { type: 'text', ph: k === 'custom' ? '예: 유학 준비' : '예: ' + KIND[k] });
+    if (k === 'home') {
+      h += homeBlock() + sh('목표 시기' + (F.how === 'reco' ? '' : '와 모은 돈')) + fld('date', '목표 날짜', { type: 'date' }) + (F.how === 'reco' ? '' : fld('saved', '하나은행에 모아 둔 돈 (만원)', { ph: '예: 21800' }));
+    } else if (k === 'move') {
+      h += sh('어떤 집으로 이사하나요?') + seg('own', [['rent','전세·월세'],['buy','내 집 (자가)']]);
+      if (F.own === 'rent') {
+        h += fld('curDep', '지금 집 보증금 (돌려받을 돈, 만원)', { ph: '예: 20000' }) + fld('newDep', '이사 갈 집 보증금 (예상, 만원)', { ph: '예: 35000' }) +
+          fld('rentM', '월세 (있으면, 만원)', { ph: '예: 0' }) + fld('moveCost', '이사 비용 (만원)', { ph: '예: 250' }) + fld('extra', '가구·가전 등 부대비용 (만원)', { ph: '예: 800' }) +
+          sh('전세자금대출을 받을 예정인가요?') + seg('jl', [['yes','받을 예정'],['no','안 받아요'],['ask','아직 몰라요']]) +
+          (F.jl === 'yes' ? fld('jLoan', '예상 대출액 (만원)', { ph: '예: 10000' }) : '') +
+          (F.jl === 'yes' || F.jl === 'ask' ? infoRow('하나은행 전세자금대출 한도·금리 알아보기', '조회해도 신용점수는 떨어지지 않아요') : '') +
+          sh('이사 갈 집 등기부등본') + fld('addr', '주소', { type: 'text', ph: '예: 서울 마포구 ○○로 00, 101동 1001호' }) +
+          chk('reg', '계약 전부터 잔금일까지 갑구·을구 변동 알림 받기');
+      }
+      if (F.own === 'buy') {
+        h += sh('지금 집') + loadBtn('loadHouse', 'i-home', '하나합 실물자산에서 불러오기') +
+          fld('curHome', '지금 집', { type: 'text', ph: '예: 고양 일산 84㎡' }) + fld('sell', '예상 매도 가격 (만원)', { ph: '예: 60000' }) + fld('mort', '남은 주택담보대출 (만원)', { ph: '예: 20000' }) +
+          '<div class="sub-h big-h">새 집</div>' + homeBlock() + fld('moveCost', '이사 비용 (만원)', { ph: '예: 300' }) + fld('extra', '가구·가전 등 부대비용 (만원)', { ph: '예: 1000' });
+      }
+      h += sh('이사 시기' + (F.own === 'buy' && F.how === 'reco' ? '' : '와 모은 돈')) + fld('date', '이사 예정일', { type: 'date' }) + (F.own === 'buy' && F.how === 'reco' ? '' : fld('saved', '하나은행에 모아 둔 돈 (만원)', { ph: '예: 3000' }));
+    } else if (k === 'wed') {
+      h += sh('결혼할 분과 자산을 어떻게 볼까요?') + seg('share', [['together','함께 보기'],['manual','직접 입력'],['me','나만 보기']]);
+      if (F.share === 'together') h += `<div class="grayrow" style="display:block"><b>하나로 자산관리로 함께 봐요</b><br><span class="muted">결혼할 분을 초대하면 서로 고른 자산만 공유돼요. 이미 하나원큐 자산 탭에 있는 기능이에요.</span></div>` +
+        fld('pName', '결혼할 분 이름', { type: 'text', ph: '예: 이하나' }) + fld('pAmt', '결혼할 분이 공유한 자산 (만원)', { ph: '예: 4000', demo: true, help: '실제로는 초대를 수락하면 자동으로 불러와요.' });
+      if (F.share === 'manual') h += fld('pAmt', '결혼할 분 자산 (만원, 선택)', { ph: '예: 4000', help: '자동으로 연결하지 않고, 대략 알고 있는 금액만 넣어요.' });
+      h += sh('결혼 비용과 지출 시기') + WED.map(([c, label]) => `<div class="pair"><div>${fld('c_' + c, label + ' (만원)', { ph: '0' })}</div><div class="narrow">${fld('m_' + c, '지출 시기', { type: 'month' })}</div></div>`).join('') +
+        sh('결혼 날짜와 모은 돈') + fld('date', '결혼 예정일', { type: 'date' }) + fld('saved', '내가 하나은행에 모아 둔 돈 (만원)', { ph: '예: 5000' });
+    } else if (k === 'retire') {
+      h += sh('나이') + `<div class="pair"><div>${fld('age', '지금 나이', { ph: '예: 45' })}</div><div>${fld('rAge', '은퇴 예정 나이', { ph: '예: 60' })}</div></div>` +
+        sh('국민연금') + loadBtn('loadNps', 'i-sun', '국민연금 불러오기') +
+        fld('nps', '예상 월 수령액 (만원, 65세부터)', { ph: '예: 98', help: '국민연금공단 예상 연금월액이에요. 지금 소득으로 60세까지 계속 낸다고 가정한 값이라 남은 납부 기간이 이미 들어 있어요.' }) +
+        `<div class="pair"><div>${fld('npsPaid', '지금까지 낸 보험료 (만원)', { ph: '예: 4800' })}</div><div>${fld('npsYears', '가입 기간 (년)', { ph: '예: 18' })}</div></div>` +
+        sh('개인연금과 퇴직금') + fld('pens', '연금저축·IRP 적립액 (만원)', { ph: '예: 3500', help: '하나은행 보유분은 자동으로, 다른 금융사 연금은 하나합 연결로 더해요.' }) +
+        fld('sev', '예상 퇴직금 (만원)', { ph: '예: 8000' }) +
+        sh('목표') + fld('goal', '은퇴 후 매달 받고 싶은 돈 (만원)', { ph: '예: 300' }) +
+        `<div class="pair"><div>${fld('rate', '운용 수익률 가정 (%)', { ph: '3' })}</div><div>${fld('yrs', '나눠 받을 기간 (년)', { ph: '20' })}</div></div>` +
+        sh('은퇴 후 창업 계획이 있나요?') + seg('biz', [['yes','있어요'],['no','없어요']]) +
+        (F.biz === 'yes' ? '<div class="muted" style="margin-top:6px">모드를 시작한 뒤 창업모드를 만들면, 퇴직금을 창업에 쓸 때 연금이 얼마나 줄어드는지 함께 보여 드려요.</div>' : '');
+    } else if (k === 'biz') {
+      h += sh('어떤 창업인가요?') + seg('type', [['food','카페·음식점'],['retail','소매·편의점'],['online','온라인 쇼핑몰'],['service','교육·서비스']]) +
+        `<label>운영 형태</label>` + seg('staff', [['solo','1인'],['hire','직원 고용']]) +
+        fld('region', '창업할 지역', { type: 'text', ph: '예: 서울 마포구' }) + fld('date', '창업 예정일', { type: 'date' }) +
+        sh('초기 자금') + `<div class="pair"><div>${fld('dep', '점포 보증금 (만원)', { ph: '0' })}</div><div>${fld('key', '권리금 (만원)', { ph: '0' })}</div></div>` +
+        `<div class="pair"><div>${fld('inter', '인테리어·설비 (만원)', { ph: '0' })}</div><div>${fld('stock', '초기 재고·물품 (만원)', { ph: '0' })}</div></div>` +
+        fld('etc', '인허가·마케팅 등 기타 (만원)', { ph: '0' }) +
+        sh('수익이 나기 전까지 버틸 돈') + `<div class="pair"><div>${fld('fixed', '월 고정비 (임대료·인건비 등)', { ph: '예: 500' })}</div><div>${fld('months', '버틸 개월 수', { ph: '6' })}</div></div>` +
+        `<div class="pair"><div>${fld('life', '월 생활비 (만원)', { ph: '예: 300' })}</div><div>${fld('lmonths', '생활비 준비 개월', { ph: '6' })}</div></div>` +
+        sh('자금 마련') + fld('saved', '하나은행에 모아 둔 돈 (만원)', { ph: '예: 5000' }) +
+        fld('sev', '퇴직금에서 쓸 돈 (만원)', { ph: '0', help: retireMode() ? '은퇴모드와 연결돼요. 여기서 쓰는 만큼 은퇴 후 연금이 줄어들어요.' : '은퇴모드를 만들면 퇴직금 사용이 연금에 미치는 영향을 함께 볼 수 있어요.' }) +
+        fld('loanPlan', '정책자금·사업자대출 예정액 (만원)', { ph: '0' }) + infoRow('소상공인 정책자금·사업자대출 한도 알아보기', '조회해도 신용점수는 떨어지지 않아요');
+    } else {
+      h += fld('amt', '목표 금액 (만원)', { ph: '예: 3000' }) + fld('saved', '지금까지 모은 금액 (만원)', { ph: '예: 500' }) + fld('date', '목표 날짜', { type: 'date' });
+    }
+    document.getElementById('formBody').innerHTML = h;
+    renderRecoBox();
+    updateSum();
+  }
+  // 입력할 때마다 초안 갱신 (다시 그리지 않아 입력 중 커서를 유지)
+  document.addEventListener('input', e => {
+    const k = e.target.dataset && e.target.dataset.k;
+    if (!k || !e.target.closest('#formBody') || e.target.type === 'checkbox') return;
+    F[k] = e.target.value; renderRecoBox(); updateSum();
+  });
+  document.addEventListener('change', e => {
+    const k = e.target.dataset && e.target.dataset.k;
+    if (!k || !e.target.closest('#formBody') || e.target.type !== 'checkbox') return;
+    F[k] = e.target.checked; renderForm();
+  });
+
+  function draftMode(){
+    const m = { key: FK, kind: KIND[FK], name: F.name || '', date: F.date, saved: num(F.saved), d: { ...F }, linkAmt: 0, insts: [] };
+    if (FK === 'retire' && num(F.rAge) > num(F.age)) m.date = addMonths((num(F.rAge) - num(F.age)) * 12, '01');
+    return m;
+  }
+  function updateSum(){
+    const box = document.getElementById('formSum');
+    const s = summarize(draftMode());
+    const ok = FK === 'retire' ? s.r.goal > 0 : s.target > 0;
+    box.innerHTML = !ok ? '' : `<div class="sub-h" style="margin-top:0">미리 보기</div>` +
+      (FK === 'retire'
+        ? row('예상 월 수령', fmt(s.r.monthly)) + row('목표', fmt(s.r.goal)) + row('매달 더 모을 돈', fmt(s.r.save), true)
+        : row(FK === 'home' ? '필요한 내 돈' : (FK === 'wed' ? '결혼 비용 합계' : '필요한 돈'), fmt(s.target)) + row('준비된 돈', fmt(s.have)) + row('준비율', s.pct + '%', true)) +
+      '<div class="muted" style="margin-top:6px">추정치예요. 하나합으로 다른 금융사 자산을 연결하면 더 정확해져요.</div>';
+    box.style.display = ok ? 'block' : 'none';
+    validate(s);
+  }
+  function validate(s){
+    s = s || summarize(draftMode());
+    const err = document.getElementById('formErr');
+    const name = (F.name || '').trim();
+    const dup = state.modes.find(m => m.name.toLowerCase() === name.toLowerCase());
+    let msg = '';
+    if (FK === 'retire') { if (F.age && F.rAge && num(F.rAge) <= num(F.age)) msg = '은퇴 나이는 지금 나이보다 많아야 해요'; }
+    else if (F.date && new Date(F.date) < new Date(new Date().toDateString())) msg = '오늘 이후 날짜를 골라 주세요';
+    err.innerHTML = '';
+    if (dup) err.innerHTML = '이미 진행 중인 모드예요. <button class="link-btn" onclick="switchMode(' + dup.id + ')">그 모드로 갈까요?</button>';
+    else err.textContent = msg;
+    const filled = FK === 'retire' ? (num(F.age) && num(F.rAge) && s.r.goal > 0) : (F.date && s.target > 0);
+    document.getElementById('startBtn').disabled = !(name && filled) || !!msg || !!dup;
+  }
+
+  // 시연용 예시값 (교육용 가상값)
+  function fillDemo(){
+    const d = n => addMonths(n, '28');
+    const ex = {
+      home: { name:'내 집 마련', how:'reco', inc:6000, inc2:3000, debt:600, work:'도심', commute:'45', first:true, saved:21800, date:'2031-12-31', area: 5 },
+      move: { name:'이사', own:'rent', curDep:20000, newDep:35000, rentM:'', moveCost:250, extra:800, jl:'yes', jLoan:10000, addr:'[예시] 서울 마포구 ○○로 00, 101동 1001호', reg:true, saved:3000, date:d(6) },
+      wed: { name:'결혼', share:'together', pName:'이하나', pAmt:2000, c_hall:2000, m_hall:addMonths(9), c_sdm:400, m_sdm:addMonths(6), c_trip:800, m_trip:addMonths(9), c_gift:1000, m_gift:addMonths(7), c_nest:1500, m_nest:addMonths(8), c_etc:300, m_etc:addMonths(8), saved:3000, date:d(9) },
+      retire: { name:'은퇴', age:45, rAge:60, nps:98, npsPaid:4800, npsYears:18, pens:3500, sev:8000, goal:300, rate:3, yrs:25, biz:'yes' },
+      custom: { name:'유학 준비', amt:5000, saved:800, date:d(18) }
+    };
+    const bizEx = { food:{dep:3000,key:2000,inter:4000,stock:500,etc:500,fixed:500,life:300}, retail:{dep:3000,key:3000,inter:2500,stock:2000,etc:300,fixed:600,life:300}, online:{dep:0,key:0,inter:300,stock:1500,etc:800,fixed:150,life:300}, service:{dep:2000,key:500,inter:2500,stock:300,etc:500,fixed:400,life:300} };
+    if (FK === 'biz') Object.assign(F, bizEx[F.type || 'food'], { name: F.name || '창업', months:6, lmonths:6, region:'[예시] 서울 마포구', date:d(12), saved:5000, loanPlan:5000, sev: retireMode() ? 3000 : '' });
+    else Object.assign(F, ex[FK]);
+    track('demo_fill', {kind: FK});
+    renderForm();
+  }
 
   function startMode(){
-    const f = readForm();
-    if (state.modes.some(m => m.name.toLowerCase() === f.name.toLowerCase())) { validate(); return; }
-    const mode = { id: state.nextId++, kind: state.chosen, ...f, linkAmt: 0, insts: [], lastTime: '', slotClosed: false };
-    state.modes.push(mode);
-    state.currentId = mode.id;
+    const m = draftMode();
+    const name = m.name.trim();
+    if (!name || state.modes.some(x => x.name.toLowerCase() === name.toLowerCase())) { validate(); return; }
+    Object.assign(m, { id: state.nextId++, name, lastTime: '', slotClosed: false, checks: {}, created: nowHM() });
+    state.modes.push(m);
+    state.currentId = m.id;
     state.modeOn = true;
-    track('mode_start', {kind: mode.kind, id: mode.id});
+    track('mode_start', {kind: m.kind, id: m.id});
     syncSwitch();
     document.querySelectorAll('#start .rowbtn').forEach(b => b.classList.remove('sel'));
-    toast(`${mode.name} 모드를 켰어요`);
-    ['gName','gAmt','gSaved','gDate'].forEach(id => document.getElementById(id).value = '');
     document.getElementById('form').style.display = 'none';
+    F = {}; FK = null;
+    toast(`${m.name} 모드를 켰어요`);
     go('home');
-    renderHome();
   }
 
   // 연결 제안 슬롯 (모드별 상태)
   function closeSlot(){ const m = currentMode(); if (m) m.slotClosed = true; track('link_offer_close'); renderHome(); }
   function openSlot(){ const m = currentMode(); if (m) m.slotClosed = false; renderHome(); }
 
-  // ③ 연결
+  /* ---------- ③ 연결 ---------- */
   function renderLink(){
     const m = currentMode();
     document.getElementById('linkMode').textContent = m ? m.name : '(모드 없음)';
     document.getElementById('linkErr').textContent = '';
     if (!m) return;
+    const isRet = m.key === 'retire';
+    document.getElementById('linkAmtTxt').textContent = isRet ? '연결할 연금 적립액 합계 (만원)' : '연결할 자산 합계 (만원)';
+    const s = summarize(m, true);
+    const base = isRet ? num(m.d.pens) * 0.5 : s.target * 0.07;
     const hasInsts = m.insts.length > 0;
-    document.getElementById('linkAmt').value = m.linkAmt || Math.round(m.amt * 0.07 / 100) * 100;
+    document.getElementById('linkAmt').value = m.linkAmt || Math.max(100, Math.round(base / 100) * 100);
+    const INST = instOf(m);
+    ['b1','b2','b3'].forEach(id => { document.getElementById(id + 'Txt').textContent = INST[id]; });
     document.getElementById('b1').checked = hasInsts ? m.insts.includes(INST.b1) : true;
     document.getElementById('b2').checked = hasInsts ? m.insts.includes(INST.b2) : true;
     document.getElementById('b3').checked = hasInsts ? m.insts.includes(INST.b3) : false;
@@ -623,19 +1030,18 @@
     const m = currentMode();
     const err = document.getElementById('linkErr');
     if (!m) { err.textContent = '먼저 모드를 등록해 주세요'; return; }
-    const amt = Number(document.getElementById('linkAmt').value) || 0;
+    const amt = num(document.getElementById('linkAmt').value);
     const picked = ['b1','b2','b3'].filter(id => document.getElementById(id).checked);
     if (!picked.length) { err.textContent = '금융사를 하나 이상 골라 주세요'; return; }
     if (amt <= 0) { err.textContent = '연결할 금액을 입력해 주세요'; return; }
-    m.linkAmt = amt;
-    m.insts = picked.map(id => INST[id]);
-    m.lastTime = nowHM();
+    const INST = instOf(m);
+    m.linkAmt = amt; m.insts = picked.map(id => INST[id]); m.lastTime = nowHM();
     track('link_start', {id: m.id, count: picked.length});
     go('result');
   }
   function cancelLink(){ track('link_cancel'); go('home'); }
 
-  // ④ 재계산 결과 (입력값 기준)
+  /* ---------- ④ 재계산 결과 ---------- */
   function renderResult(){
     const m = currentMode();
     const title = document.getElementById('resTitle');
@@ -643,24 +1049,18 @@
     document.getElementById('resultMode').textContent = m.name;
     const linked = m.insts.length > 0;
     title.textContent = linked ? '연결 후 준비율이 달라졌어요' : '아직 연결한 자산이 없어요';
-
-    const before = { total: m.saved, pct: Math.min(100, Math.round(m.saved / m.amt * 100)), gap: Math.max(0, m.amt - m.saved) };
-    const after = calc(m);
-    document.getElementById('bPct').textContent = before.pct + '%';
-    document.getElementById('aPct').textContent = after.pct + '%';
-    document.getElementById('resSaved').textContent = `${fmt(before.total)} → ${fmt(after.total)}`;
-    document.getElementById('resGap').textContent = `${fmt(before.gap)} → ${fmt(after.gap)}`;
-    document.getElementById('resNote').innerHTML =
-      `<b>추정치예요</b>계산 기준: 반영된 자산 합계 ÷ 목표 금액(${fmt(m.amt)})`;
-
+    const b = summarize(m, true), a = summarize(m);
+    document.getElementById('bPct').textContent = b.pct + '%';
+    document.getElementById('aPct').textContent = a.pct + '%';
+    document.getElementById('resSavedTxt').textContent = a.labels[0];
+    document.getElementById('resGapTxt').textContent = a.labels[1];
+    document.getElementById('resSaved').textContent = `${b.haveText} → ${a.haveText}`;
+    document.getElementById('resGap').textContent = `${b.gapText} → ${a.gapText}`;
+    document.getElementById('resNote').innerHTML = '<b>추정치예요</b>' + calcText(m).split('<br>모든 금액')[0];
+    document.getElementById('resTodo').textContent = todoOf(m, a);
     const list = document.getElementById('resAdded');
-    if (!linked) {
-      list.innerHTML = '<div class="muted">③에서 금융사를 연결하면 여기에 더해진 자산이 보여요.</div>';
-      return;
-    }
-    // 입력한 연결 금액을 고른 금융사에 나눠 보여 줌 (마지막 칸에서 반올림 차이 보정)
-    const n = m.insts.length;
-    const share = Math.floor(m.linkAmt / n);
+    if (!linked) { list.innerHTML = '<div class="muted">③에서 금융사를 연결하면 여기에 더해진 자산이 보여요.</div>'; return; }
+    const n = m.insts.length, share = Math.floor(m.linkAmt / n);
     list.innerHTML = m.insts.map((name, i) => {
       const v = i === n - 1 ? m.linkAmt - share * (n - 1) : share;
       return `<div class="amt"><span>${name}<br><span class="time">조회 ${m.lastTime} · 균등 배분 예시</span></span><b>+${fmt(v)}</b></div>`;
