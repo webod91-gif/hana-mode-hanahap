@@ -262,9 +262,9 @@
 <div class="phone">
   <header class="appbar">
     <h1 class="app-title">자산</h1>
-    <button class="switch" id="modeSwitch" role="switch" aria-checked="false" aria-label="준비 모드 꺼짐. 누르면 켜져요" onclick="toggleMode()">
+    <button class="switch" id="modeSwitch" role="switch" aria-checked="false" aria-label="모드 꺼짐. 누르면 켜져요" onclick="toggleMode()">
       <svg class="ic pw" aria-hidden="true"><use href="#i-power"/></svg>
-      <span id="swLabel">준비 모드</span>
+      <span id="swLabel">모드 OFF</span>
     </button>
     <button class="iconbtn" aria-label="자산 추가" onclick="go('link')"><svg class="ic"><use href="#i-plus"/></svg></button>
     <button class="iconbtn" aria-label="원큐지갑" onclick="demoMove('원큐지갑')"><svg class="ic"><use href="#i-wallet"/></svg></button>
@@ -318,13 +318,13 @@
           <div class="bar"><i id="mcBar" style="width:0%"></i></div>
           <div class="sub" id="mcTodo"></div>
           <div class="muted" style="margin-top:8px">모드가 꺼져 있어요. 목표 정보는 그대로 있어요.</div>
-          <button class="btn sub" onclick="toggleMode()">준비 모드 켜기</button>
+          <button class="btn sub" onclick="toggleMode()">모드 켜기</button>
         </div>
         <!-- 모드가 없을 때 -->
         <div class="card tint" id="modeIntro" style="display:none">
           <h2>준비하는 일이 있나요?</h2>
-          <div class="sub">오른쪽 위 [준비 모드]를 켜면 목표에 필요한 것만 모아 보여 드려요.</div>
-          <button class="btn sub" onclick="toggleMode()">준비 모드 켜기</button>
+          <div class="sub">오른쪽 위 [모드 OFF]를 눌러 켜면 목표에 필요한 것만 모아 보여 드려요.</div>
+          <button class="btn sub" onclick="toggleMode()">모드 켜기</button>
         </div>
         <div class="assetfoot">
           <button class="pillbtn" onclick="go('link')"><svg class="ic"><use href="#i-pluscircle"/></svg>자산연결</button>
@@ -956,8 +956,8 @@
     const btn = document.getElementById('modeSwitch');
     btn.classList.toggle('on', state.modeOn);
     btn.setAttribute('aria-checked', String(state.modeOn));
-    document.getElementById('swLabel').textContent = state.modeOn ? '준비 중' : '준비 모드';
-    btn.setAttribute('aria-label', state.modeOn ? '준비 중. 누르면 꺼져요' : '준비 모드 꺼짐. 누르면 켜져요');
+    document.getElementById('swLabel').textContent = state.modeOn ? '모드 ON' : '모드 OFF';
+    btn.setAttribute('aria-label', state.modeOn ? '모드 켜짐. 누르면 꺼져요' : '모드 꺼짐. 누르면 켜져요');
   }
   function toggleMode(){
     if (state.modeOn) {
