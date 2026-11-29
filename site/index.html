@@ -156,6 +156,28 @@
   /* select-arrow: 모드 선택 상자 화살표를 오른쪽 끝에서 안쪽으로 (좌우 여백 대칭) */
   .modebar select{-webkit-appearance:none;appearance:none;padding:0 44px 0 16px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%234A5551' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center;background-size:18px 18px}
   .wseg button{flex:1 1 30%}
+  /* 연결·재원 화면 */
+  .ctxbar{background:#fff;border-radius:var(--r-pill);padding:10px 16px;font-size:13px;color:var(--text-sub);margin-bottom:10px}
+  .stepper{display:flex;gap:6px;margin:4px 0 14px}
+  .stepper span{flex:1;text-align:center;font-size:12px;padding:6px 0;border-radius:var(--r-pill);background:rgba(255,255,255,.7);color:var(--text-caption)}
+  .stepper span.on{background:var(--mint);color:var(--teal-text);font-weight:700}
+  .catgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .catbtn{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 0;border:0;border-radius:14px;background:none;font-family:inherit;font-size:13px;color:var(--text);cursor:pointer;min-height:44px}
+  .catbtn .box{width:48px;height:48px;border-radius:16px;background:var(--row);display:flex;align-items:center;justify-content:center}
+  .catbtn.on{background:var(--mint);color:var(--teal-text);font-weight:700;box-shadow:inset 0 0 0 1.5px var(--teal-btn)}
+  .catbtn.on .box{background:#fff}
+  .box.sm{width:36px;height:36px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+  .box.sm .ic{width:20px;height:20px}
+  .chipsel.found{min-height:60px}
+  .spinner{width:40px;height:40px;margin:0 auto;border-radius:50%;border:4px solid var(--mint);border-top-color:var(--teal);animation:spin 1s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .fundrow{padding:10px 0;border-bottom:1px solid var(--line)}
+  .fundrow:last-child{border-bottom:0}
+  .fundamt{display:flex;align-items:center;gap:8px;margin:8px 0 0 4px;font-size:13px;color:var(--text-sub)}
+  .fundamt span:first-child{flex:1}
+  .fundamt input{width:120px;flex:none;text-align:right;padding:10px 12px}
+  .catnote{font-size:12px;line-height:1.5;color:var(--warn-body);background:var(--warn-bg);border-radius:10px;padding:8px 10px;margin:6px 0 2px 4px}
+  .catnote.warn{color:#8A1F1A;background:#FDECEA}
   .chipsel input[type=radio]{width:20px;height:20px;padding:0;margin:0;accent-color:var(--teal-btn);flex:none}
   .chipsel:has(input:checked) .muted{color:var(--teal-text)}
   @media (prefers-reduced-motion: reduce){ .toast,.switch{transition:none} }
@@ -193,16 +215,20 @@
   <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></symbol>
   <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5"/></symbol>
   <symbol id="i-smile" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M9 10v.01M15 10v.01M8.5 14a4 4 0 0 0 7 0"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16V12l2-5h10l2 5v4"/><path d="M3 16h18v2H3zM5 12h14"/><circle cx="7.5" cy="16" r="1.5"/><circle cx="16.5" cy="16" r="1.5"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M5 21V5l7-2v18M12 8l7 2v11M3 21h18M8 8h1M8 12h1M8 16h1M15 13h1M15 17h1"/></symbol>
   <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.5v.01"/></symbol>
 </svg>
 
 <!-- 시안 화면 이동 (발표·검토용, 손님 화면 아님) -->
 <nav class="devnav">
-  <a href="#/off" data-r="off">⓪ 자산 탭</a>
+  <a href="#/off" data-r="off">⓪ 자산</a>
   <a href="#/start" data-r="start">① 등록</a>
-  <a href="#/home" data-r="home">② 모드 홈</a>
+  <a href="#/home" data-r="home">② 홈</a>
   <a href="#/link" data-r="link">③ 연결</a>
   <a href="#/result" data-r="result">④ 결과</a>
+  <a href="#/fund" data-r="fund">⑤ 재원</a>
 </nav>
 
 <div class="phone">
@@ -323,11 +349,8 @@
           <button class="link-btn" style="padding-left:0" onclick="openSlot()">하나합 연결 다시 보기</button>
         </div>
 
-        <!-- 연결된 자산 (연결 후) -->
-        <div class="card" id="linkedInfo" style="display:none">
-          <h2>연결된 자산</h2>
-          <div id="linkedList"></div>
-        </div>
+        <!-- 이 목표에 쓰는 자산 (재원) -->
+        <div id="fundCard"></div>
 
         <!-- 관련 기능 (상품 안내는 맨 아래) -->
         <div class="card">
@@ -339,23 +362,11 @@
       </div>
     </section>
 
-    <!-- ③ 하나합 연결 -->
-    <section class="screen" id="link">
-      <div class="card tint" style="padding:12px 16px;font-size:13px;color:var(--hana-dark-green)">모드: <b id="linkMode"></b> 맥락을 유지한 채 연결해요.</div>
-      <h1 class="hero">연결할 금융사와 금액을 정해 주세요</h1>
-      <div class="card">
-        <label class="chipsel"><input type="checkbox" id="b1" checked><span id="b1Txt">타행 예금·적금</span></label>
-        <label class="chipsel"><input type="checkbox" id="b2" checked><span id="b2Txt">증권사 투자 계좌</span></label>
-        <label class="chipsel"><input type="checkbox" id="b3"><span id="b3Txt">청약 통장 (타 기관)</span></label>
-        <label for="linkAmt"><span id="linkAmtTxt">연결할 자산 합계 (만원)</span><span class="demo-tag">시연용</span></label>
-        <input id="linkAmt" inputmode="numeric">
-        <div class="muted" style="margin-top:6px">실제 서비스에서는 하나합이 금융사 잔액을 자동으로 불러와요. 시연에서는 금액을 직접 넣고, 고른 금융사에 똑같이 나눠 반영해요.</div>
-        <div class="err" id="linkErr"></div>
-      </div>
-      <button class="btn" onclick="runLink()">인증하고 연결하기</button>
-      <button class="btn ghost" onclick="cancelLink()">취소</button>
-      <p class="fine">취소하면 하나은행 자산 기준으로 계속 쓸 수 있어요.</p>
-    </section>
+    <!-- ③ 하나합 연결: 종류 고르기 → 찾기 → 고르기 → 연결 → 잔액 → 모드 배정 -->
+    <section class="screen" id="link"><div id="linkBody"></div></section>
+
+    <!-- ⑤ 재원 설정: 모드별로 쓸 자산과 금액 -->
+    <section class="screen" id="fund"><div id="fundBody"></div></section>
 
     <!-- ④ 재계산 결과 -->
     <section class="screen" id="result">
@@ -365,14 +376,14 @@
         <div class="ba">
           <div>연결 전<b id="bPct"></b>연결 전 기준</div>
           <div class="arrow"><svg class="ic" style="width:20px;height:20px"><use href="#i-chev"/></svg></div>
-          <div>연결 후<b id="aPct"></b>반영 후</div>
+          <div>연결 후<b id="aPct"></b>재원 반영 후</div>
         </div>
         <div class="amt" style="margin-top:12px"><span><span id="resSavedTxt">준비 금액</span> <span class="est">추정</span></span><span id="resSaved"></span></div>
         <div class="amt"><span><span id="resGapTxt">부족액</span> <span class="est">추정</span></span><span id="resGap"></span></div>
         <div class="warnbox" id="resNote"></div>
       </div>
       <div class="card">
-        <h2>이번에 더해진 자산</h2>
+        <h2>이번에 재원으로 더한 자산</h2>
         <div id="resAdded"></div>
       </div>
       <div class="card">
@@ -401,11 +412,6 @@
 
   // 시안은 화면 메모리에만 저장합니다. 새로고침하면 초기화됩니다.
   const state = { modes: [], currentId: null, nextId: 1, chosen: null, modeOn: false };
-  const INST_SETS = {
-    def: { b1: '타행 예금·적금', b2: '증권사 투자 계좌', b3: '청약 통장 (타 기관)' },
-    retire: { b1: '다른 금융사 연금저축', b2: '다른 금융사 IRP·퇴직연금', b3: '보험사 연금보험' }
-  };
-  const instOf = m => (m && m.key === 'retire') ? INST_SETS.retire : INST_SETS.def;
   const KIND = { home:'내 집 마련', move:'이사', wed:'결혼', retire:'은퇴', biz:'창업', custom:'직접 만들기' };
   const KEY_OF = Object.fromEntries(Object.entries(KIND).map(([k,v]) => [v,k]));
   let F = {};          // 모드 설정 화면 입력값 (모드 시작 전 초안)
@@ -520,7 +526,7 @@
     return { ...homeCost(a.p, loan, first), area: a, binding };
   }
   function recoList(d){
-    const lim = num(d.commute) || 45, assets = num(d.saved);
+    const lim = num(d.commute) || 45, assets = d._have || 0;
     return AREAS.map((a, i) => ({ a, i, t: a.t[d.work || '도심'] }))
       .filter(x => x.t <= lim)
       .map(x => { const h = homeTarget({ ...d, how:'reco', area: x.i }); return { ...x, need: h.need, ok: h.need <= assets }; })
@@ -550,14 +556,14 @@
   function annuity(pv, ratePct, yrs){ const i = ratePct / 100 / 12, n = yrs * 12; return n <= 0 ? 0 : (i > 0 ? pv * i / (1 - Math.pow(1 + i, -n)) : pv / n); }
   function bizMode(){ return state.modes.find(m => m.key === 'biz'); }
   function retireMode(){ return state.modes.find(m => m.key === 'retire'); }
-  function retireCalc(d, link){
+  function retireCalc(d, pensAmt){
     const age = num(d.age), rAge = num(d.rAge), years = Math.max(0, rAge - age);
     const rate = d.rate === '' || d.rate === undefined ? 3 : Math.max(0, Number(d.rate) || 0);
     const yrs = num(d.yrs) || 20;
     const bm = bizMode();
     const bizUse = bm ? num(bm.d.sev) : 0;
     const sev = num(d.sev), sevLeft = Math.max(0, sev - bizUse);
-    const pens = num(d.pens) + (link || 0);
+    const pens = pensAmt || 0;   // 재원 설정에서 이 모드에 배정한 연금 등 자산
     const pensAtRet = pens * Math.pow(1 + rate / 100, years);
     const fromPens = annuity(pensAtRet, rate, yrs), fromSev = annuity(sevLeft, rate, yrs);
     const nps = num(d.nps);
@@ -581,16 +587,16 @@
   }
 
   // 모드 하나의 요약 (모드 홈·결과·모드 카드·설정 미리보기 공통)
-  function summarize(m, noLink){
-    const d = m.d, link = noLink ? 0 : (m.linkAmt || 0), K = m.key;
+  function summarize(m){
+    const d = m.d, K = m.key, alloc = allocSum(m);
     const s = { labels: ['준비 금액', '부족액'] };
     if (K === 'retire') {
-      const r = retireCalc(d, link);
+      const r = retireCalc(d, alloc);
       Object.assign(s, { r, target: r.goal, have: r.monthly, pct: pctOf(r.monthly, r.goal), gap: r.gapM,
         haveText: fmt(r.monthly) + ' / 월', gapText: r.gapM > 0 ? fmt(r.gapM) + ' / 월' : '부족 없음', labels: ['예상 월 수령', '월 부족액'] });
       return s;
     }
-    let target = 0, have = num(m.saved) + link;
+    let target = 0, have = alloc;
     if (K === 'home') { s.h = homeTarget(d); target = s.h ? s.h.need : 0; }
     else if (K === 'move') { s.mv = moveCalc(d); target = s.mv.need; }
     else if (K === 'wed') { s.w = wedCalc(d); target = s.w.total; have += s.w.partner; }
@@ -606,12 +612,264 @@
   }
   const BIZCHECK = [['area','상권 분석 (소상공인 상권정보)'],['reg','사업자등록 준비'],['fund','정책자금·대출 상담'],['tax','4대보험·세무 준비'],['acct','사업자 통장 만들기']];
   function todoOf(m, s){
-    const linked = m.insts.length > 0, d = m.d;
+    const linked = myUsed(m) > 0, d = m.d;
     if (m.key === 'move') return d.own === 'buy' ? '지금 집 예상 매도가를 최근 실거래가로 한 번 확인해 보세요.' : (d.reg ? '계약 전 이사 갈 집 등기부등본에 근저당이 새로 생기지 않았는지 확인해 보세요.' : '이사 갈 집 등기부등본 변동 알림을 켜 두면 계약 전까지 확인해 드려요.');
     if (m.key === 'wed') { const nx = s.w.items[0]; return nx ? `${nx.month ? fmtDate(nx.month) + ' ' : ''}${nx.label.split(' (')[0]} ${fmt(nx.amt)} 지출이 가장 먼저 예정돼 있어요.` : '결혼 비용 항목과 지출 시기를 넣어 보세요.'; }
     if (m.key === 'retire') return s.r.save > 0 ? `은퇴까지 매달 ${fmt(s.r.save)}씩 더 모으면 목표에 닿아요.` : '목표 연금액을 채울 수 있어요. 국민연금 예상액을 1년에 한 번 다시 불러오세요.';
     if (m.key === 'biz') { const c = BIZCHECK.find(([k]) => !(m.checks || {})[k]); return c ? `창업 준비: ${c[1]}부터 해 보세요.` : '창업 준비 체크를 모두 마쳤어요.'; }
     return linked ? '연결한 자산의 만기일과 평가금액을 한 번 확인해 보세요.' : '하나은행 예·적금 만기일을 한 번 확인해 보세요.';
+  }
+
+
+  /* ================= 자산 연결(하나합)과 재원 설정 =================
+     - 하나은행 자산은 처음부터 보여요. 다른 금융사 자산은 하나합(마이데이터)으로 찾고 → 고르고 → 연결해야 잔액이 들어와요.
+     - 모드마다 어떤 자산을 얼마나 쓸지(재원)를 정해요. 같은 자산을 여러 모드에 나눠 쓸 수 있고, 합이 잔액을 넘으면 '자금 충돌'로 알려요.
+     - 모든 금액은 교육용 가상값이에요. */
+  const CATS = {
+    dep:  { label: '예금·적금', ic: 'i-bank',  c: 'c1' },
+    sub:  { label: '청약',      ic: 'i-home',  c: 'c3' },
+    pen:  { label: '연금',      ic: 'i-sun',   c: 'c5' },
+    card: { label: '카드',      ic: 'i-card',  c: 'c2' },
+    inv:  { label: '투자',      ic: 'i-chart', c: 'c4' },
+    ins:  { label: '보험',      ic: 'i-shield',c: 'c3' },
+    car:  { label: '자동차',    ic: 'i-car',   c: 'c5' },
+    re:   { label: '부동산',    ic: 'i-building', c: 'c1' }
+  };
+  const CAT_ORDER = ['dep','sub','pen','inv','ins','card','car','re'];
+  // 하나은행 보유 자산 (처음부터 연결된 상태)
+  const HANA_ASSETS = [
+    { id:'h1', cat:'dep', inst:'하나은행', name:'주거래하나통장 (입출금)', bal:900, payAcct:true },
+    { id:'h2', cat:'dep', inst:'하나은행', name:'하나 적금 (2027년 3월 만기)', bal:4000 },
+    { id:'h3', cat:'dep', inst:'하나은행', name:'하나 정기예금', bal:10000 },
+    { id:'h4', cat:'sub', inst:'하나은행', name:'주택청약종합저축', bal:1200 },
+    { id:'h5', cat:'pen', inst:'하나은행', name:'연금저축신탁', bal:1800 },
+    { id:'h6', cat:'pen', inst:'하나은행', name:'개인형 IRP', bal:2200 }
+  ];
+  // 하나합으로 찾을 수 있는 다른 금융사 자산 (찾기 전에는 잔액을 모름)
+  const MYDATA_POOL = [
+    { id:'m1', cat:'dep', inst:'○○은행', name:'○○은행 정기적금', bal:2000 },
+    { id:'m2', cat:'inv', inst:'○○증권', name:'○○증권 주식·ETF 계좌', bal:1500, note:'평가금액이라 매일 바뀌어요' },
+    { id:'m3', cat:'pen', inst:'○○증권', name:'○○증권 연금저축펀드', bal:2500 },
+    { id:'m4', cat:'card', inst:'○○카드', name:'○○카드 신용카드', bal:0, due:180 },
+    { id:'m5', cat:'ins', inst:'○○생명', name:'○○생명 종신보험', bal:900, paid:1500 },
+    { id:'m6', cat:'car', inst:'차량 시세', name:'[예시] 2021년식 중형 세단', bal:1800, how:'차량번호로 시세 등록' },
+    { id:'m7', cat:'re',  inst:'KB시세', name:'[예시] 고양 일산 84㎡ (보유 주택)', bal:60000, how:'주소로 시세 등록' }
+  ];
+  state.assets = HANA_ASSETS.map(a => ({ ...a, src:'hana', connected:true, time:'' }));
+
+  // 모드별 기본 재원 규칙 (규칙 기반, AI 미사용 D-001)
+  const USE_RULE = {
+    home:   ['dep','inv'], move: ['dep','inv'], wed: ['dep','inv'],
+    retire: ['pen'],       biz:  ['dep','inv'], custom: ['dep','inv']
+  };
+  const CAT_NOTE = {
+    sub: '청약통장을 해지하면 청약 자격과 납입 인정 기간이 사라져요. 내 집 마련에서는 보통 재원보다 청약 자격으로 남겨 둬요.',
+    pen: '연금저축·IRP를 중도 해지하면 세액공제 받은 금액에 기타소득세가 붙을 수 있어요 [확인 필요]. 은퇴 외 모드에서는 기본으로 빼 둬요.',
+    ins: '지금 해지하면 낸 보험료보다 적게 받을 수 있어요. 해지환급금 기준으로만 계산해요.',
+    inv: '평가금액은 매일 바뀌어요. 준비율도 함께 바뀔 수 있어요.',
+    card: '카드는 자산이 아니라 곧 빠져나갈 돈이에요. 결제 예정 금액만큼 결제 통장에서 쓸 수 있는 돈을 줄여요.',
+    car: '팔 계획이 있을 때만 예상 매도가를 재원으로 넣어요. 시세는 추정치예요.',
+    re: '팔 계획이 있을 때만 넣어요. 남은 주택담보대출·세금·중개보수를 빼고 실제로 남을 금액을 넣어 주세요.'
+  };
+  const cardDue = () => state.assets.filter(a => a.cat === 'card' && a.connected).reduce((s, a) => s + (a.due || 0), 0);
+  // 쓸 수 있는 금액 = 잔액 − (결제 통장이면 카드 결제 예정액)
+  const availOf = a => Math.max(0, (a.bal || 0) - (a.payAcct ? cardDue() : 0));
+  const assetById = id => state.assets.find(a => a.id === id);
+  const usedByOthers = (aid, mid) => state.modes.filter(m => m.id !== mid).reduce((s, m) => s + num((m.alloc || {})[aid]), 0);
+  function allocSum(m){ return Object.entries(m.alloc || {}).reduce((s, [aid, v]) => { const a = assetById(aid); return s + (a && a.connected ? num(v) : 0); }, 0); }
+  // 남은 금액 안에서 규칙대로 기본 배정
+  // cap: 목표에 필요한 만큼만 배정 (한 모드가 자산을 다 가져가지 않게). 예금·적금 → 입출금 → 투자 순서
+  function autoAlloc(key, mid, onlyIds, cap){
+    const out = {}; let left = cap === undefined ? Infinity : Math.max(0, cap);
+    const rank = a => a.cat === 'inv' ? 2 : (a.payAcct ? 1 : 0);
+    state.assets.filter(a => a.connected && (USE_RULE[key] || []).includes(a.cat) && (!onlyIds || onlyIds.includes(a.id)))
+      .sort((x, y) => rank(x) - rank(y)).forEach(a => {
+        if (left <= 0) return;
+        const v = Math.min(left, Math.max(0, availOf(a) - usedByOthers(a.id, mid)));
+        if (v > 0) { out[a.id] = Math.round(v); left -= v; }
+      });
+    return out;
+  }
+  // 연결 직후 손님이 고른 자산은 종류와 상관없이 배정 (부족한 만큼까지)
+  function autoAllocAny(ids, mid, cap){
+    const out = {}; let left = cap === undefined ? Infinity : cap;
+    ids.forEach(id => { const a = assetById(id); if (!a || left <= 0) return; const v = Math.min(left, Math.max(0, availOf(a) - usedByOthers(id, mid))); if (v > 0) { out[id] = Math.round(v); left -= v; } });
+    return out;
+  }
+  // 재원 없이 계산한 '아직 채워야 할 돈' (은퇴는 상한 없음)
+  function needCap(m){ if (m.key === 'retire') return undefined; const s = summarize({ ...m, alloc: {} }); return Math.max(0, s.target - s.have); }
+  // 자금 충돌: 여러 모드 배정 합이 쓸 수 있는 금액을 넘는 자산
+  function conflicts(){
+    return state.assets.filter(a => a.connected && a.cat !== 'card').map(a => {
+      const uses = state.modes.map(m => [m, num((m.alloc || {})[a.id])]).filter(x => x[1] > 0);
+      const total = uses.reduce((s, x) => s + x[1], 0);
+      return { a, uses, total, over: total - availOf(a) };
+    }).filter(x => x.over > 0 && x.uses.length);
+  }
+  // 카드 결제 예정 등으로 쓸 수 있는 금액이 줄면 배정을 자동으로 줄임
+  function clipAllocs(){
+    let clipped = 0;
+    state.assets.forEach(a => {
+      const av = availOf(a); let total = state.modes.reduce((s, m) => s + num((m.alloc || {})[a.id]), 0);
+      if (total <= av) return;
+      for (const m of [...state.modes].reverse()) {
+        if (total <= av) break;
+        const v = num((m.alloc || {})[a.id]); if (!v) continue;
+        const cut = Math.min(v, total - av); m.alloc[a.id] = v - cut; total -= cut; clipped += cut;
+      }
+    });
+    return clipped;
+  }
+  const hasMy = () => state.assets.some(a => a.src === 'my' && a.connected);
+  const myUsed = m => Object.keys(m.alloc || {}).filter(id => num(m.alloc[id]) > 0 && (assetById(id) || {}).src === 'my').length;
+
+  /* ---------- ③ 하나합 연결: 찾기 → 고르기 → 연결 → 잔액 ---------- */
+  const L = { step:'pick', cats:new Set(['dep','inv','pen','card']), found:[], sel:new Set(), newIds:[], use:{} };
+  function renderLink(){
+    const m = currentMode(), body = document.getElementById('linkBody');
+    const ctx = m ? `<div class="ctxbar">모드: <b>${esc(m.name)}</b> 맥락을 유지한 채 연결해요.</div>` : '';
+    const stepper = ['자산 종류','찾은 자산','연결 완료'].map((t, i) => `<span class="${['pick','found','done'].indexOf(L.step === 'scan' ? 'pick' : L.step === 'connecting' ? 'found' : L.step) >= i ? 'on' : ''}">${i + 1}. ${t}</span>`).join('');
+    let h = ctx + `<div class="stepper">${stepper}</div>`;
+    if (L.step === 'pick') {
+      h += `<h1 class="hero">어떤 자산을 찾아 볼까요?</h1><div class="sub" style="margin-bottom:12px">하나합(마이데이터)으로 다른 금융사에 있는 자산을 찾아요. 자동차·부동산은 차량번호·주소로 시세를 등록해요.</div>
+        <div class="card"><div class="catgrid">${CAT_ORDER.map(k => `<button type="button" class="catbtn ${L.cats.has(k) ? 'on' : ''}" aria-pressed="${L.cats.has(k)}" onclick="toggleCat('${k}')"><span class="box"><svg class="ic ${CATS[k].c}"><use href="#${CATS[k].ic}"/></svg></span>${CATS[k].label}</button>`).join('')}</div>
+        <div class="muted" style="margin-top:10px">하나은행 자산은 이미 보여요. 고른 종류에서 다른 금융사 자산만 찾아요.</div></div>
+        <button class="btn" ${L.cats.size ? '' : 'disabled'} onclick="scanAssets()">본인인증하고 자산 찾기</button>
+        <button class="btn ghost" onclick="cancelLink()">취소</button>
+        <p class="fine">연결하지 않아도 모드를 쓸 수 있어요. [시연] 인증 단계는 생략해요.</p>`;
+    } else if (L.step === 'scan' || L.step === 'connecting') {
+      h += `<div class="card center" style="padding:40px 20px"><div class="spinner" aria-hidden="true"></div><h2 style="margin-top:16px">${L.step === 'scan' ? '금융사에서 자산 목록을 찾고 있어요' : '연결하고 잔액을 불러오고 있어요'}</h2><div class="muted">${L.step === 'scan' ? '잠시만 기다려 주세요. 잔액은 연결한 뒤에 불러와요.' : '선택한 자산만 연결해요.'}</div></div>`;
+    } else if (L.step === 'found') {
+      const f = L.found;
+      h += `<h1 class="hero">자산 ${f.length}개를 찾았어요</h1><div class="sub" style="margin-bottom:12px">연결할 자산을 골라 주세요. 잔액은 연결한 뒤에 불러와요.</div>
+        <div class="card">${f.length ? f.map(a => {
+          const done = (assetById(a.id) || {}).connected;
+          return `<label class="chipsel found"><input type="checkbox" ${done ? 'checked disabled' : (L.sel.has(a.id) ? 'checked' : '')} onchange="toggleSel('${a.id}', this.checked)"><span class="box sm"><svg class="ic ${CATS[a.cat].c}"><use href="#${CATS[a.cat].ic}"/></svg></span><span style="flex:1">${esc(a.name)}<br><span class="muted">${CATS[a.cat].label} · ${a.how || a.inst}</span></span>${done ? '<span class="tag">연결됨</span>' : ''}</label>`; }).join('')
+          : '<div class="muted">고른 종류에서 새로 찾은 자산이 없어요.</div>'}
+          ${L.cats.has('sub') ? '<div class="muted" style="margin-top:6px">청약통장은 1인 1계좌라 하나은행 주택청약종합저축만 있어요.</div>' : ''}</div>
+        <button class="btn" ${L.sel.size ? '' : 'disabled'} onclick="connectSel()">선택한 자산 연결하기 (${L.sel.size}개)</button>
+        <button class="btn ghost" onclick="L.step='pick';renderLink()">자산 종류 다시 고르기</button>`;
+    } else if (L.step === 'done') {
+      const news = L.newIds.map(assetById);
+      const due = news.filter(a => a.cat === 'card').reduce((s, a) => s + a.due, 0);
+      h += `<h1 class="hero">${news.length}개 자산을 연결했어요</h1>
+        <div class="card"><h2>불러온 잔액</h2>${news.map(a => `<div class="amt"><span><svg class="ic ${CATS[a.cat].c} inl"><use href="#${CATS[a.cat].ic}"/></svg>${esc(a.name)}<br><span class="time">${CATS[a.cat].label} · 조회 ${a.time}</span></span><b>${a.cat === 'card' ? '결제 예정 ' + fmt(a.due) : fmt(a.bal)}</b></div>`).join('')}
+        ${due ? `<div class="warnbox"><b>카드 결제 예정 ${fmt(due)}</b>결제 통장(하나은행 주거래하나통장)에서 빠져나갈 돈이라, 그만큼 쓸 수 있는 돈에서 빼요.</div>` : ''}</div>`;
+      if (m) {
+        const cand = news.filter(a => a.cat !== 'card');
+        h += `<div class="card"><h2>이 자산을 「${esc(m.name)}」에 쓸까요?</h2><div class="muted" style="margin-bottom:6px">연결만 하고 재원으로 쓰지 않을 수도 있어요. 나중에 모드 홈 '재원 설정'에서 바꿀 수 있어요.</div>
+          ${cand.length ? cand.map(a => `<label class="chipsel"><input type="checkbox" ${L.use[a.id] ? 'checked' : ''} onchange="L.use['${a.id}']=this.checked;renderLink()"><span style="flex:1">${esc(a.name)}<br><span class="muted">${fmt(availOf(a))}${CAT_NOTE[a.cat] && !(USE_RULE[m.key] || []).includes(a.cat) ? ' · 기본으로 빼 둔 자산' : ''}</span></span></label>${L.use[a.id] && CAT_NOTE[a.cat] ? `<div class="catnote">${CAT_NOTE[a.cat]}</div>` : ''}`).join('') : '<div class="muted">재원으로 쓸 자산이 없어요.</div>'}</div>
+          <button class="btn" onclick="applyLink()">「${esc(m.name)}」에 반영하기</button>
+          <button class="btn ghost" onclick="finishLinkOnly()">연결만 하고 나중에 정할게요</button>`;
+      } else {
+        h += `<button class="btn" onclick="finishLinkOnly()">자산 탭으로</button>`;
+      }
+    }
+    body.innerHTML = h;
+  }
+  function toggleCat(k){ L.cats.has(k) ? L.cats.delete(k) : L.cats.add(k); renderLink(); }
+  function toggleSel(id, v){ v ? L.sel.add(id) : L.sel.delete(id); renderLink(); }
+  function scanAssets(){
+    L.step = 'scan'; renderLink(); track('mydata_scan', {cats: [...L.cats]});
+    setTimeout(() => {
+      L.found = MYDATA_POOL.filter(a => L.cats.has(a.cat));
+      L.sel = new Set(L.found.filter(a => !(assetById(a.id) || {}).connected).map(a => a.id));
+      L.step = 'found'; renderLink();
+    }, 900);
+  }
+  function connectSel(){
+    const m = currentMode();
+    if (m) m.snap = summarize(m);              // 연결 전 상태 기억 (결과 화면 비교용)
+    L.step = 'connecting'; renderLink();
+    setTimeout(() => {
+      const t = nowHM();
+      L.newIds = [...L.sel];
+      L.newIds.forEach(id => {
+        const p = MYDATA_POOL.find(x => x.id === id);
+        const ex = assetById(id);
+        if (ex) Object.assign(ex, { connected:true, time:t }); else state.assets.push({ ...p, src:'my', connected:true, time:t });
+      });
+      const clipped = clipAllocs();
+      if (clipped) toast(`카드 결제 예정 금액만큼 배정을 ${fmt(clipped)} 줄였어요`);
+      L.use = {};
+      if (m) L.newIds.forEach(id => { const a = assetById(id); L.use[id] = a.cat !== 'card' && (USE_RULE[m.key] || []).includes(a.cat); });
+      track('mydata_connect', {count: L.newIds.length});
+      L.step = 'done'; renderLink();
+    }, 900);
+  }
+  function applyLink(){
+    const m = currentMode(); if (!m) return;
+    m.alloc = m.alloc || {};
+    const ids = Object.entries(L.use).filter(([, on]) => on).map(([id]) => id);
+    const gap = m.key === 'retire' ? undefined : Math.max(0, summarize(m).target - summarize(m).have);
+    const add = autoAllocAny(ids, m.id, gap);
+    Object.entries(add).forEach(([id, v]) => { m.alloc[id] = v; });
+    m.lastLinked = L.newIds.slice(); m.lastTime = nowHM();
+    track('fund_apply', {id: m.id});
+    resetLink(); go('result');
+  }
+  function finishLinkOnly(){ const m = currentMode(); if (m) m.snap = null; resetLink(); toast('연결했어요. 재원 설정에서 언제든 쓸 수 있어요'); go(m && state.modeOn ? 'home' : 'off'); }
+  function resetLink(){ L.step = 'pick'; L.found = []; L.sel = new Set(); L.newIds = []; L.use = {}; }
+  function cancelLink(){ track('link_cancel'); resetLink(); go(state.modeOn && currentMode() ? 'home' : 'off'); }
+
+  /* ---------- ⑤ 재원 설정 ---------- */
+  let FD = null; // 편집 중인 배정 초안
+  function openFund(){ const m = currentMode(); if (!m) return; FD = { ...(m.alloc || {}) }; go('fund'); }
+  function renderFund(){
+    const m = currentMode(), body = document.getElementById('fundBody');
+    if (!m) { body.innerHTML = '<div class="card">먼저 모드를 등록해 주세요.</div>'; return; }
+    if (!FD) FD = { ...(m.alloc || {}) };
+    const rule = USE_RULE[m.key] || [];
+    let h = `<div class="ctxbar">모드: <b>${esc(m.name)}</b></div><h1 class="hero">이 목표에 쓸 자산을 골라 주세요</h1>
+      <div class="sub" style="margin-bottom:12px">같은 자산을 여러 모드에 나눠 쓸 수 있어요. 다른 모드에서 쓰는 금액도 함께 보여 드려요.</div>`;
+    CAT_ORDER.forEach(cat => {
+      const list = state.assets.filter(a => a.connected && a.cat === cat);
+      if (!list.length) return;
+      h += `<div class="card"><div class="modecard-top"><h2 style="margin:0"><svg class="ic ${CATS[cat].c} inl"><use href="#${CATS[cat].ic}"/></svg>${CATS[cat].label}</h2>${cat !== 'card' && !rule.includes(cat) ? '<span class="tag warm">기본 제외</span>' : ''}</div>`;
+      if (cat === 'card') {
+        h += list.map(a => `<div class="amt"><span>${esc(a.name)}<br><span class="time">조회 ${a.time}</span></span><b>결제 예정 −${fmt(a.due)}</b></div>`).join('') + `<div class="catnote">${CAT_NOTE.card}</div></div>`;
+        return;
+      }
+      h += list.map(a => {
+        const on = num(FD[a.id]) > 0 || FD[a.id] === '' , other = usedByOthers(a.id, m.id), av = availOf(a);
+        const sellCat = a.cat === 'car' || a.cat === 're';
+        return `<div class="fundrow">
+          <label class="chipsel" style="margin:0"><input type="checkbox" ${on ? 'checked' : ''} onchange="fundToggle('${a.id}', this.checked)"><span style="flex:1">${esc(a.name)}<br><span class="muted">${a.src === 'hana' ? '하나은행' : esc(a.inst) + (a.time ? ' · 조회 ' + a.time : '')} · ${a.cat === 'ins' ? '해지환급금 ' : (sellCat ? '시세 ' : '')}${fmt(a.bal)}${a.payAcct && cardDue() ? ` (카드값 빼고 ${fmt(av)})` : ''}</span></span></label>
+          ${on ? `<div class="fundamt"><span>${sellCat ? '팔아서 쓸 금액' : '이 모드에 쓸 금액'}</span><input inputmode="numeric" value="${num(FD[a.id])}" oninput="fundAmt('${a.id}', this.value)" aria-label="${esc(a.name)} 배정 금액"><span>만원</span></div>` : ''}
+          ${other ? `<div class="muted" style="margin:4px 0 0 4px">다른 모드에서 ${fmt(other)} 쓰는 중 · 남은 금액 ${fmt(Math.max(0, av - other))}</div>` : ''}
+          ${on && av - other - num(FD[a.id]) < 0 ? `<div class="catnote warn">쓸 수 있는 금액보다 ${fmt(num(FD[a.id]) + other - av)} 더 배정했어요. 자금 충돌로 표시돼요.</div>` : ''}
+          ${on && CAT_NOTE[a.cat] ? `<div class="catnote">${CAT_NOTE[a.cat]}${a.cat === 'ins' && a.paid ? ` 낸 보험료 ${fmt(a.paid)} → 받을 돈 ${fmt(a.bal)}.` : ''}</div>` : ''}
+        </div>`;
+      }).join('') + `</div>`;
+    });
+    const tmp = { ...m, alloc: FD }, s = summarize(tmp);
+    h += `<div class="sumbox" style="margin-top:4px"><div class="sub-h" style="margin-top:0">이렇게 바뀌어요</div>
+      ${m.key === 'retire' ? row('예상 월 수령', `${fmt(summarize(m).r.monthly)} → ${fmt(s.r.monthly)}`) + row('매달 더 모을 돈', fmt(s.r.save), true)
+        : row('배정한 자산', fmt(allocSum(tmp))) + row(m.key === 'home' ? '필요한 내 돈' : '필요한 돈', fmt(s.target)) + row('준비율', `${summarize(m).pct}% → ${s.pct}%`, true)}</div>
+      <button class="btn" onclick="saveFund()">저장하기</button><button class="btn ghost" onclick="FD=null;go('home')">취소</button>
+      <p class="fine">자산을 더 연결하려면 <button class="link-btn" style="min-height:0;padding:0" onclick="FD=null;go('link')">하나합으로 자산연결</button></p>`;
+    body.innerHTML = h;
+  }
+  function fundToggle(id, on){
+    const m = currentMode(), a = assetById(id);
+    if (on) FD[id] = Math.max(0, availOf(a) - usedByOthers(id, m.id)) || ''; else delete FD[id];
+    renderFund();
+  }
+  function fundAmt(id, v){ FD[id] = num(v); clearTimeout(fundAmt.t); fundAmt.t = setTimeout(renderFundKeepFocus, 500); }
+  function renderFundKeepFocus(){ const ae = document.activeElement, lab = ae && ae.getAttribute('aria-label'), pos = ae && ae.selectionStart; renderFund(); if (lab) { const el = [...document.querySelectorAll('#fundBody input')].find(x => x.getAttribute('aria-label') === lab); if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch(e){} } } }
+  function saveFund(){
+    const m = currentMode(); if (!m) return;
+    m.alloc = Object.fromEntries(Object.entries(FD).filter(([, v]) => num(v) > 0).map(([k, v]) => [k, num(v)]));
+    FD = null; track('fund_save', {id: m.id}); toast('재원 설정을 저장했어요'); go('home');
+  }
+  function fundCardHTML(m){
+    const items = Object.entries(m.alloc || {}).map(([id, v]) => [assetById(id), num(v)]).filter(([a, v]) => a && a.connected && v > 0);
+    const cf = conflicts().filter(x => x.uses.some(u => u[0].id === m.id));
+    return `<div class="card"><div class="modecard-top"><h2 style="margin:0">이 목표에 쓰는 자산</h2><button class="btn small sub" onclick="openFund()">재원 설정</button></div>
+      ${items.length ? items.map(([a, v]) => `<div class="amt"><span><svg class="ic ${CATS[a.cat].c} inl"><use href="#${CATS[a.cat].ic}"/></svg>${esc(a.name)}<br><span class="time">${a.src === 'hana' ? '하나은행' : esc(a.inst) + ' · 조회 ' + a.time}</span></span><b>${fmt(v)}</b></div>`).join('') + row('합계', fmt(items.reduce((s, x) => s + x[1], 0)), true)
+        : '<div class="muted" style="margin-top:8px">아직 이 목표에 쓰는 자산이 없어요. 재원 설정에서 골라 주세요.</div>'}
+      ${cardDue() && items.some(([a]) => a.payAcct) ? `<div class="muted" style="margin-top:6px">카드 결제 예정 ${fmt(cardDue())}은 결제 통장에서 빼고 계산했어요.</div>` : ''}
+      ${cf.map(x => `<div class="warnbox"><b>자금 충돌: ${esc(x.a.name)}</b>${x.uses.map(u => `${esc(u[0].name)} ${fmt(u[1])}`).join(' + ')}, 합계 ${fmt(x.total)}. 쓸 수 있는 금액(${fmt(availOf(x.a))})보다 ${fmt(x.over)} 많아요. 재원 설정에서 나눠 주세요.</div>`).join('')}</div>`;
   }
 
   /* ---------- 자산 탭 스위치 (CMP-01, D-003, REQ-008) ---------- */
@@ -639,12 +897,13 @@
   function go(id){ location.hash = '#/' + id; }
   function route(){
     const id = (location.hash.replace('#/','') || 'start');
-    const target = ['off','start','home','link','result'].includes(id) ? id : 'start';
+    const target = ['off','start','home','link','result','fund'].includes(id) ? id : 'start';
     if (target === 'off') { state.modeOn = false; syncSwitch(); renderHome(); show('home', 'off'); return; }
     if (target === 'home' && !state.modeOn) { state.modeOn = true; syncSwitch(); }
     if (target === 'home') renderHome();
     if (target === 'link') renderLink();
     if (target === 'result') renderResult();
+    if (target === 'fund') renderFund();
     show(target);
     if (target !== 'start') window.scrollTo(0, 0);
   }
@@ -672,14 +931,14 @@
   function calcText(m){
     const r = m.key === 'retire' ? summarize(m).r : null;
     const t = {
-      home: '필요한 내 돈 = 목표 집 가격 − 받을 대출 + 취득세(지방교육세 포함, 생애최초 감면 반영) + 중개보수(상한요율, VAT 포함) + 기타 300만원. 대출은 LTV, 수도권·규제지역 금액 한도, DSR 40%(스트레스 DSR 포함) 중 가장 작은 값이에요.<br>준비율 = (하나은행 모은 돈 + 연결 자산) ÷ 필요한 내 돈',
-      move: m.d.own === 'buy' ? '필요한 돈 = 새 집에 필요한 내 돈 + 이사·부대비용 − (지금 집 매도가 − 남은 대출 − 매도 중개보수)<br>준비율 = (모은 돈 + 연결 자산) ÷ 필요한 돈' : '필요한 돈 = 새 보증금 − 지금 보증금 + 이사 비용 + 부대비용 − 전세자금대출 예정액<br>준비율 = (모은 돈 + 연결 자산) ÷ 필요한 돈',
-      wed: '준비율 = (내 자산 + 연결 자산 + 결혼할 분 자산) ÷ 결혼 비용 합계',
-      retire: r ? `예상 월 수령 = 국민연금 + (연금 적립액을 은퇴까지 연 ${r.rate}% 운용한 금액 + 남은 퇴직금)을 ${r.yrs}년 동안 나눠 받는 금액<br>매달 더 모을 돈 = 부족한 월 수령액을 ${r.yrs}년 받으려면 은퇴 때 필요한 ${fmt(r.needLump)}을 ${r.years}년 동안 매달 모으는 금액` : '',
-      biz: '필요한 돈 = 초기 자금 + 월 고정비 × 버틸 개월 + 월 생활비 × 준비 개월 − 정책자금·대출 예정액<br>준비된 돈 = 모은 돈 + 연결 자산 + 퇴직금에서 쓸 돈',
-      custom: '준비율 = (하나은행에 모은 금액 + 연결한 다른 금융사 자산) ÷ 목표 금액'
+      home: '필요한 내 돈 = 목표 집 가격 − 받을 대출 + 취득세(지방교육세 포함, 생애최초 감면 반영) + 중개보수(상한요율, VAT 포함) + 기타 300만원. 대출은 LTV, 수도권·규제지역 금액 한도, DSR 40%(스트레스 DSR 포함) 중 가장 작은 값이에요.<br>준비율 = 이 모드에 배정한 자산(재원) ÷ 필요한 내 돈',
+      move: m.d.own === 'buy' ? '필요한 돈 = 새 집에 필요한 내 돈 + 이사·부대비용 − (지금 집 매도가 − 남은 대출 − 매도 중개보수)<br>준비율 = 이 모드에 배정한 자산(재원) ÷ 필요한 돈' : '필요한 돈 = 새 보증금 − 지금 보증금 + 이사 비용 + 부대비용 − 전세자금대출 예정액<br>준비율 = 이 모드에 배정한 자산(재원) ÷ 필요한 돈',
+      wed: '준비율 = (이 모드에 배정한 내 자산 + 결혼할 분 자산) ÷ 결혼 비용 합계',
+      retire: r ? `예상 월 수령 = 국민연금 + (재원으로 고른 연금 자산을 은퇴까지 연 ${r.rate}% 운용한 금액 + 남은 퇴직금)을 ${r.yrs}년 동안 나눠 받는 금액<br>매달 더 모을 돈 = 부족한 월 수령액을 ${r.yrs}년 받으려면 은퇴 때 필요한 ${fmt(r.needLump)}을 ${r.years}년 동안 매달 모으는 금액` : '',
+      biz: '필요한 돈 = 초기 자금 + 월 고정비 × 버틸 개월 + 월 생활비 × 준비 개월 − 정책자금·대출 예정액<br>준비된 돈 = 이 모드에 배정한 자산 + 퇴직금에서 쓸 돈',
+      custom: '준비율 = 이 모드에 배정한 자산(재원) ÷ 목표 금액'
     }[m.key];
-    return t + '<br>모든 금액은 추정치이고, 연결한 자산은 마지막 조회 시각 기준이에요.';
+    return t + '<br>모든 금액은 추정치이고, 연결한 자산은 마지막 조회 시각 기준이에요. 카드 결제 예정 금액은 결제 통장에서 빼고 계산해요.';
   }
 
   function renderHome(){
@@ -692,7 +951,7 @@
 
     document.getElementById('modeSel').innerHTML = state.modes.map(x =>
       `<option value="${x.id}" ${x.id === m.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('');
-    const s = summarize(m), linked = m.insts.length > 0;
+    const s = summarize(m), linked = myUsed(m) > 0;
     document.getElementById('homeTiles').innerHTML = (TILES[m.key] || TILES.custom).map(([ic, name], i) =>
       `<button class="tile" onclick="${tileAction(name)}"><span class="box"><svg class="ic c${i+1}"><use href="#${ic}"/></svg></span><span>${name}</span></button>`).join('');
     document.getElementById('loanNote').style.display = m.key === 'home' ? 'block' : 'none';
@@ -712,19 +971,16 @@
     const ex = document.getElementById('extraRow');
     ex.style.display = m.key === 'retire' ? 'flex' : 'none';
     if (m.key === 'retire') ex.innerHTML = `<span>매달 더 모을 돈</span><span><b>${fmt(s.r.save)}</b> <span class="est">추정</span></span>`;
-    let note = linked ? `다른 금융사 ${m.insts.length}곳이 반영됐어요.` : (m.key === 'retire' ? '하나은행 연금 자산과 직접 넣은 값만 반영됐어요.' : '하나은행 자산만 반영된 준비율이에요.');
+    let note = linked ? `하나합으로 연결한 자산 ${myUsed(m)}개를 재원으로 쓰고 있어요.` : (m.key === 'retire' ? '하나은행 연금 자산만 재원으로 반영됐어요.' : '하나은행 자산만 재원으로 반영된 준비율이에요.');
     if (m.key === 'wed' && s.w.partner > 0) note += ' 결혼할 분 자산도 함께 봐요.';
     document.getElementById('scopeNote').textContent = note;
     document.getElementById('todo').textContent = todoOf(m, s);
     document.getElementById('kindDetail').innerHTML = detailHTML(m, s);
 
-    document.getElementById('linkSlot').style.display = (!linked && !m.slotClosed) ? 'block' : 'none';
+    document.getElementById('linkSlot').style.display = (!hasMy() && !m.slotClosed) ? 'block' : 'none';
     document.getElementById('linkSlotTitle').textContent = m.key === 'retire' ? '다른 금융사에 흩어진 연금도 넣어볼까요?' : '다른 은행·증권사에 모아둔 돈도 넣어볼까요?';
-    document.getElementById('reopen').style.display = (!linked && m.slotClosed) ? 'block' : 'none';
-    document.getElementById('linkedInfo').style.display = linked ? 'block' : 'none';
-    document.getElementById('linkedList').innerHTML =
-      m.insts.map(n => `<div class="amt"><span>${n}</span><span class="time">조회 ${m.lastTime}</span></div>`).join('') +
-      `<div class="amt"><span>합계</span><b>${fmt(m.linkAmt)}</b></div>`;
+    document.getElementById('reopen').style.display = (!hasMy() && m.slotClosed) ? 'block' : 'none';
+    document.getElementById('fundCard').innerHTML = fundCardHTML(m);
   }
 
   const row = (l, v, strong) => `<div class="amt"><span>${l}</span>${strong ? `<b>${v}</b>` : `<span>${v}</span>`}</div>`;
@@ -757,10 +1013,10 @@
       return h;
     }
     if (m.key === 'wed') {
-      const w = s.w, me = num(m.saved) + (m.linkAmt || 0);
+      const w = s.w, me = allocSum(m);
       const pname = d.share === 'together' ? (esc(d.pName) || '결혼할 분') : '결혼할 분';
       return `<div class="card" id="wedAssets"><div class="modecard-top"><h2 style="margin:0">우리 자산</h2>${d.share === 'together' ? '<span class="tag">하나로 자산관리로 함께 보는 중</span>' : ''}</div>
-        <div class="grayrow"><span><svg class="ic c1 inl"><use href="#i-smile"/></svg>나 <span class="muted">(하나은행${m.insts.length ? ' + 연결 자산' : ''})</span></span><b>${fmt(me)}</b></div>
+        <div class="grayrow"><span><svg class="ic c1 inl"><use href="#i-smile"/></svg>나 <span class="muted">(재원으로 고른 자산${myUsed(m) ? ', 연결 자산 포함' : ''})</span></span><b>${fmt(me)}</b></div>
         ${d.share === 'me' ? infoRow('결혼할 분과 자산 함께 보기', '하나로 자산관리로 초대하면 서로 고른 자산만 보여요', "setShare('together')")
           : `<div class="grayrow"><span><svg class="ic c3 inl"><use href="#i-smile"/></svg>${pname} <span class="muted">(${d.share === 'together' ? '공유한 자산' : '직접 입력'})</span></span><b>${fmt(w.partner)}</b></div>`}
         ${row('합계', fmt(me + w.partner), true)}</div>
@@ -777,7 +1033,7 @@
         <div class="stack" aria-hidden="true">${seg(r.nps, '#00A38E')}${seg(r.fromPens, '#7A68E8')}${seg(r.fromSev, '#E9862B')}</div>
         <div class="muted" style="margin:-2px 0 6px;text-align:right">목표 ${fmt(r.goal)} 기준</div>
         <div class="amt"><span><span class="dot" style="background:#00A38E"></span>국민연금 <span class="time">65세부터</span></span><span>${fmt(r.nps)}</span></div>
-        <div class="amt"><span><span class="dot" style="background:#7A68E8"></span>연금저축·IRP${m.linkAmt ? ' (연결 포함)' : ''}</span><span>${fmt(r.fromPens)}</span></div>
+        <div class="amt"><span><span class="dot" style="background:#7A68E8"></span>연금저축·IRP${myUsed(m) ? ' (연결 포함)' : ''}</span><span>${fmt(r.fromPens)}</span></div>
         <div class="amt"><span><span class="dot" style="background:#E9862B"></span>퇴직금 ${r.bizUse ? `<span class="time">창업에 ${fmt(Math.min(r.bizUse, r.sev))} 사용</span>` : ''}</span><span>${fmt(r.fromSev)}</span></div>
         ${row('합계 / 목표', `${fmt(r.monthly)} / ${fmt(r.goal)}`, true)}
         ${r.npsGap > 0 ? `<div class="warnbox"><b>국민연금 받기 전 ${r.npsGap}년</b>${r.rAge}세에 은퇴하면 65세까지 국민연금 없이 지내야 해요. 이 기간 생활비를 따로 준비해 두면 좋아요.</div>` : ''}
@@ -794,7 +1050,7 @@
         ${b.loan ? row('정책자금·사업자대출 예정액', '− ' + fmt(b.loan)) : ''}${row('필요한 돈', fmt(b.need), true)}
         ${b.sev ? row('퇴직금에서 쓸 돈 (준비된 돈에 포함)', fmt(b.sev)) : ''}
         ${infoRow('소상공인 정책자금·사업자대출 한도 알아보기', '조회해도 신용점수는 떨어지지 않아요. 정책자금 조건 [확인 필요]')}</div>
-        ${rm && b.sev ? `<div class="card"><h2>은퇴모드와 함께 보기</h2><div class="sub">퇴직금 ${fmt(b.sev)}을 창업에 쓰면 은퇴 후 매달 받을 돈이 약 ${fmt(retireCalc(rm.d, rm.linkAmt).lostByBiz)} 줄어요.</div>${infoRow('은퇴모드로 가기', esc(rm.name), `switchMode(${rm.id})`)}</div>` : ''}
+        ${rm && b.sev ? `<div class="card"><h2>은퇴모드와 함께 보기</h2><div class="sub">퇴직금 ${fmt(b.sev)}을 창업에 쓰면 은퇴 후 매달 받을 돈이 약 ${fmt(retireCalc(rm.d, allocSum(rm)).lostByBiz)} 줄어요.</div>${infoRow('은퇴모드로 가기', esc(rm.name), `switchMode(${rm.id})`)}</div>` : ''}
         <div class="card"><h2>창업 준비 체크</h2>${BIZCHECK.map(([k, t]) => `<label class="chipsel"><input type="checkbox" ${checks[k] ? 'checked' : ''} onchange="setCheck('${k}', this.checked)">${t}</label>`).join('')}</div>`;
     }
     return '';
@@ -867,7 +1123,6 @@
       h += sh('내 소득과 직장') + loadBtn('loadIncome', 'i-doc', '건보 납부내역으로 소득 불러오기') +
         fld('inc', '본인 연소득 (만원)', { ph: '예: 6000' }) + fld('inc2', '배우자 연소득 (만원, 선택)', { ph: '예: 3000' }) +
         fld('debt', '기존 대출 연간 원리금 (만원)', { ph: '예: 600', help: '하나합(마이데이터)으로 연결한 대출은 자동으로 불러와요.' }) +
-        fld('saved', '하나은행에 모아 둔 돈 (만원)', { ph: '예: 21800', help: '추천할 때 지금 자산으로 가능한지 함께 봐요.' }) +
         fld('workQ', '직장 위치 (회사 주소나 건물명)', { type: 'text', ph: '예: 수원 삼성전자, 가산디지털단지, 판교 카카오' }) + `<div id="workBox"></div>` +
         `<label>통근 시간</label>` + seg('commute', [['30','30분 이내'],['45','45분 이내'],['60','60분 이내']]) +
         chk('first', '생애최초 주택 구입이에요') + `<div id="recoBox"></div>`;
@@ -895,9 +1150,10 @@
     const box = document.getElementById('recoBox'); if (!box) return;
     if (F.work === '기타') { box.innerHTML = '<div class="warnbox"><b>이 지역은 아직 예시 데이터가 없어요</b>시안에는 수도권 주요 업무지구만 들어 있어요. 실제 서비스는 전국 회사 주소로 통근 시간을 계산해요 [확인 필요]. 지금은 "살고 싶은 집이 있어요"나 "금액만 정할래요"로 목표를 정해 주세요.</div>'; return; }
     if (!num(F.inc) || !F.work) { box.innerHTML = '<div class="muted" style="margin-top:10px">소득과 직장 위치를 넣으면 통근권 안에서 목표로 삼을 만한 곳을 골라 드려요.</div>'; return; }
+    F._have = allocSum({ alloc: autoAlloc(FK, -1) });   // 추천은 상한 없이 쓸 수 있는 하나은행 자산 기준
     const list = recoList(F);
-    box.innerHTML = sh(`통근 ${F.commute || 45}분 안에서 고른 곳`) + `<div class="muted" style="margin-bottom:6px">모아 둔 돈 ${fmt(num(F.saved))} 기준 · [예시] 지역 · 가상 시세</div>` +
-      (list.length ? list.map(x => `<label class="chipsel"><input type="radio" name="reco" ${hasArea(F) && Number(F.area) === x.i ? 'checked' : ''} onchange="setF('area', ${x.i})"><span style="flex:1">${x.a.n} <span class="time">통근 ${x.t}분 · ${fmt(x.a.p)}</span><br><span class="muted">필요한 내 돈 ${fmt(x.need)}</span></span><span class="tag ${x.ok ? '' : 'warm'}">${x.ok ? '지금 가능' : fmt(x.need - num(F.saved)) + ' 더'}</span></label>`).join('')
+    box.innerHTML = sh(`통근 ${F.commute || 45}분 안에서 고른 곳`) + `<div class="muted" style="margin-bottom:6px">하나은행 자산 ${fmt(F._have)} 기준 · [예시] 지역 · 가상 시세</div>` +
+      (list.length ? list.map(x => `<label class="chipsel"><input type="radio" name="reco" ${hasArea(F) && Number(F.area) === x.i ? 'checked' : ''} onchange="setF('area', ${x.i})"><span style="flex:1">${x.a.n} <span class="time">통근 ${x.t}분 · ${fmt(x.a.p)}</span><br><span class="muted">필요한 내 돈 ${fmt(x.need)}</span></span><span class="tag ${x.ok ? '' : 'warm'}">${x.ok ? '지금 가능' : fmt(x.need - F._have) + ' 더'}</span></label>`).join('')
         : '<div class="muted">이 통근 시간 안에는 예시 지역이 없어요. 통근 시간을 늘려 보세요.</div>');
   }
   function loadIncome(){ F.inc = 6000; F.debt = F.debt || 600; toast('시연: 건강보험 납부내역으로 연소득 6,000만원을 불러왔어요'); renderForm(); }
@@ -909,7 +1165,7 @@
     let h = `<button type="button" class="pillbtn small" style="margin-bottom:4px" onclick="fillDemo()"><svg class="ic"><use href="#i-pencil"/></svg>시연용 예시값 채우기</button>`;
     h += fld('name', '목표 이름', { type: 'text', ph: k === 'custom' ? '예: 유학 준비' : '예: ' + KIND[k] });
     if (k === 'home') {
-      h += homeBlock() + sh('목표 시기' + (F.how === 'reco' ? '' : '와 모은 돈')) + fld('date', '목표 날짜', { type: 'date' }) + (F.how === 'reco' ? '' : fld('saved', '하나은행에 모아 둔 돈 (만원)', { ph: '예: 21800' }));
+      h += homeBlock() + sh('목표 시기') + fld('date', '목표 날짜', { type: 'date' });
     } else if (k === 'move') {
       h += sh('어떤 집으로 이사하나요?') + seg('own', [['rent','전세·월세'],['buy','내 집 (자가)']]);
       if (F.own === 'rent') {
@@ -926,20 +1182,20 @@
           fld('curHome', '지금 집', { type: 'text', ph: '예: 고양 일산 84㎡' }) + fld('sell', '예상 매도 가격 (만원)', { ph: '예: 60000' }) + fld('mort', '남은 주택담보대출 (만원)', { ph: '예: 20000' }) +
           '<div class="sub-h big-h">새 집</div>' + homeBlock() + fld('moveCost', '이사 비용 (만원)', { ph: '예: 300' }) + fld('extra', '가구·가전 등 부대비용 (만원)', { ph: '예: 1000' });
       }
-      h += sh('이사 시기' + (F.own === 'buy' && F.how === 'reco' ? '' : '와 모은 돈')) + fld('date', '이사 예정일', { type: 'date' }) + (F.own === 'buy' && F.how === 'reco' ? '' : fld('saved', '하나은행에 모아 둔 돈 (만원)', { ph: '예: 3000' }));
+      h += sh('이사 시기') + fld('date', '이사 예정일', { type: 'date' });
     } else if (k === 'wed') {
       h += sh('결혼할 분과 자산을 어떻게 볼까요?') + seg('share', [['together','함께 보기'],['manual','직접 입력'],['me','나만 보기']]);
       if (F.share === 'together') h += `<div class="grayrow" style="display:block"><b>하나로 자산관리로 함께 봐요</b><br><span class="muted">결혼할 분을 초대하면 서로 고른 자산만 공유돼요. 이미 하나원큐 자산 탭에 있는 기능이에요.</span></div>` +
         fld('pName', '결혼할 분 이름', { type: 'text', ph: '예: 이하나' }) + fld('pAmt', '결혼할 분이 공유한 자산 (만원)', { ph: '예: 4000', demo: true, help: '실제로는 초대를 수락하면 자동으로 불러와요.' });
       if (F.share === 'manual') h += fld('pAmt', '결혼할 분 자산 (만원, 선택)', { ph: '예: 4000', help: '자동으로 연결하지 않고, 대략 알고 있는 금액만 넣어요.' });
       h += sh('결혼 비용과 지출 시기') + WED.map(([c, label]) => `<div class="pair"><div>${fld('c_' + c, label + ' (만원)', { ph: '0' })}</div><div class="narrow">${fld('m_' + c, '지출 시기', { type: 'month' })}</div></div>`).join('') +
-        sh('결혼 날짜와 모은 돈') + fld('date', '결혼 예정일', { type: 'date' }) + fld('saved', '내가 하나은행에 모아 둔 돈 (만원)', { ph: '예: 5000' });
+        sh('결혼 날짜') + fld('date', '결혼 예정일', { type: 'date' });
     } else if (k === 'retire') {
       h += sh('나이') + `<div class="pair"><div>${fld('age', '지금 나이', { ph: '예: 45' })}</div><div>${fld('rAge', '은퇴 예정 나이', { ph: '예: 60' })}</div></div>` +
         sh('국민연금') + loadBtn('loadNps', 'i-sun', '국민연금 불러오기') +
         fld('nps', '예상 월 수령액 (만원, 65세부터)', { ph: '예: 98', help: '국민연금공단 예상 연금월액이에요. 지금 소득으로 60세까지 계속 낸다고 가정한 값이라 남은 납부 기간이 이미 들어 있어요.' }) +
         `<div class="pair"><div>${fld('npsPaid', '지금까지 낸 보험료 (만원)', { ph: '예: 4800' })}</div><div>${fld('npsYears', '가입 기간 (년)', { ph: '예: 18' })}</div></div>` +
-        sh('개인연금과 퇴직금') + fld('pens', '연금저축·IRP 적립액 (만원)', { ph: '예: 3500', help: '하나은행 보유분은 자동으로, 다른 금융사 연금은 하나합 연결로 더해요.' }) +
+        sh('개인연금과 퇴직금') + `<div class="grayrow" style="display:block"><b>연금저축·IRP는 자동으로 넣어요</b><br><span class="muted">하나은행 연금 ${fmt(state.assets.filter(a => a.cat === 'pen' && a.src === 'hana').reduce((s, a) => s + a.bal, 0))}을 기본 재원으로 넣고, 다른 금융사 연금은 모드를 만든 뒤 하나합으로 연결해 더해요.</span></div>` +
         fld('sev', '예상 퇴직금 (만원)', { ph: '예: 8000' }) +
         sh('목표') + fld('goal', '은퇴 후 매달 받고 싶은 돈 (만원)', { ph: '예: 300' }) +
         `<div class="pair"><div>${fld('rate', '운용 수익률 가정 (%)', { ph: '3' })}</div><div>${fld('yrs', '나눠 받을 기간 (년)', { ph: '20' })}</div></div>` +
@@ -954,11 +1210,11 @@
         fld('etc', '인허가·마케팅 등 기타 (만원)', { ph: '0' }) +
         sh('수익이 나기 전까지 버틸 돈') + `<div class="pair"><div>${fld('fixed', '월 고정비 (임대료·인건비 등)', { ph: '예: 500' })}</div><div>${fld('months', '버틸 개월 수', { ph: '6' })}</div></div>` +
         `<div class="pair"><div>${fld('life', '월 생활비 (만원)', { ph: '예: 300' })}</div><div>${fld('lmonths', '생활비 준비 개월', { ph: '6' })}</div></div>` +
-        sh('자금 마련') + fld('saved', '하나은행에 모아 둔 돈 (만원)', { ph: '예: 5000' }) +
+        sh('자금 마련') +
         fld('sev', '퇴직금에서 쓸 돈 (만원)', { ph: '0', help: retireMode() ? '은퇴모드와 연결돼요. 여기서 쓰는 만큼 은퇴 후 연금이 줄어들어요.' : '은퇴모드를 만들면 퇴직금 사용이 연금에 미치는 영향을 함께 볼 수 있어요.' }) +
         fld('loanPlan', '정책자금·사업자대출 예정액 (만원)', { ph: '0' }) + infoRow('소상공인 정책자금·사업자대출 한도 알아보기', '조회해도 신용점수는 떨어지지 않아요');
     } else {
-      h += fld('amt', '목표 금액 (만원)', { ph: '예: 3000' }) + fld('saved', '지금까지 모은 금액 (만원)', { ph: '예: 500' }) + fld('date', '목표 날짜', { type: 'date' });
+      h += fld('amt', '목표 금액 (만원)', { ph: '예: 3000' }) + fld('date', '목표 날짜', { type: 'date' });
     }
     document.getElementById('formBody').innerHTML = h;
     renderWorkBox();
@@ -978,7 +1234,8 @@
   });
 
   function draftMode(){
-    const m = { key: FK, kind: KIND[FK], name: F.name || '', date: F.date, saved: num(F.saved), d: { ...F }, linkAmt: 0, insts: [] };
+    const m = { id: -1, key: FK, kind: KIND[FK], name: F.name || '', date: F.date, d: { ...F }, alloc: {} };
+    m.alloc = autoAlloc(FK, -1, null, needCap(m));
     if (FK === 'retire' && num(F.rAge) > num(F.age)) m.date = addMonths((num(F.rAge) - num(F.age)) * 12, '01');
     return m;
   }
@@ -990,7 +1247,7 @@
       (FK === 'retire'
         ? row('예상 월 수령', fmt(s.r.monthly)) + row('목표', fmt(s.r.goal)) + row('매달 더 모을 돈', fmt(s.r.save), true)
         : row(FK === 'home' ? '필요한 내 돈' : (FK === 'wed' ? '결혼 비용 합계' : '필요한 돈'), fmt(s.target)) + row('준비된 돈', fmt(s.have)) + row('준비율', s.pct + '%', true)) +
-      '<div class="muted" style="margin-top:6px">추정치예요. 하나합으로 다른 금융사 자산을 연결하면 더 정확해져요.</div>';
+      `<div class="muted" style="margin-top:6px">${allocSum(draftMode()) ? `준비된 돈에는 하나은행 자산 중 이 목표에 쓸 만한 ${fmt(allocSum(draftMode()))}을 기본으로 넣었어요` : '하나은행 자산은 이미 다른 모드에서 쓰고 있어서 기본으로 넣은 금액이 없어요'}${allocSum(draftMode()) ? (FK === 'retire' ? '(연금저축·IRP)' : '(예금·적금·투자 중 필요한 만큼, 다른 모드에 쓰는 금액 제외)') : ''}. 모드를 만든 뒤 '재원 설정'에서 바꾸고, 하나합으로 다른 금융사 자산을 연결하면 더 정확해져요.</div>`;
     box.style.display = ok ? 'block' : 'none';
     validate(s);
   }
@@ -1013,14 +1270,14 @@
   function fillDemo(){
     const d = n => addMonths(n, '28');
     const ex = {
-      home: { name:'내 집 마련', how:'reco', inc:6000, inc2:3000, debt:600, workQ:'서울 중구 을지로', work:'도심', commute:'45', first:true, saved:21800, date:'2031-12-31', area: 5 },
-      move: { name:'이사', own:'rent', curDep:20000, newDep:35000, rentM:'', moveCost:250, extra:800, jl:'yes', jLoan:10000, addr:'[예시] 서울 마포구 ○○로 00, 101동 1001호', reg:true, saved:3000, date:d(6) },
-      wed: { name:'결혼', share:'together', pName:'이하나', pAmt:2000, c_hall:2000, m_hall:addMonths(9), c_sdm:400, m_sdm:addMonths(6), c_trip:800, m_trip:addMonths(9), c_gift:1000, m_gift:addMonths(7), c_nest:1500, m_nest:addMonths(8), c_etc:300, m_etc:addMonths(8), saved:3000, date:d(9) },
-      retire: { name:'은퇴', age:45, rAge:60, nps:98, npsPaid:4800, npsYears:18, pens:3500, sev:8000, goal:300, rate:3, yrs:25, biz:'yes' },
-      custom: { name:'유학 준비', amt:5000, saved:800, date:d(18) }
+      home: { name:'내 집 마련', how:'reco', inc:6000, inc2:3000, debt:600, workQ:'서울 중구 을지로', work:'도심', commute:'45', first:true, date:'2031-12-31', area: 5 },
+      move: { name:'이사', own:'rent', curDep:20000, newDep:35000, rentM:'', moveCost:250, extra:800, jl:'yes', jLoan:10000, addr:'[예시] 서울 마포구 ○○로 00, 101동 1001호', reg:true, date:d(6) },
+      wed: { name:'결혼', share:'together', pName:'이하나', pAmt:2000, c_hall:2000, m_hall:addMonths(9), c_sdm:400, m_sdm:addMonths(6), c_trip:800, m_trip:addMonths(9), c_gift:1000, m_gift:addMonths(7), c_nest:1500, m_nest:addMonths(8), c_etc:300, m_etc:addMonths(8), date:d(9) },
+      retire: { name:'은퇴', age:45, rAge:60, nps:98, npsPaid:4800, npsYears:18, sev:8000, goal:300, rate:3, yrs:25, biz:'yes' },
+      custom: { name:'유학 준비', amt:5000, date:d(18) }
     };
     const bizEx = { food:{dep:3000,key:2000,inter:4000,stock:500,etc:500,fixed:500,life:300}, retail:{dep:3000,key:3000,inter:2500,stock:2000,etc:300,fixed:600,life:300}, online:{dep:0,key:0,inter:300,stock:1500,etc:800,fixed:150,life:300}, service:{dep:2000,key:500,inter:2500,stock:300,etc:500,fixed:400,life:300} };
-    if (FK === 'biz') Object.assign(F, bizEx[F.type || 'food'], { name: F.name || '창업', months:6, lmonths:6, region:'[예시] 서울 마포구', date:d(12), saved:5000, loanPlan:5000, sev: retireMode() ? 3000 : '' });
+    if (FK === 'biz') Object.assign(F, bizEx[F.type || 'food'], { name: F.name || '창업', months:6, lmonths:6, region:'[예시] 서울 마포구', date:d(12), loanPlan:5000, sev: retireMode() ? 3000 : '' });
     else Object.assign(F, ex[FK]);
     track('demo_fill', {kind: FK});
     renderForm();
@@ -1031,6 +1288,7 @@
     const name = m.name.trim();
     if (!name || state.modes.some(x => x.name.toLowerCase() === name.toLowerCase())) { validate(); return; }
     Object.assign(m, { id: state.nextId++, name, lastTime: '', slotClosed: false, checks: {}, created: nowHM() });
+    m.alloc = autoAlloc(m.key, m.id, null, needCap({ ...m }));
     state.modes.push(m);
     state.currentId = m.id;
     state.modeOn = true;
@@ -1047,48 +1305,14 @@
   function closeSlot(){ const m = currentMode(); if (m) m.slotClosed = true; track('link_offer_close'); renderHome(); }
   function openSlot(){ const m = currentMode(); if (m) m.slotClosed = false; renderHome(); }
 
-  /* ---------- ③ 연결 ---------- */
-  function renderLink(){
-    const m = currentMode();
-    document.getElementById('linkMode').textContent = m ? m.name : '(모드 없음)';
-    document.getElementById('linkErr').textContent = '';
-    if (!m) return;
-    const isRet = m.key === 'retire';
-    document.getElementById('linkAmtTxt').textContent = isRet ? '연결할 연금 적립액 합계 (만원)' : '연결할 자산 합계 (만원)';
-    const s = summarize(m, true);
-    const base = isRet ? num(m.d.pens) * 0.5 : s.target * 0.07;
-    const hasInsts = m.insts.length > 0;
-    document.getElementById('linkAmt').value = m.linkAmt || Math.max(100, Math.round(base / 100) * 100);
-    const INST = instOf(m);
-    ['b1','b2','b3'].forEach(id => { document.getElementById(id + 'Txt').textContent = INST[id]; });
-    document.getElementById('b1').checked = hasInsts ? m.insts.includes(INST.b1) : true;
-    document.getElementById('b2').checked = hasInsts ? m.insts.includes(INST.b2) : true;
-    document.getElementById('b3').checked = hasInsts ? m.insts.includes(INST.b3) : false;
-  }
-  function runLink(){
-    const m = currentMode();
-    const err = document.getElementById('linkErr');
-    if (!m) { err.textContent = '먼저 모드를 등록해 주세요'; return; }
-    const amt = num(document.getElementById('linkAmt').value);
-    const picked = ['b1','b2','b3'].filter(id => document.getElementById(id).checked);
-    if (!picked.length) { err.textContent = '금융사를 하나 이상 골라 주세요'; return; }
-    if (amt <= 0) { err.textContent = '연결할 금액을 입력해 주세요'; return; }
-    const INST = instOf(m);
-    m.linkAmt = amt; m.insts = picked.map(id => INST[id]); m.lastTime = nowHM();
-    track('link_start', {id: m.id, count: picked.length});
-    go('result');
-  }
-  function cancelLink(){ track('link_cancel'); go('home'); }
-
   /* ---------- ④ 재계산 결과 ---------- */
   function renderResult(){
     const m = currentMode();
     const title = document.getElementById('resTitle');
     if (!m) { title.textContent = '등록된 모드가 없어요'; return; }
     document.getElementById('resultMode').textContent = m.name;
-    const linked = m.insts.length > 0;
-    title.textContent = linked ? '연결 후 준비율이 달라졌어요' : '아직 연결한 자산이 없어요';
-    const b = summarize(m, true), a = summarize(m);
+    const a = summarize(m), b = m.snap || a;
+    title.textContent = m.snap ? '연결한 자산을 넣어 다시 계산했어요' : '아직 새로 반영한 자산이 없어요';
     document.getElementById('bPct').textContent = b.pct + '%';
     document.getElementById('aPct').textContent = a.pct + '%';
     document.getElementById('resSavedTxt').textContent = a.labels[0];
@@ -1098,12 +1322,10 @@
     document.getElementById('resNote').innerHTML = '<b>추정치예요</b>' + calcText(m).split('<br>모든 금액')[0];
     document.getElementById('resTodo').textContent = todoOf(m, a);
     const list = document.getElementById('resAdded');
-    if (!linked) { list.innerHTML = '<div class="muted">③에서 금융사를 연결하면 여기에 더해진 자산이 보여요.</div>'; return; }
-    const n = m.insts.length, share = Math.floor(m.linkAmt / n);
-    list.innerHTML = m.insts.map((name, i) => {
-      const v = i === n - 1 ? m.linkAmt - share * (n - 1) : share;
-      return `<div class="amt"><span>${name}<br><span class="time">조회 ${m.lastTime} · 균등 배분 예시</span></span><b>+${fmt(v)}</b></div>`;
-    }).join('');
+    const ids = m.lastLinked || [];
+    const used = ids.filter(id => num((m.alloc || {})[id]) > 0), unused = ids.filter(id => !used.includes(id));
+    list.innerHTML = (used.length ? used.map(id => { const x = assetById(id); return `<div class="amt"><span>${esc(x.name)}<br><span class="time">${esc(x.inst)} · 조회 ${x.time}</span></span><b>+${fmt(m.alloc[id])}</b></div>`; }).join('') : '<div class="muted">이번에 이 모드 재원으로 넣은 자산이 없어요.</div>') +
+      (unused.length ? `<div class="muted" style="margin-top:8px">연결만 한 자산: ${unused.map(id => esc(assetById(id).name)).join(', ')}</div>` : '');
   }
 
   syncSwitch();
