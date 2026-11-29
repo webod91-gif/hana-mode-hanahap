@@ -5,7 +5,7 @@
 
 | 항목 | 링크 |
 |---|---|
-| 배포 URL | https://hana-mode-hanahap-68ze.vercel.app |
+| 배포 URL | https://hana-mode-hanahap.vercel.app |
 | 시안 캔버스 | https://claude.ai/artifact/EaLmtHNpp7snfCxjHGfpzu |
 | 프로젝트 정의서 | https://claude.ai/artifact/QzmGoqdoNRV8FSsen6yjZv |
 | 발표자료 | [확인 필요: 완성 후 링크] · 제작 가이드 `presentation/README.md` |
@@ -37,14 +37,14 @@
 | 구조 이해 | 시스템 다이내믹스 (1회차) | Claude | 1. 비즈니스 구조 | 예정 |
 | 요구사항 | PRD, 가치 제안(6요소) | `pm-execution:write-prd` + 키트 `02_PRD` 양식 | 6. PRD 요약 · `docs/02_PRD.md` | 완료 (초안) |
 | 요구사항·명세 | 요구사항 ID(REQ·NFR), 수용 기준 | 키트 문서 체인 03·04 | `docs/03_요구사항정의서.md`, `docs/04_기능명세서.md` | 완료 (초안) |
-| 화면 설계 | 모드 스위치(CMP-01), 화면 ID(SCR) | 키트 `05_화면설계서`, 트래블로그 여행 모드 참고 | `docs/05_화면설계서.md`, `vercel-site-시안/` | 완료 (초안) |
+| 화면 설계 | 모드 스위치(CMP-01), 화면 ID(SCR) | 키트 `05_화면설계서`, 트래블로그 여행 모드 참고 | `docs/05_화면설계서.md`, `site/` | 완료 (초안) |
 | 검증 계획 | 요구사항 ↔ 시나리오 연결, 추적성 점검 | 키트 `08_검증계획`, `node scripts/check-traceability.mjs` (통과) | `docs/08_검증계획.md` (TC-001~017) | 완료 (초안) |
 | 규제 점검 | 검토 관문 G1~G7 | 키트 `/gate-check`, `node scripts/check-gates.mjs` | `docs/gate-check_결과.md` | 진행 (G4·G7 해당 없음, G1·G2·G3·G5·G6 미검토) |
 | 출시 점검 | 문서·자동 점검·관문·운영 준비 최종 확인 | 키트 `10_출시점검표` | `docs/10_출시점검표.md` | 미완료 (관문 5개 미검토, 검증 결과 미실행) |
 | 결정 기록 | 결정마다 예측·리뷰일 | 키트 `09_의사결정기록` | `docs/09_의사결정기록.md` (D-001~008) | 진행 |
 | 디자인 규칙 | 하나원큐 CI·디자인 규칙 재사용 (2조 3주차 과제에서 확정) | Claude (규칙 문서화, 시안에 적용) | `design/01~03`, `design/tokens.css` | 완료 |
 | 발표자료 | 8장 구성, 근거 파일 연결 | Claude (장 구성·프롬프트), 조원 제작 | `presentation/README.md`, `presentation/AI_프롬프트.md` | 진행 |
-| 만들기·배포 | 바이브 코딩 | Claude, GitHub, Vercel (Root Directory: `vercel-site-시안`) | 7. 배포 · `vercel-site-시안/index.html` | 완료 (1차 시안 배포) |
+| 만들기·배포 | 바이브 코딩 | Claude, GitHub, Vercel (Root Directory: `site`) | 7. 배포 · `site/index.html` | 완료 (2차 시안 배포) |
 | 규제 점검 | 검토 관문 G1~G7 | 하나 AI 서비스 키트 `/gate-check` | 8. 규제 점검표 | 예정 |
 | 교차 검증 | 레드팀, 사전 부검 | `pm-execution:strategy-red-team` (완료), `pre-mortem`·새 대화창 (예정) | 10. 교차 검증 · `docs/red-team.md` | 진행 |
 
@@ -214,8 +214,8 @@ AI 스킬로 가정 16개를 찾고(`docs/04a`), 영향도 × 위험도로 분�
 
 ## 7. 배포 URL과 화면
 
-- 배포 URL: https://hana-mode-hanahap-68ze.vercel.app (Vercel, GitHub `main` 연동 — 커밋하면 자동 재배포)
-- 첫 배포: 2026-11-28 · 화면 5개 동작 확인 (아래 주소 뒤 `#/화면ID`로 바로 열림)
+- 배포 URL: https://hana-mode-hanahap.vercel.app (Vercel, GitHub `main` 연동, Root Directory `site` — `site/` 폴더가 바뀌는 커밋이면 자동 재배포)
+- 첫 배포: 2026-11-28 · 2차 정리: 2026-11-29 (배포 주소를 하나로 통일, 옛 `vercel-site-시안` 폴더와 임의 번호 주소 삭제) · 화면 5개 동작 확인 (아래 주소 뒤 `#/화면ID`로 바로 열림)
 
 | 화면 (05 화면 ID) | 바로가기 | 관련 기능 (04) |
 |---|---|---|
@@ -225,7 +225,8 @@ AI 스킬로 가정 16개를 찾고(`docs/04a`), 영향도 × 위험도로 분�
 | SCR-003 하나합 연결 | `/#/link` | 기능 3 |
 | SCR-004 재계산 결과 | `/#/result` | 기능 3 |
 
-- 아직 시안에 없는 것: 모드 등록의 "받을 대출 예정액" 입력칸(REQ-009), 연결 만료 안내(REQ-010)
+- 아직 시안에 없는 것 (2차 범위): 받을 대출 예정액 입력과 자기 자금/대출 포함 준비율 분리(REQ-009, D-008), 모드 해제(REQ-006), 연결 만료 안내(REQ-010)
+- 시연용 장치: 연결 화면의 "연결할 자산 합계"는 손님 입력이 아니라 시연용 조절값이다 (실제로는 하나합이 자동 조회). 내 집 마련을 고르면 문서 예시값(목표 7억, 모은 금액 2.18억)이 미리 들어간다. 시안에 없는 기존 화면(청약 일정 등)은 누르면 안내 메시지만 보여 준다. 새로고침하면 처음 상태로 돌아간다.
 - 이전 캔버스 시안 캡처: `docs/screens/`
 
 > 화면의 금액·비율은 모두 교육용 예시값이다.

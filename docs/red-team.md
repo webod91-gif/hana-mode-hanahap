@@ -1,6 +1,6 @@
 # 교차 검증: 레드팀 (strategy-red-team)
 
-> 실행일: 2026-11-28 · 스킬: `pm-execution:strategy-red-team` · 대상: README, `docs/00~10`, 배포 시안 https://hana-mode-hanahap-68ze.vercel.app
+> 실행일: 2026-11-28 · 스킬: `pm-execution:strategy-red-team` · 대상: README, `docs/00~10`, 배포 시안 https://hana-mode-hanahap-68ze.vercel.app (당시 주소, 2026-11-29 삭제 · 현재 주소 https://hana-mode-hanahap.vercel.app)
 > 한계: 이 검증은 문서를 함께 쓴 같은 AI가 했다. 파이널 미션 가이드대로 **새 대화창이나 다른 AI로 한 번 더** 공격받아 아래 표와 비교할 것을 권한다.
 > 원칙: 가장 강한 근거를 먼저 인정한 뒤 공격한다. 문서에 이미 대응이 있는 것은 "잘 된 점"으로 분리했다.
 
