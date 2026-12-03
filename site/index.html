@@ -961,9 +961,11 @@
   function toggleMode(){
     if (state.modeOn) {
       state.modeOn = false; track('mode_switch_off'); syncSwitch(); go('off');
-      toast('모드를 껐어요. 목표 정보는 그대로 있어요'); return;
+      if (state.modes.length) toast('모드를 껐어요. 목표 정보는 그대로 있어요');
+      return;
     }
-    if (state.modes.length === 0) { track('mode_switch_on_no_mode'); syncSwitch(); go('start'); return; }
+    // 모드가 없어도 스위치를 먼저 켜고 모드 만들기 화면으로 간다. 만들지 않고 나가면("나중에 할게요" 등) 다시 꺼진다.
+    if (state.modes.length === 0) { state.modeOn = true; track('mode_switch_on_no_mode'); syncSwitch(); go('start'); return; }
     state.modeOn = true; track('mode_switch_on'); syncSwitch(); go('home');
     toast(`${currentMode().name} 모드를 켰어요`);
   }
@@ -978,6 +980,7 @@
     const target = ['off','start','home','link','result','fund'].includes(id) ? id : 'start';
     if (target === 'off') { state.modeOn = false; syncSwitch(); renderHome(); show('home', 'off'); return; }
     if (target === 'home' && !state.modeOn) { state.modeOn = true; syncSwitch(); }
+    if (target !== 'start' && target !== 'home' && state.modeOn && state.modes.length === 0) { state.modeOn = false; syncSwitch(); }
     if (target === 'home') renderHome();
     if (target === 'link') renderLink();
     if (target === 'result') renderResult();
