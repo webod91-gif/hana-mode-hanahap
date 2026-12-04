@@ -50,6 +50,10 @@
   .sub{color:var(--text-sub);font-size:15px;line-height:1.5}
   .fine{font-size:11px;color:var(--text-caption);line-height:1.6;margin-top:12px}
   .tag{display:inline-block;font-size:12px;font-weight:700;color:var(--teal-text);background:var(--mint);border-radius:var(--r-pill);padding:4px 10px}
+  /* 금액 + 추정 표시는 한 줄로, 오른쪽 끝에 붙여 정렬 */
+  .amt .val{display:inline-flex;align-items:center;justify-content:flex-end;gap:6px;white-space:nowrap;flex:none;margin-left:auto}
+  .amt .val .est{margin-left:0}
+  .amt > :first-child{min-width:0}
   .est{display:inline-block;font-size:11px;color:var(--warn-title);border:1px solid var(--warn-border);background:var(--warn-bg);border-radius:6px;padding:1px 6px;margin-left:4px;font-weight:400;vertical-align:middle}
   .warnbox{background:var(--warn-bg);border:1px solid var(--warn-border);border-radius:var(--r-button);padding:12px 14px;font-size:12px;color:var(--warn-body);line-height:1.5;margin-top:12px}
   .warnbox b{display:block;color:var(--warn-title);font-size:13px;margin-bottom:4px}
@@ -426,10 +430,10 @@
           <div style="margin-top:16px" class="muted">준비율<span class="est">추정치</span></div>
           <div class="big" id="pct"></div>
           <div class="bar"><i id="barFill" style="width:0%"></i></div>
-          <button type="button" class="amt savedrow" id="savedRow" aria-expanded="false" aria-controls="savedBreak" onclick="toggleSaved()"><span class="lbl"><span id="savedLbl">준비 금액</span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></span><span id="saved"></span></button>
+          <button type="button" class="amt savedrow" id="savedRow" aria-expanded="false" aria-controls="savedBreak" onclick="toggleSaved()"><span class="lbl"><span id="savedLbl">준비 금액</span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></span><span id="saved" class="val"></span></button>
           <div class="coach" id="savedCoach" role="status" style="display:none"></div>
           <div class="savedbreak" id="savedBreak" style="display:none"></div>
-          <div class="amt"><span id="gapLbl">부족액</span><span id="gap"></span></div>
+          <div class="amt"><span id="gapLbl">부족액</span><span id="gap" class="val"></span></div>
           <div class="amt" id="extraRow" style="display:none"></div>
           <div class="scope" id="scopeBox"></div>
         </div>
@@ -1137,7 +1141,7 @@
     renderSaved(m, s);
     const ex = document.getElementById('extraRow');
     ex.style.display = m.key === 'retire' ? 'flex' : 'none';
-    if (m.key === 'retire') ex.innerHTML = `<span>매달 더 모을 돈</span><span><b>${fmt(s.r.save)}</b> <span class="est">추정</span></span>`;
+    if (m.key === 'retire') ex.innerHTML = `<span>매달 더 모을 돈</span><span class="val"><b>${fmt(s.r.save)}</b> <span class="est">추정</span></span>`;
     // 준비율 기준 안내 (하나합 연결 자산 중 재원) + 더 연결하면 정확해진다는 안내
     const base = `<b>하나합 연결 ${m.key === 'retire' ? '연금' : '자산'}</b> 중 재원 기준이에요${m.key === 'wed' && s.w.partner > 0 ? '<br><span class="s1sub">결혼할 분 자산도 포함했어요</span>' : ''}`;
     document.getElementById('scopeBox').innerHTML =
