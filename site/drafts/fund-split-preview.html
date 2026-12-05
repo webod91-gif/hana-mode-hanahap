@@ -1063,8 +1063,8 @@
   }
   function go(id){ location.hash = '#/' + id; }
   function route(){
-    const id = (location.hash.replace('#/','') || 'start');
-    const target = ['off','start','home','link','result','fund','split'].includes(id) ? id : 'start';
+    const id = (location.hash.replace('#/','') || 'off');   // 첫 진입은 ⓪ 자산 탭(모드 꺼짐) (2026-12-05)
+    const target = ['off','start','home','link','result','fund','split'].includes(id) ? id : 'off';
     if (target === 'off') { state.modeOn = false; syncSwitch(); renderHome(); show('home', 'off'); return; }
     if (target === 'home' && !state.modeOn) { state.modeOn = true; syncSwitch(); }
     if (target !== 'start' && target !== 'home' && target !== 'split' && state.modeOn && state.modes.length === 0) { state.modeOn = false; syncSwitch(); }
@@ -1727,7 +1727,6 @@
 
   syncSwitch();
   route();
-  if (!location.hash) show('start');
 </script>
 </body>
 </html>
